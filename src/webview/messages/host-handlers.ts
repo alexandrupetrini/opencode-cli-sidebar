@@ -4,7 +4,11 @@ import { createMessageHandler, type MessageHandlerCallbacks } from "./index";
 import { showServiceRestartPrompt } from "../service-restart-prompt";
 import { setSendKeybindingsToShell } from "../terminal/keyboard";
 import { applyStartupPhase } from "../startup-status";
-import { renderClientState, updateEditorAttachmentIcon } from "../toolbar";
+import {
+  applyOpenCodeFileButtons,
+  renderClientState,
+  updateEditorAttachmentIcon,
+} from "../toolbar";
 import {
   applyOpenCodeUpdateStatus,
   applyOpenCodeChangelog,
@@ -39,6 +43,7 @@ export function installHostMessageHandlers(
       if (toolbarControls) {
         toolbarControls.classList.add("hidden");
       }
+      applyOpenCodeFileButtons(Boolean(message.hasOhMyOpenCodeSlim));
     },
 
     onShowServiceRestartPrompt() {

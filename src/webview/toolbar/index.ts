@@ -157,6 +157,42 @@ export function updateEditorAttachmentIcon(isEditorTab: boolean): void {
   }
 }
 
+// ── OpenCode global file buttons ──
+
+/** Global file buttons shown whenever an OpenCode session is active. */
+const OC_FILE_BUTTON_IDS = ["btn-oc-agents-md", "btn-oc-config-json"] as const;
+/** oh-my-opencode-slim config entry; host decides whether the plugin exists. */
+const OC_SLIM_BUTTON_IDS = ["btn-oc-slim-config"] as const;
+/** Separators around the OpenCode button group (font | oc | settings). */
+const OC_SEPARATOR_IDS = [
+  "toolbar-sep-font-oc",
+  "toolbar-sep-oc-settings",
+] as const;
+
+function setToolbarButtonVisible(id: string, visible: boolean): void {
+  const btn = document.getElementById(id);
+  if (!btn) return;
+  btn.classList.toggle("hidden", !visible);
+  btn.setAttribute("aria-hidden", visible ? "false" : "true");
+}
+
+/**
+ * Show the global OpenCode file buttons (AGENTS.md / opencode.json) once a
+ * session is active; the slim config entry only appears when the host
+ * reports the oh-my-opencode-slim plugin.
+ */
+export function applyOpenCodeFileButtons(slimAvailable: boolean): void {
+  for (const id of OC_FILE_BUTTON_IDS) {
+    setToolbarButtonVisible(id, true);
+  }
+  for (const id of OC_SLIM_BUTTON_IDS) {
+    setToolbarButtonVisible(id, slimAvailable);
+  }
+  for (const id of OC_SEPARATOR_IDS) {
+    setToolbarButtonVisible(id, true);
+  }
+}
+
 // ── Settings button (dropdown menu) ──
 
 /** Delay in ms before auto-closing settings dropdown on mouse leave. */
