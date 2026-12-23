@@ -1109,7 +1109,7 @@
   "Coordinate startup across windows": "协调多个窗口的启动",
   "Keep several VS Code windows from starting the background service at the same time. Takes effect after the window reloads.": "避免多个 VS Code 窗口同时启动后台服务。重载窗口后生效。",
   "Continue the last session": "继续上次会话",
-  "Resume the most recent session instead of starting a new one. Takes effect the next time a session starts.": "续接最近的会话而不是新建会话。下次会话启动时生效。",
+  "Appends the -c flag to the launch command so OpenCode resumes the most recent session instead of starting a new one. Takes effect the next time a session starts.": "在启动命令中追加 -c 参数，续接最近的会话而不是新建会话。下次会话启动时生效。",
   "Share editor context": "共享编辑器上下文",
   "Share open files and selections with OpenCode. Takes effect the next time a session starts.": "将打开的文件和选区共享给 OpenCode。下次会话启动时生效。",
   "OpenCode command": "OpenCode 命令",

@@ -41,7 +41,7 @@
   "configuration.opencode-cli-sidebar.opencode.commandPath.description": "Path or command used to launch the OpenCode CLI.",
   "configuration.opencode-cli-sidebar.opencode.nativeCommandPath.description": "Path or command used to launch the OpenCode Native CLI. Only used when OpenCode Native is selected.",
   "configuration.opencode-cli-sidebar.opencode.args.description": "Additional command-line arguments passed to the OpenCode CLI.",
-  "configuration.opencode-cli-sidebar.opencode.continueLastSession.description": "Continue the last OpenCode session when the terminal starts.",
+  "configuration.opencode-cli-sidebar.opencode.continueLastSession.description": "Append -c to the launch command to continue the last OpenCode session when the terminal starts.",
   "configuration.opencode-cli-sidebar.update.autoCheck.description": "Automatically check for OpenCode updates",
   "configuration.opencode-cli-sidebar.update.checkIntervalHours.description": "Hours between automatic OpenCode update checks",
   "configuration.opencode-cli-sidebar.magpie.waitForStartup.description": "Hold the launch until the local magpie service answers. Off by default; takes effect the next time a session starts.",

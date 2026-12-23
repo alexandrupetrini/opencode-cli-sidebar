@@ -41,7 +41,7 @@
   "configuration.opencode-cli-sidebar.opencode.commandPath.description": "用于启动 OpenCode CLI 的路径或命令。",
   "configuration.opencode-cli-sidebar.opencode.nativeCommandPath.description": "用于启动 OpenCode Native CLI 的路径或命令。仅在选择 OpenCode Native 时使用。",
   "configuration.opencode-cli-sidebar.opencode.args.description": "传递给 OpenCode CLI 的额外命令行参数。",
-  "configuration.opencode-cli-sidebar.opencode.continueLastSession.description": "终端启动时续接上一次 OpenCode 会话。",
+  "configuration.opencode-cli-sidebar.opencode.continueLastSession.description": "在启动命令中追加 -c 参数，终端启动时续接上一次 OpenCode 会话。",
   "configuration.opencode-cli-sidebar.update.autoCheck.description": "自动检查 OpenCode 更新",
   "configuration.opencode-cli-sidebar.update.checkIntervalHours.description": "自动检查间隔（小时）",
   "configuration.opencode-cli-sidebar.magpie.waitForStartup.description": "启动前等待本地 magpie 服务响应。默认关闭；下次启动会话时生效。",

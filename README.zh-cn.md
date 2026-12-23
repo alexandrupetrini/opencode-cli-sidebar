@@ -212,7 +212,7 @@
 | `opencode-cli-sidebar.opencode.commandPath` | string | `"opencode"` | 启动 TypeScript CLI 的命令或可执行文件路径 |
 | `opencode-cli-sidebar.opencode.nativeCommandPath` | string | `"opencode-native"` | 启动 OpenCode Native 的命令或可执行文件路径 |
 | `opencode-cli-sidebar.opencode.args` | array | `[]` | 传给所选客户端的额外参数 |
-| `opencode-cli-sidebar.opencode.continueLastSession` | boolean | `true` | 终端启动时续接上一次 OpenCode 会话   |
+| `opencode-cli-sidebar.opencode.continueLastSession` | boolean | `true` | 在启动命令中追加 `-c` 参数，终端启动时续接上一次 OpenCode 会话 |
 | `opencode-cli-sidebar.startup.coordinate`    | boolean | `true`       | 在多个 VS Code 窗口之间协调 OpenCode 后台服务的启动 |
 
 ### 高级设置

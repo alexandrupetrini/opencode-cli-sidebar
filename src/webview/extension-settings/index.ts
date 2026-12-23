@@ -167,7 +167,7 @@ const GROUPS: GroupDef[] = [
         key: "opencode.continueLastSession",
         kind: "boolean",
         label: "Continue the last session",
-        desc: "Resume the most recent session instead of starting a new one. Takes effect the next time a session starts.",
+        desc: "Appends the -c flag to the launch command so OpenCode resumes the most recent session instead of starting a new one. Takes effect the next time a session starts.",
       },
       {
         key: "autoShareContext",

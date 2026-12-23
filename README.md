@@ -216,7 +216,7 @@ Available settings in VS Code settings (`Cmd+,` / `Ctrl+,`):
 | `opencode-cli-sidebar.opencode.commandPath`         | string  | `"opencode"`        | Command or executable path used to launch the TypeScript CLI              |
 | `opencode-cli-sidebar.opencode.nativeCommandPath`   | string  | `"opencode-native"` | Command or executable path used to launch OpenCode Native                 |
 | `opencode-cli-sidebar.opencode.args`                | array   | `[]`                | Extra arguments passed to the selected client                             |
-| `opencode-cli-sidebar.opencode.continueLastSession` | boolean | `true`              | Continue the last OpenCode session when the terminal starts               |
+| `opencode-cli-sidebar.opencode.continueLastSession` | boolean | `true`              | Append `-c` to the launch command to continue the last OpenCode session when the terminal starts |
 | `opencode-cli-sidebar.startup.coordinate`           | boolean | `true`              | Coordinate OpenCode background service startup across VS Code windows     |
 
 ### Advanced Settings
