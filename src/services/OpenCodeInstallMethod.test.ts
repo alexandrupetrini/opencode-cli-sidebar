@@ -67,7 +67,7 @@ describe("OpenCodeInstallMethod", () => {
   });
 
   describe("classifyPath", () => {
-    it("classifies win32 paths with backslashes", () => {
+    it.runIf(process.platform === "win32")("classifies win32 paths with backslashes", () => {
       expect(classifyPath("C:\\Users\\sage\\.opencode\\bin\\opencode.exe", "win32")).toBe("curl");
       expect(classifyPath("C:\\Users\\sage\\.local\\bin\\opencode.exe", "win32")).toBe("curl");
       expect(classifyPath("C:\\Users\\sage\\AppData\\Roaming\\npm\\opencode.cmd", "win32")).toBe("npm");
@@ -77,12 +77,12 @@ describe("OpenCodeInstallMethod", () => {
       expect(classifyPath("C:\\Users\\sage\\.yarn\\bin\\opencode", "win32")).toBe("yarn");
     });
 
-    it("classifies win32 paths with forward slashes too", () => {
+    it.runIf(process.platform === "win32")("classifies win32 paths with forward slashes too", () => {
       expect(classifyPath("C:/Users/sage/AppData/Local/pnpm/opencode.cmd", "win32")).toBe("pnpm");
       expect(classifyPath("C:/Users/sage/.opencode/bin/opencode.exe", "win32")).toBe("curl");
     });
 
-    it("leaves win32 nvm shims and unknown dirs to package-manager probes", () => {
+    it.runIf(process.platform === "win32")("leaves win32 nvm shims and unknown dirs to package-manager probes", () => {
       expect(classifyPath("C:\\Users\\sage\\AppData\\Roaming\\nvm\\opencode.exe", "win32")).toBeUndefined();
       expect(classifyPath("C:\\Program Files\\opencode\\opencode.exe", "win32")).toBeUndefined();
     });
@@ -107,7 +107,7 @@ describe("OpenCodeInstallMethod", () => {
       expect(classifyPath("/usr/bin/opencode", "linux")).toBeUndefined();
     });
 
-    it("ignores homebrew prefixes on win32", () => {
+    it.runIf(process.platform === "win32")("ignores homebrew prefixes on win32", () => {
       expect(classifyPath("/opt/homebrew/bin/opencode", "win32")).toBeUndefined();
     });
   });
