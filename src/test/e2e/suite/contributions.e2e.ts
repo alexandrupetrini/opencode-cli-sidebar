@@ -159,5 +159,3 @@ suite("Package contribution metadata", () => {
     }
   });
 });
-
-

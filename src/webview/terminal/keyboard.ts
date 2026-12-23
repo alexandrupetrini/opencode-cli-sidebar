@@ -76,6 +76,12 @@ export function createKeyboardHandler(options: KeyboardHandlerOptions = {}) {
     (event.ctrlKey || event.metaKey) &&
     isLetterOrDigitCode(event.code);
 
+  const isShiftLetterChord = (event: KeyboardEvent): boolean =>
+    event.shiftKey &&
+    !event.altKey &&
+    isLetterOrDigitCode(event.code) &&
+    isWorkbenchPrimaryModifier(event);
+
   /** Control chords that shells/TUIs always expect (never suppress for IDE). */
   const ALWAYS_TERMINAL_CONTROL = new Set([
     "KeyC",
@@ -130,7 +136,9 @@ export function createKeyboardHandler(options: KeyboardHandlerOptions = {}) {
     }
 
     if (
-      (isFocusEditorShortcut(event) || isFocusTerminalViewShortcut(event)) &&
+      (isShiftLetterChord(event) ||
+        isFocusEditorShortcut(event) ||
+        isFocusTerminalViewShortcut(event)) &&
       event.type === "keydown"
     ) {
       return false;
