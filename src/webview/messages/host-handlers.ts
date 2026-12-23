@@ -6,20 +6,6 @@ import { setSendKeybindingsToShell } from "../terminal/keyboard";
 import { applyStartupPhase } from "../startup-status";
 import { renderClientState, updateEditorAttachmentIcon } from "../toolbar";
 import {
-  applyKeymapData,
-  handleKeymapSaveResult,
-  showKeymapError,
-  setKeymapOpenCodeV2,
-  setOpenCodeSlimAvailable,
-} from "../keymap";
-import {
-  applyOpenCodeCliSettingsData,
-  clearOpenCodeCliPluginRestartPending,
-  handleOpenCodeCliPluginUpdateCheckResult,
-  handleOpenCodeCliSettingsSaveResult,
-  showOpenCodeCliSettingsError,
-} from "../opencode-cli-settings";
-import {
   applyOpenCodeUpdateStatus,
   applyOpenCodeChangelog,
   applyOpenCodeChangelogTranslation,
@@ -53,8 +39,6 @@ export function installHostMessageHandlers(
       if (toolbarControls) {
         toolbarControls.classList.add("hidden");
       }
-      setKeymapOpenCodeV2(Boolean(message.openCodeV2));
-      setOpenCodeSlimAvailable(Boolean(message.hasOhMyOpenCodeSlim));
     },
 
     onShowServiceRestartPrompt() {
@@ -70,46 +54,6 @@ export function installHostMessageHandlers(
       if (message.sendKeybindingsToShell !== undefined) {
         setSendKeybindingsToShell(message.sendKeybindingsToShell);
       }
-    },
-
-    onKeymapData(message) {
-      applyKeymapData(message);
-    },
-
-    onKeymapSaveResult(message) {
-      if (!message.ok && message.error) {
-        console.warn("keymap save failed", message.error);
-      }
-      handleKeymapSaveResult(message);
-    },
-
-    onKeymapError(message) {
-      console.warn("keymap load failed", message.error);
-      showKeymapError();
-    },
-
-    onOpenCodeCliSettingsData(message) {
-      applyOpenCodeCliSettingsData(message);
-    },
-
-    onOpenCodeCliSettingsSaveResult(message) {
-      if (!message.ok && message.error) {
-        console.warn("openCode settings save failed", message.error);
-      }
-      handleOpenCodeCliSettingsSaveResult(message);
-    },
-
-    onOpenCodeCliSettingsError(message) {
-      console.warn("openCode settings load failed", message.error);
-      showOpenCodeCliSettingsError(message.error);
-    },
-
-    onOpenCodeCliPluginUpdateCheckResult(message) {
-      handleOpenCodeCliPluginUpdateCheckResult(message);
-    },
-
-    onOpenCodeSessionStarted() {
-      clearOpenCodeCliPluginRestartPending();
     },
 
     onOpenCodeUpdateStatus(message) {

@@ -18,7 +18,6 @@ Embed the OpenCode AI coding agent in the VS Code sidebar with full terminal man
 - **Code actions**: Fix errors and warnings directly from the editor.
 - **Send anything**: Paste images, drag files with Shift, or use the Explorer, Editor, and tab context menus.
 - **Secondary sidebar**: Dock the terminal beside the editor for split-screen workflows.
-- **Keymap & CLI settings**: Edit TUI keybinds and `cli.json` options from the sidebar.
 - **Configurable**: Command, arguments, font, shell, HTTP timeout, and more.
 - **magpie startup gate**: Optionally wait for the local magpie gateway before launching, with a bounded timeout and a skip action.
 
@@ -97,19 +96,6 @@ When OpenCode Native is detected on first activation, the extension offers a one
 
 > OpenCode v1 is no longer supported. Upgrade to v2 before using this extension. Detection is advisory: a client that cannot be probed is still selectable, and a failed launch falls back to the TypeScript client with a warning.
 
-## OpenCode v2 Keymap
-
-A keymap icon appears in the sidebar toolbar (between font size and settings).
-
-- Lists all OpenCode TUI shortcuts with search, status filter (bound / modified / unbound), and category navigation
-- Shows custom bindings from `~/.config/opencode/cli.json` (`keybinds`); modified entries display the default value
-- Click a key chip (or double-click a row) to open the editor and record a new binding
-- A command can have **multiple shortcuts**; add, replace, or delete individual bindings
-- Binding a key another command already uses lists every conflict at once: **Keep** allows multiple commands to share the key, **Overwrite** removes it from the other commands
-- Leader sequences (for example `Ctrl+X` then `N`) are recorded by pressing Leader then the follow-up key
-- Saves back to `cli.json` immediately; empty bindings write `none`, and restoring defaults removes the override key
-- Reset requires confirmation
-
 ## OpenCode Updates
 
 The extension can update the TypeScript OpenCode CLI from the sidebar. OpenCode Native is not updated here; the version badge shows its installed version instead.
@@ -120,18 +106,6 @@ The extension can update the TypeScript OpenCode CLI from the sidebar. OpenCode 
 - **Progress and restart**: updates run without stopping your session; the dialog shows step progress and live command output, can be minimized to the toolbar line, and offers restarting the terminal onto the new version afterwards
 - **nvm handling**: on nvm-windows the required `reshim` runs automatically, and nvm firewall blocks are trusted and retried automatically; if the automatic fix fails, the commands to run manually are shown
 - **Settings**: `update.autoCheck` (default `true`) enables the background check; `update.checkIntervalHours` (default `24`, minimum `1`) sets the interval
-
-## OpenCode CLI Settings
-
-An **OpenCode CLI Settings** button appears next to the keymap button (between keymap and extension settings) for editing TUI options in `cli.json`.
-
-- Grouped views: appearance, input & scroll, session, tabs, diff, terminal, notifications & sound, Mini mode, debug & experimental, plugins
-- The side nav only jumps to a group; the content area stacks all settings
-- Theme name is a dropdown with built-in themes plus `themes/*.json` custom themes
-- Toggles/dropdowns save immediately; text and number fields save on blur; sliders save on release
-- The Keybindings group is a jump link that opens the Keymap modal
-- Rust Native adds two native-only options: `session.footer_cost` and `session.context_ring`.
-- Writes preserve other `cli.json` fields; restoring a default removes that key
 
 ## HTTP API Integration
 

@@ -32,30 +32,6 @@ export interface MessageHandlerCallbacks {
   onStartupPhase?: (
     message: Extract<HostMessage, { type: "startupPhase" }>,
   ) => void;
-  onKeymapData?: (
-    message: Extract<HostMessage, { type: "keymapData" }>,
-  ) => void;
-  onKeymapSaveResult?: (
-    message: Extract<HostMessage, { type: "keymapSaveResult" }>,
-  ) => void;
-  onKeymapError?: (
-    message: Extract<HostMessage, { type: "keymapError" }>,
-  ) => void;
-  onOpenCodeCliSettingsData?: (
-    message: Extract<HostMessage, { type: "openCodeCliSettingsData" }>,
-  ) => void;
-  onOpenCodeCliSettingsSaveResult?: (
-    message: Extract<HostMessage, { type: "openCodeCliSettingsSaveResult" }>,
-  ) => void;
-  onOpenCodeCliSettingsError?: (
-    message: Extract<HostMessage, { type: "openCodeCliSettingsError" }>,
-  ) => void;
-  onOpenCodeCliPluginUpdateCheckResult?: (
-    message: Extract<
-      HostMessage,
-      { type: "openCodeCliPluginUpdateCheckResult" }
-    >,
-  ) => void;
   onOpenCodeSessionStarted?: (
     message: Extract<HostMessage, { type: "openCodeSessionStarted" }>,
   ) => void;
@@ -202,34 +178,6 @@ export function createMessageHandler(
 
         case "showServiceRestartPrompt":
           callbacks.onShowServiceRestartPrompt?.(message);
-          break;
-
-        case "keymapData":
-          callbacks.onKeymapData?.(message);
-          break;
-
-        case "keymapSaveResult":
-          callbacks.onKeymapSaveResult?.(message);
-          break;
-
-        case "keymapError":
-          callbacks.onKeymapError?.(message);
-          break;
-
-        case "openCodeCliSettingsData":
-          callbacks.onOpenCodeCliSettingsData?.(message);
-          break;
-
-        case "openCodeCliSettingsSaveResult":
-          callbacks.onOpenCodeCliSettingsSaveResult?.(message);
-          break;
-
-        case "openCodeCliSettingsError":
-          callbacks.onOpenCodeCliSettingsError?.(message);
-          break;
-
-        case "openCodeCliPluginUpdateCheckResult":
-          callbacks.onOpenCodeCliPluginUpdateCheckResult?.(message);
           break;
 
         case "openCodeSessionStarted":

@@ -60,8 +60,6 @@ import { renderWebviewHtml } from "./webviewHtml";
 import { NativeTerminalManager } from "../services/NativeTerminalManager";
 import type { LaunchGate } from "../services/LaunchGate";
 import { TerminalBackendRegistry } from "../services/terminalBackends";
-import { OpenCodeKeymapService } from "../services/OpenCodeKeymapService";
-import { OpenCodeCliSettingsService } from "../services/OpenCodeCliSettingsService";
 import {
   ExtensionSettingError,
   ExtensionSettingsService,
@@ -70,12 +68,6 @@ import {
   OpenCodeUpdateService,
   type OpenCodeUpdateStatus,
 } from "../services/OpenCodeUpdateService";
-import { localizeKeymapItems } from "../services/aiTools/openCodeKeybindCatalog";
-import {
-  OPENCODE_CLI_SETTINGS_CATALOG,
-  OPENCODE_CLI_SETTINGS_GROUPS,
-} from "../services/aiTools/openCodeCliSettingsCatalog";
-
 export class TerminalProvider
   implements vscode.WebviewViewProvider, vscode.WebviewPanelSerializer
 {
@@ -92,8 +84,6 @@ export class TerminalProvider
 
   private readonly requestRouter: WebviewRequestRouter;
   private readonly dataThrottleService: DataThrottleService;
-  private readonly keymapService = new OpenCodeKeymapService();
-  private readonly openCodeCliSettingsService = new OpenCodeCliSettingsService();
   private readonly extensionSettingsService = new ExtensionSettingsService();
   private readonly pendingWebviewMessages: HostMessage[] = [];
   private pendingQueueablePostChecks = 0;
@@ -192,21 +182,6 @@ export class TerminalProvider
         this.sessionRuntime.formatDroppedFiles(paths, { useAtSyntax }),
       formatPastedImage: (tempPath) =>
         this.sessionRuntime.formatPastedImage(tempPath),
-      saveKeybind: (id, chords) => this.saveKeybind(id, chords),
-      resetKeybind: (id) => this.resetKeybind(id),
-      requestKeymapData: () => this.requestKeymapData(),
-      requestOpenCodeCliSettingsData: () => this.requestOpenCodeCliSettingsData(),
-      saveOpenCodeCliSetting: (path, value) => this.saveOpenCodeCliSetting(path, value),
-      resetOpenCodeCliSetting: (path) => this.resetOpenCodeCliSetting(path),
-      addOpenCodeCliPlugin: (packageName) => this.addOpenCodeCliPlugin(packageName),
-      removeOpenCodeCliPlugin: (index) => this.removeOpenCodeCliPlugin(index),
-      setOpenCodeCliPluginOptions: (index, options) =>
-        this.setOpenCodeCliPluginOptions(index, options),
-      clearOpenCodeCliPluginCache: (name) =>
-        this.clearOpenCodeCliPluginCache(name),
-      checkOpenCodeCliPluginUpdates: () => this.checkOpenCodeCliPluginUpdates(),
-      updateOpenCodeCliPlugin: (index, version) =>
-        this.updateOpenCodeCliPlugin(index, version),
       resendActiveSession: () => this.resendActiveSession(),
       requestOpenCodeUpdateStatus: () => this.requestOpenCodeUpdateStatus(),
       startOpenCodeUpdate: (method) => this.startOpenCodeUpdate(method),
@@ -537,61 +512,6 @@ export class TerminalProvider
     );
   }
 
-  /** Load OpenCode keymap data and send it to the webview. */
-  public async requestKeymapData(): Promise<void> {
-    try {
-      const payload = await this.keymapService.load();
-      this.postWebviewMessage({
-        type: "keymapData",
-        items: localizeKeymapItems(payload.items),
-        overrides: payload.overrides,
-        configPath: payload.configPath,
-      });
-    } catch (error) {
-      const message = error instanceof Error ? error.message : String(error);
-      this.logger.error(`[TerminalProvider] keymap load failed: ${message}`);
-      this.postWebviewMessage({
-        type: "keymapError",
-        error: message,
-      });
-    }
-  }
-
-  public async saveKeybind(id: string, chords: string[]): Promise<void> {
-    try {
-      await this.keymapService.save(id, chords);
-      this.postWebviewMessage({ type: "keymapSaveResult", ok: true, id });
-    } catch (error) {
-      const message = error instanceof Error ? error.message : String(error);
-      this.logger.error(`[TerminalProvider] keymap save failed: ${message}`);
-      this.postWebviewMessage({
-        type: "keymapSaveResult",
-        ok: false,
-        id,
-        error: message,
-      });
-    }
-    // Always refresh so the webview's optimistic override matches the file.
-    await this.requestKeymapData();
-  }
-
-  public async resetKeybind(id: string): Promise<void> {
-    try {
-      await this.keymapService.reset(id);
-      this.postWebviewMessage({ type: "keymapSaveResult", ok: true, id });
-    } catch (error) {
-      const message = error instanceof Error ? error.message : String(error);
-      this.logger.error(`[TerminalProvider] keymap reset failed: ${message}`);
-      this.postWebviewMessage({
-        type: "keymapSaveResult",
-        ok: false,
-        id,
-        error: message,
-      });
-    }
-    await this.requestKeymapData();
-  }
-
   // ── Extension settings dialog bridge ──
 
   /** Replies with every setting value, authored layer and default. */
@@ -813,145 +733,6 @@ export class TerminalProvider
           ? message
           : l10n.t("This setting could not be saved."),
     });
-  }
-
-  public async requestOpenCodeCliSettingsData(): Promise<void> {
-    try {
-      const payload = await this.openCodeCliSettingsService.load(
-        this.resolveProjectDir(),
-      );
-      this.postWebviewMessage({
-        type: "openCodeCliSettingsData",
-        items: [...OPENCODE_CLI_SETTINGS_CATALOG],
-        groups: [...OPENCODE_CLI_SETTINGS_GROUPS],
-        values: payload.values,
-        overrides: payload.overrides,
-        configPath: payload.configPath,
-        themeOptions: payload.themeOptions,
-        plugins: payload.plugins,
-        installedPluginVersions: payload.installedPluginVersions,
-        pluginLatestVersions: payload.pluginLatestVersions,
-      });
-    } catch (error) {
-      const message = error instanceof Error ? error.message : String(error);
-      this.logger.error(
-        `[TerminalProvider] openCode settings load failed: ${message}`,
-      );
-      this.postWebviewMessage({
-        type: "openCodeCliSettingsError",
-        error: message,
-      });
-    }
-  }
-
-  public async addOpenCodeCliPlugin(packageName: string): Promise<void> {
-    try {
-      await this.openCodeCliSettingsService.addPlugin(packageName);
-    } catch (error) {
-      const message = error instanceof Error ? error.message : String(error);
-      this.logger.error(
-        `[TerminalProvider] openCode plugin add failed: ${message}`,
-      );
-      this.postWebviewMessage({
-        type: "openCodeCliSettingsSaveResult",
-        ok: false,
-        path: "plugins",
-        error: message,
-      });
-    }
-    await this.requestOpenCodeCliSettingsData();
-  }
-
-  public async removeOpenCodeCliPlugin(index: number): Promise<void> {
-    try {
-      await this.openCodeCliSettingsService.removePlugin(index);
-    } catch (error) {
-      const message = error instanceof Error ? error.message : String(error);
-      this.logger.error(
-        `[TerminalProvider] openCode plugin remove failed: ${message}`,
-      );
-      this.postWebviewMessage({
-        type: "openCodeCliSettingsSaveResult",
-        ok: false,
-        path: "plugins",
-        error: message,
-      });
-    }
-    await this.requestOpenCodeCliSettingsData();
-  }
-
-  public async setOpenCodeCliPluginOptions(
-    index: number,
-    options: Record<string, unknown>,
-  ): Promise<void> {
-    try {
-      await this.openCodeCliSettingsService.setPluginOptions(index, options);
-      this.postWebviewMessage({
-        type: "openCodeCliSettingsSaveResult",
-        ok: true,
-        path: "plugins",
-      });
-    } catch (error) {
-      const message = error instanceof Error ? error.message : String(error);
-      this.logger.error(
-        `[TerminalProvider] openCode plugin options change failed: ${message}`,
-      );
-      this.postWebviewMessage({
-        type: "openCodeCliSettingsSaveResult",
-        ok: false,
-        path: "plugins",
-        error: message,
-      });
-    }
-    await this.requestOpenCodeCliSettingsData();
-  }
-
-  /**
-   * Drop the stale `<name>@latest` cache directory. The plugin reuses the cache
-   * until it is gone, so removing it is the only way to pick up npm latest.
-   */
-  public async clearOpenCodeCliPluginCache(name: string): Promise<void> {
-    try {
-      await this.openCodeCliSettingsService.clearPluginCache(name);
-      this.postWebviewMessage({
-        type: "openCodeCliSettingsSaveResult",
-        ok: true,
-        path: "plugins",
-      });
-    } catch (error) {
-      const message = error instanceof Error ? error.message : String(error);
-      this.logger.error(
-        `[TerminalProvider] openCode plugin cache clear failed for ${name}: ${message}`,
-      );
-      this.postWebviewMessage({
-        type: "openCodeCliSettingsSaveResult",
-        ok: false,
-        path: "plugins",
-        error: message,
-      });
-    }
-    await this.requestOpenCodeCliSettingsData();
-  }
-
-  public async checkOpenCodeCliPluginUpdates(): Promise<void> {
-    try {
-      const results = await this.openCodeCliSettingsService.checkPluginUpdates();
-      this.postWebviewMessage({
-        type: "openCodeCliPluginUpdateCheckResult",
-        ok: true,
-        results,
-      });
-    } catch (error) {
-      const message = error instanceof Error ? error.message : String(error);
-      this.logger.error(
-        `[TerminalProvider] openCode plugin update check failed: ${message}`,
-      );
-      this.postWebviewMessage({
-        type: "openCodeCliPluginUpdateCheckResult",
-        ok: false,
-        error: message,
-      });
-    }
   }
 
   // ── OpenCode self-update UI bridge ──
@@ -1719,89 +1500,6 @@ export class TerminalProvider
     }
   }
 
-
-  public async updateOpenCodeCliPlugin(
-    index: number,
-    version: string,
-  ): Promise<void> {
-    try {
-      await this.openCodeCliSettingsService.updatePluginVersion(
-        index,
-        version,
-        this.resolveProjectDir(),
-      );
-      this.postWebviewMessage({
-        type: "openCodeCliSettingsSaveResult",
-        ok: true,
-        path: "plugins",
-      });
-    } catch (error) {
-      const message = error instanceof Error ? error.message : String(error);
-      this.logger.error(
-        `[TerminalProvider] openCode plugin version update failed: ${message}`,
-      );
-      this.postWebviewMessage({
-        type: "openCodeCliSettingsSaveResult",
-        ok: false,
-        path: "plugins",
-        error: message,
-      });
-    }
-    await this.requestOpenCodeCliSettingsData();
-  }
-
-  private resolveProjectDir(): string | undefined {
-    return vscode.workspace.workspaceFolders?.[0]?.uri.fsPath;
-  }
-
-  public async saveOpenCodeCliSetting(
-    path: string,
-    value: unknown,
-  ): Promise<void> {
-    try {
-      await this.openCodeCliSettingsService.save(path, value);
-      this.postWebviewMessage({
-        type: "openCodeCliSettingsSaveResult",
-        ok: true,
-        path,
-      });
-    } catch (error) {
-      const message = error instanceof Error ? error.message : String(error);
-      this.logger.error(
-        `[TerminalProvider] openCode settings save failed: ${message}`,
-      );
-      this.postWebviewMessage({
-        type: "openCodeCliSettingsSaveResult",
-        ok: false,
-        path,
-        error: message,
-      });
-    }
-    await this.requestOpenCodeCliSettingsData();
-  }
-
-  public async resetOpenCodeCliSetting(path: string): Promise<void> {
-    try {
-      await this.openCodeCliSettingsService.reset(path);
-      this.postWebviewMessage({
-        type: "openCodeCliSettingsSaveResult",
-        ok: true,
-        path,
-      });
-    } catch (error) {
-      const message = error instanceof Error ? error.message : String(error);
-      this.logger.error(
-        `[TerminalProvider] openCode settings reset failed: ${message}`,
-      );
-      this.postWebviewMessage({
-        type: "openCodeCliSettingsSaveResult",
-        ok: false,
-        path,
-        error: message,
-      });
-    }
-    await this.requestOpenCodeCliSettingsData();
-  }
 
   public async switchToInstance(
     instanceId: InstanceId,

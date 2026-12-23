@@ -55,21 +55,6 @@ export interface MessageRouterProviderBridge {
   formatDroppedFiles(paths: string[], useAtSyntax: boolean): string;
   formatPastedImage(tempPath: string): string | undefined;
   resendActiveSession(): void;
-  saveKeybind(id: string, chords: string[]): Promise<void>;
-  resetKeybind(id: string): Promise<void>;
-  requestKeymapData(): Promise<void>;
-  requestOpenCodeCliSettingsData(): Promise<void>;
-  saveOpenCodeCliSetting(path: string, value: unknown): Promise<void>;
-  resetOpenCodeCliSetting(path: string): Promise<void>;
-  addOpenCodeCliPlugin(packageName: string): Promise<void>;
-  removeOpenCodeCliPlugin(index: number): Promise<void>;
-  setOpenCodeCliPluginOptions(
-    index: number,
-    options: Record<string, unknown>,
-  ): Promise<void>;
-  clearOpenCodeCliPluginCache(name: string): Promise<void>;
-  checkOpenCodeCliPluginUpdates(): Promise<void>;
-  updateOpenCodeCliPlugin(index: number, version: string): Promise<void>;
   requestOpenCodeUpdateStatus(): Promise<void>;
   startOpenCodeUpdate(method: string): Promise<void>;
   checkOpenCodeUpdates(): Promise<void>;
@@ -200,73 +185,6 @@ export class MessageRouter {
         break;
       case "requestOpenCodeClientState":
         await this.provider.requestOpenCodeClientState();
-        break;
-      case "saveKeybind":
-        if (typeof message.id === "string" && Array.isArray(message.chords)) {
-          await this.provider.saveKeybind(message.id, message.chords.map(String));
-        }
-        break;
-      case "resetKeybind":
-        if (typeof message.id === "string") {
-          await this.provider.resetKeybind(message.id);
-        }
-        break;
-      case "requestKeymapData":
-        await this.provider.requestKeymapData();
-        break;
-      case "requestOpenCodeCliSettingsData":
-        await this.provider.requestOpenCodeCliSettingsData();
-        break;
-      case "saveOpenCodeCliSetting":
-        if (typeof message.path === "string") {
-          await this.provider.saveOpenCodeCliSetting(message.path, message.value);
-        }
-        break;
-      case "resetOpenCodeCliSetting":
-        if (typeof message.path === "string") {
-          await this.provider.resetOpenCodeCliSetting(message.path);
-        }
-        break;
-      case "addOpenCodeCliPlugin":
-        if (typeof message.packageName === "string") {
-          await this.provider.addOpenCodeCliPlugin(message.packageName);
-        }
-        break;
-      case "removeOpenCodeCliPlugin":
-        if (typeof message.index === "number") {
-          await this.provider.removeOpenCodeCliPlugin(message.index);
-        }
-        break;
-      case "checkOpenCodeCliPluginUpdates":
-        await this.provider.checkOpenCodeCliPluginUpdates();
-        break;
-      case "updateOpenCodeCliPlugin":
-        if (
-          typeof message.index === "number" &&
-          typeof message.version === "string"
-        ) {
-          await this.provider.updateOpenCodeCliPlugin(
-            message.index,
-            message.version,
-          );
-        }
-        break;
-      case "setOpenCodeCliPluginOptions":
-        if (
-          typeof message.index === "number" &&
-          message.options &&
-          typeof message.options === "object"
-        ) {
-          await this.provider.setOpenCodeCliPluginOptions(
-            message.index,
-            message.options,
-          );
-        }
-        break;
-      case "clearOpenCodeCliPluginCache":
-        if (typeof message.name === "string") {
-          await this.provider.clearOpenCodeCliPluginCache(message.name);
-        }
         break;
       case "requestOpenCodeUpdateStatus":
         await this.provider.requestOpenCodeUpdateStatus();

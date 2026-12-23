@@ -1,6 +1,4 @@
 import { useMemo } from "react";
-import { renderKeymapModals } from "../../keymap/markup";
-import { renderOpenCodeCliSettingsModal } from "../../opencode-cli-settings/markup";
 import { renderExtensionSettingsModal } from "../../extension-settings/markup";
 
 /**
@@ -21,8 +19,6 @@ export function DialogHost(): React.ReactElement {
   const markup = useMemo(
     () =>
       [
-        renderKeymapModals(),
-        renderOpenCodeCliSettingsModal(),
         renderExtensionSettingsModal(),
       ].join(""),
     [],

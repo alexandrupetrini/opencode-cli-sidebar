@@ -17,7 +17,7 @@ export type RequestHandler = (
  *
  * The terminal hot path (`terminalInput`, `terminalResize`, `terminalOutput`)
  * deliberately bypasses this class and stays on the flat `WebviewMessage`
- * union. Everything else — settings, keymap, sync, update dialogs — is a
+ * union. Everything else — settings, update dialogs, and other UI messages — is a
  * command here, which gives the webview a typed promise instead of a global
  * event soup.
  */

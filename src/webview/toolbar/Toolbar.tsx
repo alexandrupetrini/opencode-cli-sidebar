@@ -36,8 +36,6 @@ function buildTitleKeys(): Record<string, string> {
     extensionSettings: t("Extension Settings"),
     openExtensionSettings: t("Open Extension Settings"),
     keybindSettings: t("Keyboard Shortcut Settings"),
-    keymap: t("OpenCode Keymap"),
-    openCodeCliSettings: t("OpenCode CLI Config"),
     openCodeGlobalAgentsMd: t("Open Global AGENTS.md File"),
     openCodeGlobalConfig: t("Open OpenCode Config File"),
     openCodeSlimConfig: t("Open OMO-Slim Config File"),
@@ -113,14 +111,6 @@ export function Toolbar({ getHandle }: ToolbarProps): React.ReactElement {
       document.getElementById(id)?.addEventListener("click", handler);
     };
 
-    onClick("btn-keymap", () => {
-      void import("../keymap").then((m) => m.openKeymapModal());
-    });
-    onClick("btn-oc-cli-settings", () => {
-      void import("../opencode-cli-settings").then((m) =>
-        m.openOpenCodeCliSettingsModal(),
-      );
-    });
     onClick("btn-oc-agents-md", () => {
       postMessage({ type: "openOpenCodeGlobalFile", target: "agentsMd" });
     });

@@ -9,8 +9,6 @@ import { DialogHost } from "./shared/components/DialogHost";
 import { TerminalApp } from "./terminal/TerminalApp";
 import { getActiveTerminalHandle } from "./terminal/useTerminal";
 import { installHostMessageHandlers } from "./messages/host-handlers";
-import { initKeymapUi } from "./keymap";
-import { initOpenCodeCliSettingsUi } from "./opencode-cli-settings";
 import { initOpenCodeUpdateUi } from "./update";
 import { initExtensionSettingsUi } from "./extension-settings";
 
@@ -111,8 +109,6 @@ function boot(): void {
           );
         }
 
-        initKeymapUi();
-        initOpenCodeCliSettingsUi();
         initOpenCodeUpdateUi();
         initExtensionSettingsUi();
       });

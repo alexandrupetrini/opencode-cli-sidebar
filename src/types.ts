@@ -94,24 +94,6 @@ export type WebviewMessage =
   /** Toolbar client dropdown: switch between TypeScript and Rust Native. */
   | { type: "selectOpenCodeClient"; client: OpenCodeClientKind }
   | { type: "requestOpenCodeClientState" }
-  | { type: "saveKeybind"; id: string; chords: string[] }
-  | { type: "resetKeybind"; id: string }
-  | { type: "requestKeymapData" }
-  | { type: "requestOpenCodeCliSettingsData" }
-  | { type: "saveOpenCodeCliSetting"; path: string; value: unknown }
-  | { type: "resetOpenCodeCliSetting"; path: string }
-  | { type: "addOpenCodeCliPlugin"; packageName: string }
-  | { type: "removeOpenCodeCliPlugin"; index: number }
-  | { type: "checkOpenCodeCliPluginUpdates" }
-  | { type: "updateOpenCodeCliPlugin"; index: number; version: string }
-  /** Replace a plugin entry's whole `options` object. */
-  | {
-      type: "setOpenCodeCliPluginOptions";
-      index: number;
-      options: Record<string, unknown>;
-    }
-  /** Delete a stale plugin cache directory so OpenCode reinstalls it on restart. */
-  | { type: "clearOpenCodeCliPluginCache"; name: string }
   /** Webview boot: ask the host for the current OpenCode self-update status. */
   | { type: "requestOpenCodeUpdateStatus" }
   /** Method dialog confirmation; while blocked on nvm it means "fix and continue". */
@@ -178,81 +160,12 @@ export const MAX_IMAGE_SIZE = 10 * 1024 * 1024;
 
 export type FocusIndicatorMode = "off" | "bottomBorder" | "fullBorder";
 
-/** OpenCode TUI keybind catalog group. */
-export type KeymapGroup =
-  | "general"
-  | "session"
-  | "nav"
-  | "model"
-  | "input"
-  | "dialog"
-  | "diff"
-  | "whichkey";
-
-/** Built-in keybind entry (defaults come from OpenCode v2 Definitions/CommandMap). */
-export interface KeymapItem {
-  id: string;
-  group: KeymapGroup;
-  title: string;
-  desc: string;
-  /** Default binding: comma-separated chords, or "none". */
-  def: string;
-}
-
-export type OpenCodeCliSettingType =
-  | "boolean"
-  | "enum"
-  | "string"
-  | "number"
-  | "range"
-  | "readonly";
-
-export type OpenCodeCliSettingsGroupId =
-  | "appearance"
-  | "input"
-  | "session"
-  | "tabs"
-  | "diff"
-  | "terminal"
-  | "attention"
-  | "mini"
-  | "debug"
-  | "plugins"
-  | "keybinds";
-
 export interface OpenCodeThemeSwatch {
   bg?: string;
   panel?: string;
   primary?: string;
   accent?: string;
   text?: string;
-}
-
-export interface OpenCodeCliSettingOption {
-  value: string;
-  label: string;
-  /** Theme preview colors when this option is a theme. */
-  swatch?: OpenCodeThemeSwatch;
-}
-
-export interface OpenCodeCliSettingItem {
-  id: string;
-  group: OpenCodeCliSettingsGroupId;
-  title: string;
-  desc: string;
-  type: OpenCodeCliSettingType;
-  def: unknown;
-  options?: readonly OpenCodeCliSettingOption[];
-  min?: number;
-  max?: number;
-  step?: number;
-  /** Setting is only honored by the OpenCode Native client. */
-  nativeOnly?: boolean;
-}
-
-export interface OpenCodeCliSettingsGroupMeta {
-  id: OpenCodeCliSettingsGroupId;
-  title: string;
 }
 
 export type HostMessage =
@@ -308,42 +221,6 @@ export type HostMessage =
   | { type: "openCodeClientState"; state: OpenCodeClientState }
   /** Ask the webview to show the service-restart prompt for an upcoming terminal restart. */
   | { type: "showServiceRestartPrompt" }
-  | {
-      type: "keymapData";
-      items: KeymapItem[];
-      /** User overrides keyed by dotted command id. */
-      overrides: Record<string, string>;
-      configPath: string;
-    }
-  | { type: "keymapSaveResult"; ok: boolean; id?: string; error?: string }
-  | { type: "keymapError"; error: string }
-  | {
-      type: "openCodeCliSettingsData";
-      items: OpenCodeCliSettingItem[];
-      groups: OpenCodeCliSettingsGroupMeta[];
-      values: Record<string, unknown>;
-      overrides: Record<string, boolean>;
-      configPath: string;
-      themeOptions: OpenCodeCliSettingOption[];
-      plugins: unknown[];
-      /** Installed plugin versions from OpenCode's npm cache, keyed by package name. */
-      installedPluginVersions?: Record<string, string>;
-      /** npm latest version for plugins that follow latest, keyed by package name. */
-      pluginLatestVersions?: Record<string, string>;
-    }
-  | {
-      type: "openCodeCliSettingsSaveResult";
-      ok: boolean;
-      path?: string;
-      error?: string;
-    }
-  | {
-      type: "openCodeCliPluginUpdateCheckResult";
-      ok: boolean;
-      results?: OpenCodeCliPluginUpdateInfo[];
-      error?: string;
-    }
-  | { type: "openCodeCliSettingsError"; error: string }
   /** Full settings snapshot for the extension settings dialog. */
   | { type: "extensionSettingsData"; settings: ExtensionSettingsSnapshot }
   /** Per-control write feedback; failures carry a short reason. */
