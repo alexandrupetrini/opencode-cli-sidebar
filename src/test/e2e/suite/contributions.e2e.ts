@@ -134,6 +134,11 @@ suite("Package contribution metadata", () => {
         key: "ctrl+alt+a",
         mac: "cmd+alt+a",
       },
+      {
+        command: "workbench.action.focusActiveEditorGroup",
+        key: "ctrl+shift+a",
+        mac: "cmd+shift+a",
+      },
     ];
 
     for (const expected of expectedKeybindings) {

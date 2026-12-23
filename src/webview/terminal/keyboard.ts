@@ -59,6 +59,12 @@ export function createKeyboardHandler(options: KeyboardHandlerOptions = {}) {
   const isCopyShortcut = (event: KeyboardEvent): boolean =>
     event.code === "KeyC" && !event.altKey && isWorkbenchPrimaryModifier(event);
 
+  const isFocusEditorShortcut = (event: KeyboardEvent): boolean =>
+    event.code === "KeyA" &&
+    event.shiftKey &&
+    !event.altKey &&
+    isWorkbenchPrimaryModifier(event);
+
   const isLetterOrDigitChord = (event: KeyboardEvent): boolean =>
     !event.altKey &&
     (event.ctrlKey || event.metaKey) &&
@@ -114,6 +120,10 @@ export function createKeyboardHandler(options: KeyboardHandlerOptions = {}) {
       event.preventDefault();
       event.stopPropagation();
       options.copySelection?.();
+      return false;
+    }
+
+    if (isFocusEditorShortcut(event) && event.type === "keydown") {
       return false;
     }
 
