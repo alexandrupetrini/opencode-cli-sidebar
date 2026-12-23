@@ -35,7 +35,6 @@ import {
   resolveOpenCodeConfigDir,
   type OpenCodeGlobalFileTarget,
 } from "../services/openCodeConfigPath";
-import { getActiveConfigSyncService } from "../services/sync/syncServiceRegistry";
 import { toRelativeReference } from "./relativeReference";
 
 export interface MessageRouterProviderBridge {
@@ -100,7 +99,6 @@ export interface MessageRouterProviderBridge {
   ): Promise<void>;
   selectOpenCodeClient(client: OpenCodeClientKind): Promise<void>;
   requestOpenCodeClientState(): Promise<void>;
-  skipPreStartSync?: () => boolean;
   skipMagpieWait?: () => boolean;
 }
 
@@ -179,14 +177,6 @@ export class MessageRouter {
         break;
       case "serviceRestartPromptAnswer":
         this.provider.answerServiceRestartPrompt(message.action);
-        break;
-      case "webdavConfirmAnswer":
-        if (typeof message.requestId === "string") {
-          getActiveConfigSyncService()?.answerWebdavConfirm(
-            message.requestId,
-            message.confirmed === true,
-          );
-        }
         break;
       case "openSettings":
         this.provider.openSettings();
@@ -368,100 +358,6 @@ export class MessageRouter {
           );
         }
         break;
-      /* ===================== WebDAV config sync ===================== */
-      case "requestWebdavSyncData":
-        await getActiveConfigSyncService()?.requestSyncData();
-        break;
-      case "saveWebdavServerConfig":
-        await getActiveConfigSyncService()?.saveServerConfig(
-          message.config,
-          message.password,
-        );
-        break;
-      case "applyWebdavSyncOptions":
-        await getActiveConfigSyncService()?.applySyncOptions(message.options);
-        break;
-      case "testWebdavConnection":
-        await getActiveConfigSyncService()?.testConnection(message.draft);
-        break;
-      case "setWebdavItemEnabled":
-        if (typeof message.id === "string") {
-          await getActiveConfigSyncService()?.setItemEnabled(
-            message.id,
-            message.enabled,
-          );
-        }
-        break;
-      case "addWebdavItem":
-        if (typeof message.path === "string") {
-          await getActiveConfigSyncService()?.addItem(message.path);
-        }
-        break;
-      case "removeWebdavItem":
-        if (typeof message.id === "string") {
-          await getActiveConfigSyncService()?.removeItem(message.id);
-        }
-        break;
-      case "addWebdavExclude":
-        if (typeof message.path === "string") {
-          await getActiveConfigSyncService()?.addExclude(message.path);
-        }
-        break;
-      case "removeWebdavExclude":
-        if (typeof message.path === "string") {
-          await getActiveConfigSyncService()?.removeExclude(message.path);
-        }
-        break;
-      case "syncWebdavNow":
-        await getActiveConfigSyncService()?.syncNow();
-        break;
-      case "forcePullWebdav":
-        await getActiveConfigSyncService()?.forcePullFromServer();
-        break;
-      case "forcePushWebdav":
-        await getActiveConfigSyncService()?.forcePushToServer();
-        break;
-      case "requestWebdavLog":
-        await getActiveConfigSyncService()?.requestLog();
-        break;
-      case "clearWebdavHistory":
-        await getActiveConfigSyncService()?.clearHistory();
-        break;
-      case "resolveWebdavConflict":
-        if (
-          typeof message.id === "string" &&
-          (message.resolution === "local" || message.resolution === "remote")
-        ) {
-          await getActiveConfigSyncService()?.resolveConflict(
-            message.id,
-            message.resolution,
-          );
-        }
-        break;
-      case "resolveWebdavConflicts":
-        if (
-          Array.isArray(message.ids) &&
-          (message.resolution === "local" || message.resolution === "remote")
-        ) {
-          const ids = message.ids.filter(
-            (id): id is string => typeof id === "string",
-          );
-          if (ids.length > 0) {
-            await getActiveConfigSyncService()?.resolveConflicts(
-              ids,
-              message.resolution,
-            );
-          }
-        }
-        break;
-      case "openWebdavDiff":
-        if (typeof message.id === "string") {
-          await getActiveConfigSyncService()?.openDiff(message.id);
-        }
-        break;
-      case "skipPreStartSync":
-        await this.provider.skipPreStartSync?.();
-        return;
       case "skipMagpieWait":
         await this.provider.skipMagpieWait?.();
         return;

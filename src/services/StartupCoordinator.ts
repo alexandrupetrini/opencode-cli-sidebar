@@ -154,8 +154,8 @@ export class StartupCoordinator implements StartupGate, vscode.Disposable {
   /**
    * True while a window is bringing the service up.
    *
-   * Other work that must not touch the config directory, such as the startup
-   * WebDAV pass, uses this to decide whether waiting is worth it.
+   * Other work that must not touch the config directory uses this to decide
+   * whether waiting is worth it.
    */
   public isWarmupInFlight(): boolean {
     if (this.lockId !== undefined) {
