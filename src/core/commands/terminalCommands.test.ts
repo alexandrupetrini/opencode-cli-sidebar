@@ -29,6 +29,7 @@ type ProviderMock = Pick<
   TerminalProvider,
   | "startOpenCode"
   | "focus"
+  | "revealSidebarView"
   | "formatEditorReference"
   | "formatUriReference"
   | "formatFileReference"
@@ -42,6 +43,7 @@ function createProviderMock(): ProviderMock {
   return {
     startOpenCode: vi.fn(),
     focus: vi.fn(),
+    revealSidebarView: vi.fn(async () => undefined),
     formatEditorReference: vi.fn(),
     formatUriReference: vi.fn((uri) => `@${uri.fsPath}`),
     formatFileReference: vi.fn(
@@ -1091,18 +1093,14 @@ describe("registerTerminalCommands", () => {
     );
   });
 
-  it("returns the executeCommand promise from opencode-cli-sidebar.focus", () => {
+  it("reveals the terminal view from opencode-cli-sidebar.focus", async () => {
     const deps = createDependencies();
     const commands = registerAndGetCommands(deps);
     const focusCommand = getCommand(commands, "opencode-cli-sidebar.focus");
 
-    vi.mocked(vscode.commands.executeCommand).mockResolvedValueOnce(true);
+    await focusCommand();
 
-    const result = focusCommand();
-
-    expect(result).toBeDefined();
-    expect(result).toBe(vi.mocked(vscode.commands.executeCommand).mock.results[0]?.value);
-    expect(result).toHaveProperty("then");
+    expect(deps.provider?.revealSidebarView).toHaveBeenCalledOnce();
   });
 
   describe("checkOpenCodeUpdates command", () => {

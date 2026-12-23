@@ -4,7 +4,7 @@
   "views.container.title": "OpenCode CLI Sidebar",
   "views.terminal.name": "终端",
   "command.opencode-cli-sidebar.start.title": "启动 OpenCode",
-  "command.opencode-cli-sidebar.focus.title": "OpenCode CLI Sidebar：聚焦终端",
+  "command.opencode-cli-sidebar.focus.title": "OpenCode CLI Sidebar：聚焦终端视图",
   "command.opencode-cli-sidebar.sendToTerminal.title": "发送到活动终端",
   "command.opencode-cli-sidebar.sendAtMention.title": "发送到 Opencode",
   "command.opencode-cli-sidebar.sendAllOpenFiles.title": "发送所有打开的文件引用",

@@ -38,20 +38,13 @@ suite("Session flows", () => {
     );
   });
 
-  test("executes focus command", async () => {
+  test("registers the terminal-view focus command", async () => {
     const commands = await getRegisteredCommands();
+
     assertCommandRegistered(commands, "opencode-cli-sidebar.focus");
-
-    // The focus command delegates to the workbench view command, which the
-    // minimal test host does not register. Only exercise the command when
-    // its workbench counterpart is available.
-    if (!commands.includes("workbench.view.focus")) {
-      return;
-    }
-
-    await assert.doesNotReject(
-      async () =>
-        vscode.commands.executeCommand("opencode-cli-sidebar.focus"),
+    assertCommandRegistered(
+      commands,
+      "workbench.view.extension.opencode-cli-sidebarContainer",
     );
   });
 });

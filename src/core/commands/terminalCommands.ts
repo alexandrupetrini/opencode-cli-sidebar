@@ -535,12 +535,7 @@ export function registerTerminalCommands(
 
   const focusCommand = vscode.commands.registerCommand(
     "opencode-cli-sidebar.focus",
-    () => {
-      return vscode.commands.executeCommand(
-        "workbench.view.focus",
-        "opencode-cli-sidebar-view",
-      );
-    },
+    () => deps.provider?.revealSidebarView(),
   );
 
   const checkOpenCodeUpdatesCommand = vscode.commands.registerCommand(

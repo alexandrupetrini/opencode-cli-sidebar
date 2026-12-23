@@ -4,7 +4,7 @@
   "views.container.title": "OpenCode CLI Sidebar",
   "views.terminal.name": "Terminal",
   "command.opencode-cli-sidebar.start.title": "Start OpenCode",
-  "command.opencode-cli-sidebar.focus.title": "OpenCode CLI Sidebar: Focus Terminal",
+  "command.opencode-cli-sidebar.focus.title": "OpenCode CLI Sidebar: Focus on Terminal View",
   "command.opencode-cli-sidebar.sendToTerminal.title": "Send to Active Terminal",
   "command.opencode-cli-sidebar.sendAtMention.title": "Send to Opencode",
   "command.opencode-cli-sidebar.sendAllOpenFiles.title": "Send All Open File References",
