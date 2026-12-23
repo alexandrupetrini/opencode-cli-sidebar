@@ -1,5 +1,3 @@
-import * as path from "node:path";
-
 /**
  * Pure install-method detection for the OpenCode self-update flow,
  * mirroring opencode's own upgrade detection. Process execution is
@@ -74,9 +72,8 @@ export function parseUpgradeMethodChoices(
  * backslash paths and POSIX paths hit the same rule on any host.
  */
 function pathContains(binPath: string, ...segments: string[]): boolean {
-  const posix = segments.join("/");
-  const native = path.join(...segments);
-  return binPath.includes(posix) || binPath.includes(native);
+  const normalizedPath = binPath.replace(/\\/g, "/");
+  return normalizedPath.includes(segments.join("/"));
 }
 
 /**

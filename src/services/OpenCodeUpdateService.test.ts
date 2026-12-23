@@ -2042,10 +2042,10 @@ describe("OpenCodeUpdateService", () => {
     });
 
     it("resolves the absolute binary path so curl installs detect correctly", async () => {
-      // Path lookup uses `where` on win32 (the test host platform).
+      const lookupCommand = process.platform === "win32" ? "where" : "which";
       const curlPath = "C:\\Users\\sage\\.opencode\\bin\\opencode.exe";
       const exec = vi.fn(async (file: string, args: string[]) => {
-        if (file === "where" && args[0] === "opencode") {
+        if (file === lookupCommand && args[0] === "opencode") {
           return `${curlPath}\r\n`;
         }
         if (args[0] === "upgrade") {
@@ -2063,9 +2063,9 @@ describe("OpenCodeUpdateService", () => {
 
       // The resolved path is cached per binary.
       await service.getUpgradeMethodDetails();
-      expect(exec.mock.calls.filter(([file]) => file === "where")).toHaveLength(
-        1,
-      );
+      expect(
+        exec.mock.calls.filter(([file]) => file === lookupCommand),
+      ).toHaveLength(1);
     });
 
     it("falls back to the bare name when the path lookup fails", async () => {

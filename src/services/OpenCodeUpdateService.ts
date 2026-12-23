@@ -1205,7 +1205,7 @@ export class OpenCodeUpdateService implements vscode.Disposable {
     binary: string,
   ): Promise<string | undefined> {
     const direct = await getOpenCodeVersion(binary);
-    if (direct !== undefined || process.platform !== "win32") {
+    if (direct !== undefined) {
       return direct;
     }
     if (!(await detectNvmWindows(this.exec))) {
@@ -1322,9 +1322,6 @@ export class OpenCodeUpdateService implements vscode.Disposable {
     binary: string,
     signal?: AbortSignal,
   ): Promise<boolean> {
-    if (process.platform !== "win32") {
-      return false;
-    }
     try {
       await this.execUpgrade(
         "nvm",
