@@ -5,6 +5,13 @@ All notable changes to the "OpenCode CLI Sidebar" extension will be documented i
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+#### 6.1.2
+**Bug Fixes**
+- **Terminal**: Canonicalize workspace working directory casing on Windows so terminals start in the correct folder.
+
+**Improvements**
+- **Terminal**: Use a power icon instead of a circular arrow for the terminal restart button.
+
 #### 6.1.1
 **Bug Fixes**
 - **Terminal**: Encode non-ASCII input for OpenCode Native so typed characters outside the ASCII range are sent to the terminal correctly.
