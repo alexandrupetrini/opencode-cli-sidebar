@@ -12,7 +12,6 @@ import type {
   HostMessage,
 } from "../../types";
 import { postMessage } from "../shared/vscode-api";
-import { openSyncPanel } from "../sync";
 import { has, t } from "../shared/i18n/core";
 
 /** Look up a runtime string: shared dictionary first, English source second. */
@@ -56,8 +55,6 @@ interface GroupDef {
   label: string;
   intro?: string;
   settings: SettingDef[];
-  /** Config sync is a pointer to its own panel, not an editable group. */
-  sync?: boolean;
 }
 
 const SEVERITIES: EnumOption[] = [
@@ -313,12 +310,6 @@ const GROUPS: GroupDef[] = [
       },
     ],
   },
-  {
-    id: "sync",
-    label: "Config sync",
-    sync: true,
-    settings: [],
-  },
 ];
 
 const ALL_SETTINGS: SettingDef[] = GROUPS.flatMap((group) => group.settings);
@@ -493,19 +484,9 @@ function rowHtml(def: SettingDef): string {
   </div>`;
 }
 
-function syncPaneHtml(): string {
-  return `<div class="eset-sync">
-    <div class="eset-sync-title">${escapeHtml(tr("Config sync"))}</div>
-    <div class="eset-sync-text">${escapeHtml(tr("Sync your OpenCode configuration across machines. The sync panel has its own setup."))}</div>
-    <button type="button" class="eset-btn eset-btn--secondary" data-eset-open-sync>${escapeHtml(tr("Open config sync"))}</button>
-  </div>`;
-}
-
 function paneHtml(group: GroupDef): string {
   const on = group.id === state.activeGroup ? " is-on" : "";
-  const body = group.sync
-    ? syncPaneHtml()
-    : `${group.intro ? `<div class="eset-group-intro">${escapeHtml(tr(group.intro))}</div>` : ""}${group.settings.map(rowHtml).join("")}`;
+  const body = `${group.intro ? `<div class="eset-group-intro">${escapeHtml(tr(group.intro))}</div>` : ""}${group.settings.map(rowHtml).join("")}`;
   return `<div class="eset-pane${on}" data-eset-pane="${group.id}">${body}</div>`;
 }
 
@@ -954,10 +935,6 @@ function wireEvents(): void {
     if (target.closest("[data-eset-layer-switch]")) {
       selectScope("workspace");
       return;
-    }
-    if (target.closest("[data-eset-open-sync]")) {
-      closeDialog();
-      openSyncPanel("general");
     }
   });
 
