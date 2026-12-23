@@ -748,7 +748,7 @@ export class ExtensionLifecycle {
 
     const config = vscode.workspace.getConfiguration("opencode-cli-sidebar");
     if (config.get<boolean>("autoFocusOnSend", true)) {
-      vscode.commands.executeCommand("opencode-cli-sidebar.focus");
+      vscode.commands.executeCommand("opencode-cli-sidebar.focusTerminalView");
       setTimeout(() => {
         if (typeof this.tuiProvider?.focus === "function") {
           this.tuiProvider.focus();
@@ -825,7 +825,7 @@ export class ExtensionLifecycle {
 
     const config = vscode.workspace.getConfiguration("opencode-cli-sidebar");
     if (config.get<boolean>("autoFocusOnSend", true)) {
-      vscode.commands.executeCommand("opencode-cli-sidebar.focus");
+      vscode.commands.executeCommand("opencode-cli-sidebar.focusTerminalView");
       setTimeout(() => {
         if (typeof this.tuiProvider?.focus === "function") {
           this.tuiProvider.focus();

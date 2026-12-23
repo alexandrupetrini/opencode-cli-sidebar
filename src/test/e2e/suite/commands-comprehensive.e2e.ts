@@ -14,7 +14,7 @@ async function activateExtension(): Promise<vscode.Extension<unknown>> {
 const commandCategories = {
   core: [
     "opencode-cli-sidebar.start",
-    "opencode-cli-sidebar.focus",
+    "opencode-cli-sidebar.focusTerminalView",
     "opencode-cli-sidebar.paste",
   ],
   "file-reference": [

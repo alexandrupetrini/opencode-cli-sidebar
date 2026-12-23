@@ -25,7 +25,7 @@ suite("Session flows", () => {
     const commands = await getRegisteredCommands();
 
     assertCommandRegistered(commands, "opencode-cli-sidebar.start");
-    assertCommandRegistered(commands, "opencode-cli-sidebar.focus");
+    assertCommandRegistered(commands, "opencode-cli-sidebar.focusTerminalView");
     assertCommandRegistered(commands, "opencode-cli-sidebar.sendToOpencode");
   });
 
@@ -40,7 +40,7 @@ suite("Session flows", () => {
 
   test("executes focus command", async () => {
     const commands = await getRegisteredCommands();
-    assertCommandRegistered(commands, "opencode-cli-sidebar.focus");
+    assertCommandRegistered(commands, "opencode-cli-sidebar.focusTerminalView");
 
     // The focus command delegates to the workbench view command, which the
     // minimal test host does not register. Only exercise the command when
@@ -51,7 +51,7 @@ suite("Session flows", () => {
 
     await assert.doesNotReject(
       async () =>
-        vscode.commands.executeCommand("opencode-cli-sidebar.focus"),
+        vscode.commands.executeCommand("opencode-cli-sidebar.focusTerminalView"),
     );
   });
 });

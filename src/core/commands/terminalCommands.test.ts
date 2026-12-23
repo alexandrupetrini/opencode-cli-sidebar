@@ -42,6 +42,7 @@ function createProviderMock(): ProviderMock {
   return {
     startOpenCode: vi.fn(),
     focus: vi.fn(),
+    revealSidebarView: vi.fn(async () => undefined),
     formatEditorReference: vi.fn(),
     formatUriReference: vi.fn((uri) => `@${uri.fsPath}`),
     formatFileReference: vi.fn(
@@ -157,7 +158,7 @@ describe("registerTerminalCommands", () => {
         "opencode-cli-sidebar.sendToOpencode",
         "opencode-cli-sidebar.sendAbsoluteToOpencode",
         "opencode-cli-sidebar.paste",
-        "opencode-cli-sidebar.focus",
+        "opencode-cli-sidebar.focusTerminalView",
         "opencode-cli-sidebar.checkOpenCodeUpdates",
         "opencode-cli-sidebar.skipMagpieWait",
       ]),
@@ -206,7 +207,7 @@ describe("registerTerminalCommands", () => {
     );
     expect(deps.sendPrompt).toHaveBeenCalledWith("selected text\n");
     expect(vscode.commands.executeCommand).toHaveBeenCalledWith(
-      "opencode-cli-sidebar.focus",
+      "opencode-cli-sidebar.focusTerminalView",
     );
 
     vi.advanceTimersByTime(100);
@@ -260,7 +261,7 @@ describe("registerTerminalCommands", () => {
 
     expect(deps.sendPrompt).toHaveBeenCalledWith("text\n");
     expect(vscode.commands.executeCommand).not.toHaveBeenCalledWith(
-      "opencode-cli-sidebar.focus",
+      "opencode-cli-sidebar.focusTerminalView",
     );
 
     vi.runAllTimers();
@@ -1049,18 +1050,14 @@ describe("registerTerminalCommands", () => {
     );
   });
 
-  it("returns the executeCommand promise from opencode-cli-sidebar.focus", () => {
+  it("reveals and focuses the terminal view", async () => {
     const deps = createDependencies();
     const commands = registerAndGetCommands(deps);
-    const focusCommand = getCommand(commands, "opencode-cli-sidebar.focus");
+    const focusCommand = getCommand(commands, "opencode-cli-sidebar.focusTerminalView");
 
-    vi.mocked(vscode.commands.executeCommand).mockResolvedValueOnce(true);
+    await focusCommand();
 
-    const result = focusCommand();
-
-    expect(result).toBeDefined();
-    expect(result).toBe(vi.mocked(vscode.commands.executeCommand).mock.results[0]?.value);
-    expect(result).toHaveProperty("then");
+    expect(deps.provider?.revealSidebarView).toHaveBeenCalledTimes(1);
   });
 
   describe("checkOpenCodeUpdates command", () => {

@@ -18,7 +18,7 @@ suite("Command registration", () => {
     const commands = await vscode.commands.getCommands(true);
 
     assert.ok(commands.includes("opencode-cli-sidebar.start"));
-    assert.ok(commands.includes("opencode-cli-sidebar.focus"));
+    assert.ok(commands.includes("opencode-cli-sidebar.focusTerminalView"));
   });
 
   test("registers focus command without relying on internal workbench commands", async () => {
@@ -26,8 +26,8 @@ suite("Command registration", () => {
 
     const commands = await vscode.commands.getCommands(true);
     assert.ok(
-      commands.includes("opencode-cli-sidebar.focus"),
-      "opencode-cli-sidebar.focus should be registered",
+      commands.includes("opencode-cli-sidebar.focusTerminalView"),
+      "opencode-cli-sidebar.focusTerminalView should be registered",
     );
   });
 

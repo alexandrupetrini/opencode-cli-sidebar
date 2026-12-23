@@ -33,7 +33,7 @@ suite("Webview registration", () => {
 
     const commands = await vscode.commands.getCommands(true);
     assert.ok(
-      commands.includes("opencode-cli-sidebar.focus"),
+      commands.includes("opencode-cli-sidebar.focusTerminalView"),
       "Focus command should be registered to activate sidebar view",
     );
   });

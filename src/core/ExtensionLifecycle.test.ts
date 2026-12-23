@@ -629,7 +629,7 @@ describe("ExtensionLifecycle", () => {
       expect(startOpenCode).toHaveBeenCalledTimes(1);
       expect(appendPrompt).toHaveBeenCalledWith("ship it");
       expect(vscode.commands.executeCommand).toHaveBeenCalledWith(
-        "opencode-cli-sidebar.focus",
+        "opencode-cli-sidebar.focusTerminalView",
       );
       expect(focus).toHaveBeenCalledTimes(1);
       expect(terminalManager.writeToTerminal).not.toHaveBeenCalled();
@@ -749,7 +749,7 @@ describe("ExtensionLifecycle", () => {
         "fallback\n",
       );
       expect(vscode.commands.executeCommand).not.toHaveBeenCalledWith(
-        "opencode-cli-sidebar.focus",
+        "opencode-cli-sidebar.focusTerminalView",
       );
     });
   });
@@ -802,7 +802,7 @@ describe("ExtensionLifecycle", () => {
         "@packages/core ",
       );
       expect(vscode.commands.executeCommand).toHaveBeenCalledWith(
-        "opencode-cli-sidebar.focus",
+        "opencode-cli-sidebar.focusTerminalView",
       );
       expect(focus).toHaveBeenCalledTimes(1);
     });

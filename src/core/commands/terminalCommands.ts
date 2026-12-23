@@ -102,7 +102,7 @@ function focusSidebarIfConfigured(
 ): void {
   const config = vscode.workspace.getConfiguration("opencode-cli-sidebar");
   if (config.get<boolean>("autoFocusOnSend", true)) {
-    vscode.commands.executeCommand("opencode-cli-sidebar.focus");
+    vscode.commands.executeCommand("opencode-cli-sidebar.focusTerminalView");
     setTimeout(() => {
       provider?.focus();
     }, 100);
@@ -511,12 +511,9 @@ export function registerTerminalCommands(
   );
 
   const focusCommand = vscode.commands.registerCommand(
-    "opencode-cli-sidebar.focus",
-    () => {
-      return vscode.commands.executeCommand(
-        "workbench.view.focus",
-        "opencode-cli-sidebar-view",
-      );
+    "opencode-cli-sidebar.focusTerminalView",
+    async () => {
+      await deps.provider?.revealSidebarView();
     },
   );
 

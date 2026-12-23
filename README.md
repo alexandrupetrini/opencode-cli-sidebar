@@ -50,7 +50,7 @@ The extension uses a hybrid communication approach:
 
 - **OpenCode CLI Sidebar: Start OpenCode** - Manually start OpenCode
 - **OpenCode CLI Sidebar: Paste** - Paste text into the terminal
-- **OpenCode CLI Sidebar: Focus Terminal** - Focus the sidebar terminal
+- **OpenCode CLI Sidebar: Focus on Terminal View** - Reveal and focus the terminal view
 
 ### File Reference Commands
 

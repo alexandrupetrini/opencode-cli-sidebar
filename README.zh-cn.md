@@ -49,7 +49,7 @@
 
 - **OpenCode CLI Sidebar: Start OpenCode** - 手动启动 OpenCode
 - **OpenCode CLI Sidebar: Paste** - 粘贴文本到终端
-- **OpenCode CLI Sidebar: Focus Terminal** - 聚焦侧边栏终端
+- **OpenCode CLI Sidebar：聚焦终端视图** - 显示并聚焦终端视图
 
 ### 文件引用命令
 
