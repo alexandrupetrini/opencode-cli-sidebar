@@ -95,8 +95,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Links**: Handle CJK-glued paths and URLs and replace the web-links addon for more reliable link detection.
 - **L10n**: Add Simplified Chinese (zh-cn) translations.
 
-**Improvements**
-- **L10n**: Restructure sync panel strings for easier localization.
 
 #### 5.7.0
 **New Features**
@@ -172,7 +170,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 #### 5.5.0
 **New Features**
-- **Sync**: Add WebDAV config sync.
 - **Sync**: Add ETag-guarded conflict resolution and per-direction history counts.
 - **Keymap**: Prompt before overwriting conflicting shortcut bindings.
 
