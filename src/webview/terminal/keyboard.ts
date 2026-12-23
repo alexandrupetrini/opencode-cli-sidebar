@@ -54,10 +54,16 @@ export function createKeyboardHandler(options: KeyboardHandlerOptions = {}) {
       : event.ctrlKey && !event.metaKey;
 
   const isPasteShortcut = (event: KeyboardEvent): boolean =>
-    event.code === "KeyV" && !event.altKey && isWorkbenchPrimaryModifier(event);
+    event.code === "KeyV" &&
+    !event.altKey &&
+    !event.shiftKey &&
+    isWorkbenchPrimaryModifier(event);
 
   const isCopyShortcut = (event: KeyboardEvent): boolean =>
-    event.code === "KeyC" && !event.altKey && isWorkbenchPrimaryModifier(event);
+    event.code === "KeyC" &&
+    !event.altKey &&
+    !event.shiftKey &&
+    isWorkbenchPrimaryModifier(event);
 
   const isLetterOrDigitChord = (event: KeyboardEvent): boolean =>
     (event.ctrlKey || event.metaKey) && isLetterOrDigitCode(event.code);

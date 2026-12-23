@@ -51,7 +51,8 @@ The extension uses a hybrid communication approach:
 
 - **OpenCode CLI Sidebar: Start OpenCode** - Manually start OpenCode
 - **OpenCode CLI Sidebar: Paste** - Paste text into the terminal
-- **OpenCode CLI Sidebar: Focus Terminal** - Focus the sidebar terminal
+- **OpenCode CLI Sidebar: Focus on Terminal View** - Focus the sidebar terminal
+- **OpenCode CLI Sidebar: Focus Active Editor** - Focus the active editor from the OpenCode view
 
 ### File Reference Commands
 
@@ -65,12 +66,16 @@ The extension uses a hybrid communication approach:
 
 ### Keyboard Shortcuts
 
-| Shortcut                       | Command             | Context                        |
-| ------------------------------ | ------------------- | ------------------------------ |
-| `Alt+A`                      | Send File Reference | Editor or Terminal             |
-| `Cmd+Alt+A` / `Ctrl+Alt+A` | Send All Open Files | Editor or Terminal             |
-| `Cmd+V` / `Ctrl+V`         | Paste               | Terminal focused               |
-| `Ctrl+P`                     | Pass through        | Terminal focused (passthrough) |
+| Shortcut                         | Command                   | Context                         |
+| -------------------------------- | ------------------------- | ------------------------------- |
+| `Alt+A`                          | Send File Reference       | Editor or Terminal              |
+| `Cmd+Alt+A` / `Ctrl+Alt+A`      | Send All Open Files       | Editor or Terminal              |
+| `Cmd+V` / `Ctrl+V`              | Paste                     | Terminal focused                |
+| `Ctrl+P`                         | Pass through              | Terminal focused (passthrough)  |
+| `Cmd+Shift+A` / `Ctrl+Shift+A`  | Focus Active Editor       | OpenCode view focused           |
+| `Cmd+Shift+L` / `Ctrl+Shift+L`  | Focus on Terminal View    | Editor area focused             |
+
+`Ctrl+Shift+L` / `Cmd+Shift+L` overrides VS Code's default “Select All Occurrences” shortcut while the editor area has focus.
 
 ### Context Menu Options
 
@@ -194,7 +199,7 @@ Available settings in VS Code settings (`Cmd+,` / `Ctrl+,`):
 | `opencode-cli-sidebar.fileSendMode`              | string  | `"attachment"`   | File send method: `attachment` (falls back to path text) or `path`                            |
 | `opencode-cli-sidebar.shellPath`                 | string  | `""`             | Custom shell path (empty = VS Code default)                                                       |
 | `opencode-cli-sidebar.shellArgs`                 | array   | `[]`             | Custom shell arguments                                                                            |
-| `opencode-cli-sidebar.sendKeybindingsToShell`    | boolean | `true`           | Send Ctrl/Cmd shortcuts to terminal                                                               |
+| `opencode-cli-sidebar.sendKeybindingsToShell`    | boolean | `true`           | Send unshifted Ctrl/Cmd letter or number shortcuts without Alt to the terminal; Ctrl/Cmd+Alt or Ctrl/Cmd+Shift letter/number chords remain available to VS Code |
 | `opencode-cli-sidebar.focusIndicatorMode`        | string  | `"bottomBorder"` | Focus indicator when the sidebar has keyboard focus: `off`, `bottomBorder`, or `fullBorder` |
 | `opencode-cli-sidebar.focusIndicatorBorderWidth` | number  | `2`              | Focus indicator border width in pixels (1-8)                                                      |
 

@@ -48,6 +48,57 @@ describe("terminal keyboard handler", () => {
     expect(event.stopPropagation).not.toHaveBeenCalled();
   });
 
+  it("lets Ctrl+Shift+V reach VS Code instead of handling it as terminal paste", () => {
+    const requestPaste = vi.fn();
+    const { handler } = createKeyboardHandler({
+      isMac: false,
+      sendKeybindingsToShell: true,
+      requestPaste,
+    });
+    const event = {
+      type: "keydown",
+      code: "KeyV",
+      key: "V",
+      ctrlKey: true,
+      metaKey: false,
+      altKey: false,
+      shiftKey: true,
+      getModifierState: vi.fn(() => false),
+      preventDefault: vi.fn(),
+      stopPropagation: vi.fn(),
+    } as unknown as KeyboardEvent;
+
+    expect(handler(event)).toBe(false);
+    expect(requestPaste).not.toHaveBeenCalled();
+    expect(event.preventDefault).not.toHaveBeenCalled();
+  });
+
+  it("lets Ctrl+Shift+C reach VS Code instead of copying terminal selection", () => {
+    const copySelection = vi.fn();
+    const { handler } = createKeyboardHandler({
+      isMac: false,
+      sendKeybindingsToShell: true,
+      hasSelection: () => true,
+      copySelection,
+    });
+    const event = {
+      type: "keydown",
+      code: "KeyC",
+      key: "C",
+      ctrlKey: true,
+      metaKey: false,
+      altKey: false,
+      shiftKey: true,
+      getModifierState: vi.fn(() => false),
+      preventDefault: vi.fn(),
+      stopPropagation: vi.fn(),
+    } as unknown as KeyboardEvent;
+
+    expect(handler(event)).toBe(false);
+    expect(copySelection).not.toHaveBeenCalled();
+    expect(event.preventDefault).not.toHaveBeenCalled();
+  });
+
   it("keeps AltGraph input routed to the terminal", () => {
     const { handler } = createKeyboardHandler({
       isMac: false,

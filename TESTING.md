@@ -43,8 +43,11 @@ Option B: Via VS Code UI
    - OpenCode should start automatically
    - You should see the OpenCode CLI Sidebar interface
 
-3. **Test commands**
+3. **Test commands and focus shortcuts**
    - Try: `OpenCode CLI Sidebar: Start OpenCode`
+   - Focus the OpenCode view, press `Ctrl+Shift+A` (`Cmd+Shift+A` on macOS), and verify the active editor receives focus.
+   - Focus the editor area, press `Ctrl+Shift+L` (`Cmd+Shift+L` on macOS), and verify the OpenCode terminal view receives focus.
+   - Verify neither shortcut is typed into OpenCode.
 
 4. **Test terminal interaction**
    - Type commands in the terminal
@@ -94,19 +97,19 @@ For rapid testing during development:
 - Reload VS Code window (Cmd+R)
 - Check Output → Extension Host logs
 
-## Automated Testing (Future)
+## Automated Testing
 
-Testing framework setup:
+Run the unit tests and lint checks with:
 
 ```bash
-npm install --save-dev @vscode/test-electron
 npm run test
+npm run lint
 ```
 
-Test areas to cover:
+Run the VS Code extension-host tests separately with:
 
-- [ ] Extension activation
-- [ ] Terminal process lifecycle
-- [ ] WebView message passing
-- [ ] Configuration handling
-- [ ] Command registration
+```bash
+npm run test:e2e
+```
+
+The E2E command compiles the extension and E2E tests before launching VS Code.

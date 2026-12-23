@@ -5,6 +5,13 @@ All notable changes to the "OpenCode CLI Sidebar" extension will be documented i
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+#### Unreleased
+**New Features**
+- **Focus**: Add commands and Ctrl+Shift+A / Ctrl+Shift+L shortcuts to move focus between the OpenCode view and editor.
+
+**Bug Fixes**
+- **WebView**: Let Shift-modified shortcuts reach VS Code instead of handling them as terminal paste or copy.
+
 #### 6.1.2
 **Bug Fixes**
 - **Terminal**: Canonicalize workspace working directory casing on Windows so terminals start in the correct folder.

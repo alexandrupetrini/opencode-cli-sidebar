@@ -50,7 +50,8 @@
 
 - **OpenCode CLI Sidebar: Start OpenCode** - 手动启动 OpenCode
 - **OpenCode CLI Sidebar: Paste** - 粘贴文本到终端
-- **OpenCode CLI Sidebar: Focus Terminal** - 聚焦侧边栏终端
+- **OpenCode CLI Sidebar：聚焦终端视图** - 聚焦侧边栏终端
+- **OpenCode CLI Sidebar：聚焦活动编辑器** - 从 OpenCode 视图聚焦活动编辑器
 
 ### 文件引用命令
 
@@ -64,12 +65,16 @@
 
 ### 键盘快捷键
 
-| 快捷键                    | 功能             | 适用场景                  |
-| ------------------------- | ---------------- | ------------------------- |
-| `Alt+A`                    | 发送文件引用     | 编辑器或终端              |
-| `Cmd+Alt+A` / `Ctrl+Alt+A` | 发送所有打开文件 | 编辑器或终端              |
-| `Cmd+V` / `Ctrl+V`         | 粘贴             | 终端聚焦时                |
-| `Ctrl+P`                   | 透传             | 终端聚焦时（透传）        |
+| 快捷键                          | 功能                 | 适用场景                         |
+| ------------------------------ | -------------------- | -------------------------------- |
+| `Alt+A`                         | 发送文件引用         | 编辑器或终端                     |
+| `Cmd+Alt+A` / `Ctrl+Alt+A`     | 发送所有打开文件     | 编辑器或终端                     |
+| `Cmd+V` / `Ctrl+V`             | 粘贴                 | 终端聚焦时                       |
+| `Ctrl+P`                        | 透传                 | 终端聚焦时（透传）               |
+| `Cmd+Shift+A` / `Ctrl+Shift+A` | 聚焦活动编辑器       | OpenCode 视图聚焦时              |
+| `Cmd+Shift+L` / `Ctrl+Shift+L` | 聚焦终端视图         | 编辑器区域聚焦时                 |
+
+编辑器区域聚焦时，`Cmd+Shift+L` / `Ctrl+Shift+L` 会覆盖 VS Code 默认的“选择所有出现项”快捷键。
 
 ### 右键菜单
 
@@ -190,7 +195,7 @@
 | `opencode-cli-sidebar.fileSendMode`     | string  | `"attachment"`    | 文件发送方式：`attachment` 以附件发送，失败或超限时回退路径文本；`path` 始终发送路径文本 |
 | `opencode-cli-sidebar.shellPath`        | string  | `""`              | 自定义 Shell 路径（空 = VS Code 默认）    |
 | `opencode-cli-sidebar.shellArgs`        | array   | `[]`              | 自定义 Shell 参数                         |
-| `opencode-cli-sidebar.sendKeybindingsToShell` | boolean | `true`       | 将 Ctrl/Cmd 快捷键发送到终端              |
+| `opencode-cli-sidebar.sendKeybindingsToShell` | boolean | `true`       | 将不带 Alt/Shift 的 Ctrl/Cmd 字母或数字快捷键发送到终端；带 Alt 或 Shift 的 Ctrl/Cmd 字母/数字组合仍由 VS Code 处理 |
 | `opencode-cli-sidebar.focusIndicatorMode` | string | `"bottomBorder"` | 侧边栏获得键盘焦点时的指示样式：`off`、`bottomBorder` 或 `fullBorder` |
 | `opencode-cli-sidebar.focusIndicatorBorderWidth` | number | `2` | 焦点指示器边框宽度（像素，1-8） |
 
