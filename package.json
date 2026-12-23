@@ -167,6 +167,12 @@
         "when": "focusedView == 'opencode-cli-sidebar-view'"
       },
       {
+        "command": "opencode-cli-sidebar.focusTerminalView",
+        "key": "ctrl+shift+l",
+        "mac": "cmd+shift+l",
+        "when": "editorTextFocus || focusedView == 'opencode-cli-sidebar-view'"
+      },
+      {
         "command": "-workbench.action.quickOpen",
         "key": "ctrl+p",
         "when": "focusedView == 'opencode-cli-sidebar-view'"

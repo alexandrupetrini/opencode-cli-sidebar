@@ -139,6 +139,11 @@ suite("Package contribution metadata", () => {
         key: "ctrl+shift+a",
         mac: "cmd+shift+a",
       },
+      {
+        command: "opencode-cli-sidebar.focusTerminalView",
+        key: "ctrl+shift+l",
+        mac: "cmd+shift+l",
+      },
     ];
 
     for (const expected of expectedKeybindings) {

@@ -65,6 +65,12 @@ export function createKeyboardHandler(options: KeyboardHandlerOptions = {}) {
     !event.altKey &&
     isWorkbenchPrimaryModifier(event);
 
+  const isFocusTerminalViewShortcut = (event: KeyboardEvent): boolean =>
+    event.code === "KeyL" &&
+    event.shiftKey &&
+    !event.altKey &&
+    isWorkbenchPrimaryModifier(event);
+
   const isLetterOrDigitChord = (event: KeyboardEvent): boolean =>
     !event.altKey &&
     (event.ctrlKey || event.metaKey) &&
@@ -123,7 +129,10 @@ export function createKeyboardHandler(options: KeyboardHandlerOptions = {}) {
       return false;
     }
 
-    if (isFocusEditorShortcut(event) && event.type === "keydown") {
+    if (
+      (isFocusEditorShortcut(event) || isFocusTerminalViewShortcut(event)) &&
+      event.type === "keydown"
+    ) {
       return false;
     }
 
