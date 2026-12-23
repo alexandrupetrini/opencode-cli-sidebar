@@ -1,7 +1,8 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi } from "vitest";
 import {
   normalizeComparablePath,
   isWindowsAbsolutePath,
+  canonicalizeWorkspacePath,
 } from "./pathUtils";
 
 describe("normalizeComparablePath", () => {
@@ -133,6 +134,62 @@ describe("normalizeComparablePath", () => {
     expect(normalizeComparablePath("D:\\Projects/foo\\bar", {}, "win32")).toBe(
       "d:/projects/foo/bar",
     );
+  });
+});
+
+describe("canonicalizeWorkspacePath", () => {
+  it("returns non-Windows paths unchanged without touching the filesystem", () => {
+    const realpath = vi.fn(() => "/canonical");
+    expect(
+      canonicalizeWorkspacePath("d:/workspace/project", {
+        platform: "linux",
+        realpath,
+      }),
+    ).toBe("d:/workspace/project");
+    expect(realpath).not.toHaveBeenCalled();
+  });
+
+  it("returns empty paths unchanged", () => {
+    const realpath = vi.fn(() => "C:\\canonical");
+    expect(
+      canonicalizeWorkspacePath("", { platform: "win32", realpath }),
+    ).toBe("");
+    expect(realpath).not.toHaveBeenCalled();
+  });
+
+  it("uses the canonical filesystem casing on Windows", () => {
+    const realpath = vi.fn(() => "D:\\Workspace\\project");
+    expect(
+      canonicalizeWorkspacePath("d:\\workspace\\project", {
+        platform: "win32",
+        realpath,
+      }),
+    ).toBe("D:\\Workspace\\project");
+    expect(realpath).toHaveBeenCalledWith("d:\\workspace\\project");
+  });
+
+  it("uppercases the drive letter when the path cannot be resolved", () => {
+    const realpath = vi.fn(() => {
+      throw new Error("ENOENT");
+    });
+    expect(
+      canonicalizeWorkspacePath("d:\\Workspace\\project", {
+        platform: "win32",
+        realpath,
+      }),
+    ).toBe("D:\\Workspace\\project");
+  });
+
+  it("leaves UNC paths unchanged when the path cannot be resolved", () => {
+    const realpath = vi.fn(() => {
+      throw new Error("ENOENT");
+    });
+    expect(
+      canonicalizeWorkspacePath("\\\\server\\share\\project", {
+        platform: "win32",
+        realpath,
+      }),
+    ).toBe("\\\\server\\share\\project");
   });
 });
 

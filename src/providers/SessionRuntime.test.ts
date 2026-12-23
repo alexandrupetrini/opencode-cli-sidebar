@@ -1,3 +1,4 @@
+import * as fs from "node:fs";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import * as vscodeApi from "vscode";
 import type * as nodePtyTypes from "../test/mocks/node-pty";
@@ -205,6 +206,32 @@ describe("SessionRuntime (native-only)", () => {
     expect(createTerminal).toHaveBeenCalledTimes(1);
     expect(createTerminal.mock.calls[0][8]).toBe("csiu");
   });
+
+  it.runIf(process.platform === "win32")(
+    "canonicalizes the workspace cwd casing passed to the terminal",
+    async () => {
+      const canonicalCwd = fs.realpathSync.native(process.cwd());
+      const lowercaseDriveCwd = `${canonicalCwd[0].toLowerCase()}${canonicalCwd.slice(1)}`;
+      vscode.workspace.workspaceFolders = [
+        { uri: { fsPath: lowercaseDriveCwd } },
+      ] as any;
+      instanceStore.upsert({
+        config: { id: "default" },
+        runtime: { terminalKey: "default" },
+        state: "disconnected",
+      });
+
+      sessionRuntime = createSessionRuntime();
+      const createTerminal = vi
+        .spyOn(terminalManager, "createTerminal")
+        .mockImplementation(() => ({}) as never);
+
+      await sessionRuntime.startOpenCode();
+
+      expect(createTerminal).toHaveBeenCalledTimes(1);
+      expect(createTerminal.mock.calls[0][7]).toBe(canonicalCwd);
+    },
+  );
 
   it("leaves input raw for the TypeScript client", async () => {
     instanceStore.upsert({

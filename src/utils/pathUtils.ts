@@ -1,3 +1,4 @@
+import * as fs from "node:fs";
 import path from "node:path";
 
 export interface NormalizePathOptions {
@@ -57,4 +58,39 @@ export function normalizeComparablePath(
  */
 export function isWindowsAbsolutePath(filePath: string): boolean {
   return /^[a-zA-Z]:[/\\]/.test(filePath) || /^[/\\]{2}/.test(filePath);
+}
+
+export interface CanonicalizeWorkspacePathOptions {
+  platform?: NodeJS.Platform;
+  realpath?: (input: string) => string;
+}
+
+/**
+ * Resolves a workspace path to the filesystem's canonical casing on Windows.
+ *
+ * OpenCode Native keys its `tabs.json` tab groups by the raw
+ * `std::env::current_dir()` string. VS Code workspace URIs can preserve a
+ * lowercase drive letter (e.g. `d:\repo`), while Windows terminals report the
+ * canonical casing (`D:\repo`), splitting the same directory into two tab
+ * buckets. Canonicalizing here keeps the pty cwd consistent with the terminal.
+ */
+export function canonicalizeWorkspacePath(
+  pathValue: string,
+  options: CanonicalizeWorkspacePathOptions = {},
+): string {
+  const { platform = process.platform } = options;
+  if (!pathValue || platform !== "win32") {
+    return pathValue;
+  }
+
+  const realpath =
+    options.realpath ??
+    ((input: string) => fs.realpathSync.native(input));
+  try {
+    return realpath(pathValue);
+  } catch {
+    return /^[a-z]:/.test(pathValue)
+      ? `${pathValue[0].toUpperCase()}${pathValue.slice(1)}`
+      : pathValue;
+  }
 }

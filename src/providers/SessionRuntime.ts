@@ -1,6 +1,7 @@
 import * as os from "os";
 import * as vscode from "vscode";
 import { l10n } from "../i18n";
+import { canonicalizeWorkspacePath } from "../utils/pathUtils";
 import { OutputCaptureManager } from "../services/OutputCaptureManager";
 import { OpenCodeApiClient } from "../services/OpenCodeApiClient";
 import type { OpenCodeGenerateConnection } from "../services/OpenCodeGenerateClient";
@@ -773,16 +774,25 @@ export class SessionRuntime {
   public resolveStartupWorkspacePath(): StartupWorkspaceResolution {
     const instanceWorkspacePath = this.resolveWorkspacePathFromActiveInstance();
     if (instanceWorkspacePath) {
-      return { workspacePath: instanceWorkspacePath, isWorkspaceScoped: true };
+      return {
+        workspacePath: canonicalizeWorkspacePath(instanceWorkspacePath),
+        isWorkspaceScoped: true,
+      };
     }
 
     const workspaceFolderPath =
       vscode.workspace.workspaceFolders?.[0]?.uri.fsPath;
     if (workspaceFolderPath) {
-      return { workspacePath: workspaceFolderPath, isWorkspaceScoped: true };
+      return {
+        workspacePath: canonicalizeWorkspacePath(workspaceFolderPath),
+        isWorkspaceScoped: true,
+      };
     }
 
-    return { workspacePath: os.homedir(), isWorkspaceScoped: false };
+    return {
+      workspacePath: canonicalizeWorkspacePath(os.homedir()),
+      isWorkspaceScoped: false,
+    };
   }
 
   public resolveWorkspacePathFromActiveInstance(): string | undefined {

@@ -82,6 +82,26 @@ describe("TerminalManager", () => {
       expect(exitHandler).not.toHaveBeenCalled();
     });
 
+    it("should canonicalize the Windows workspace cwd before spawning", () => {
+      Object.defineProperty(process, "platform", {
+        value: "win32",
+      });
+
+      manager.createTerminal(
+        "test-id",
+        "opencode",
+        undefined,
+        undefined,
+        undefined,
+        undefined,
+        undefined,
+        "d:\\Workspace\\project",
+      );
+
+      const spawnCall = vi.mocked(nodePty.spawn).mock.calls[0];
+      expect(spawnCall[2].cwd).toBe("D:\\Workspace\\project");
+    });
+
     it("should pass custom environment variables to process", () => {
       const customEnv = {
         _EXTENSION_OPENCODE_PORT: "8080",

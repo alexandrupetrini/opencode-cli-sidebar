@@ -6,6 +6,7 @@ import {
   encodeNativeClientInput,
   type TerminalInputEncoding,
 } from "../utils/nativeInput";
+import { canonicalizeWorkspacePath } from "../utils/pathUtils";
 
 export interface Terminal {
   id: string;
@@ -75,14 +76,15 @@ export class TerminalManager {
       ...env,
     } as Record<string, string>;
 
+    const resolvedCwd =
+      cwd ||
+      vscode.workspace.workspaceFolders?.[0]?.uri.fsPath ||
+      os.homedir();
     const ptyProcess = pty.spawn(shell, ptyArgs, {
       name: "xterm-256color",
       cols: cols || 80,
       rows: rows || 24,
-      cwd:
-        cwd ||
-        vscode.workspace.workspaceFolders?.[0]?.uri.fsPath ||
-        os.homedir(),
+      cwd: canonicalizeWorkspacePath(resolvedCwd),
       env: mergedEnv,
       handleFlowControl: false,
     });
