@@ -60,11 +60,9 @@ export function createKeyboardHandler(options: KeyboardHandlerOptions = {}) {
     event.code === "KeyC" && !event.altKey && isWorkbenchPrimaryModifier(event);
 
   const isLetterOrDigitChord = (event: KeyboardEvent): boolean =>
-    !event.altKey &&
-    (event.ctrlKey || event.metaKey) &&
-    isLetterOrDigitCode(event.code);
+    (event.ctrlKey || event.metaKey) && isLetterOrDigitCode(event.code);
 
-  /** Control chords that shells/TUIs always expect (never suppress for IDE). */
+  /** Unshifted Ctrl+letter controls that shells/TUIs always expect. */
   const ALWAYS_TERMINAL_CONTROL = new Set([
     "KeyC",
     "KeyD",
@@ -114,6 +112,17 @@ export function createKeyboardHandler(options: KeyboardHandlerOptions = {}) {
       event.preventDefault();
       event.stopPropagation();
       options.copySelection?.();
+      return false;
+    }
+
+    // Keep Alt- and Shift-modified primary chords available to VS Code
+    // keybindings, even when normal Ctrl/Cmd letter chords are routed to the
+    // TUI. AltGraph is excluded so international input still reaches xterm.
+    if (
+      isWorkbenchPrimaryModifier(event) &&
+      (event.altKey || event.shiftKey) &&
+      !event.getModifierState("AltGraph")
+    ) {
       return false;
     }
 

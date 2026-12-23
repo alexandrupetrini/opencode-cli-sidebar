@@ -134,15 +134,28 @@ suite("Package contribution metadata", () => {
         key: "ctrl+alt+a",
         mac: "cmd+alt+a",
       },
+      {
+        command: "opencode-cli-sidebar.focusActiveEditor",
+        key: "ctrl+shift+a",
+        mac: "cmd+shift+a",
+        when: "focusedView == 'opencode-cli-sidebar-view'",
+      },
+      {
+        command: "opencode-cli-sidebar.focus",
+        key: "ctrl+shift+l",
+        mac: "cmd+shift+l",
+        when: "editorAreaFocus",
+      },
     ];
 
     for (const expected of expectedKeybindings) {
       assert.ok(
         keybindings.some(
-          ({ command, key, mac }) =>
+          ({ command, key, mac, when }) =>
             command === expected.command &&
             key === expected.key &&
-            mac === expected.mac,
+            mac === expected.mac &&
+            (expected.when === undefined || when === expected.when),
         ),
         `${expected.command} should have ${expected.mac} keybinding`,
       );

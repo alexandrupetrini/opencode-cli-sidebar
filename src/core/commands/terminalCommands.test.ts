@@ -147,7 +147,7 @@ describe("registerTerminalCommands", () => {
     vi.useRealTimers();
   });
 
-  it("registers all 9 terminal commands", () => {
+  it("registers all terminal commands", () => {
     const commands = registerAndGetCommands(createDependencies());
 
     expect(Array.from(commands.keys())).toEqual(
@@ -160,11 +160,12 @@ describe("registerTerminalCommands", () => {
         "opencode-cli-sidebar.sendAbsoluteToOpencode",
         "opencode-cli-sidebar.paste",
         "opencode-cli-sidebar.focus",
+        "opencode-cli-sidebar.focusActiveEditor",
         "opencode-cli-sidebar.checkOpenCodeUpdates",
         "opencode-cli-sidebar.skipMagpieWait",
       ]),
     );
-    expect(commands.size).toBe(18);
+    expect(commands.size).toBe(19);
   });
 
   it("forwards the magpie skip to the injected gate and returns its result", () => {
@@ -1101,6 +1102,21 @@ describe("registerTerminalCommands", () => {
     await focusCommand();
 
     expect(deps.provider?.revealSidebarView).toHaveBeenCalledOnce();
+  });
+
+  it("focuses the active editor from opencode-cli-sidebar.focusActiveEditor", async () => {
+    const commands = registerAndGetCommands(createDependencies());
+    const focusCommand = getCommand(
+      commands,
+      "opencode-cli-sidebar.focusActiveEditor",
+    );
+    vi.mocked(vscode.commands.executeCommand).mockResolvedValueOnce(undefined);
+
+    await focusCommand();
+
+    expect(vscode.commands.executeCommand).toHaveBeenCalledWith(
+      "workbench.action.focusActiveEditorGroup",
+    );
   });
 
   describe("checkOpenCodeUpdates command", () => {

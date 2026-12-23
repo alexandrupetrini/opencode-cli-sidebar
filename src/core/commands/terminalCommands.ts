@@ -538,6 +538,11 @@ export function registerTerminalCommands(
     () => deps.provider?.revealSidebarView(),
   );
 
+  const focusActiveEditorCommand = vscode.commands.registerCommand(
+    "opencode-cli-sidebar.focusActiveEditor",
+    () => vscode.commands.executeCommand("workbench.action.focusActiveEditorGroup"),
+  );
+
   const checkOpenCodeUpdatesCommand = vscode.commands.registerCommand(
     "opencode-cli-sidebar.checkOpenCodeUpdates",
     async () => {
@@ -613,6 +618,7 @@ export function registerTerminalCommands(
     sendAbsoluteToOpencodeCommand,
     pasteCommand,
     focusCommand,
+    focusActiveEditorCommand,
     checkOpenCodeUpdatesCommand,
     skipMagpieWaitCommand,
     ...legacyAliasCommands,

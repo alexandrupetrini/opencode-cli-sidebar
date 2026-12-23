@@ -65,6 +65,10 @@
         "title": "%command.opencode-cli-sidebar.focus.title%"
       },
       {
+        "command": "opencode-cli-sidebar.focusActiveEditor",
+        "title": "%command.opencode-cli-sidebar.focusActiveEditor.title%"
+      },
+      {
         "command": "opencode-cli-sidebar.sendToTerminal",
         "title": "%command.opencode-cli-sidebar.sendToTerminal.title%",
         "category": "%command.category.opencode-cli-sidebar%"
@@ -173,6 +177,18 @@
         "key": "ctrl+v",
         "mac": "cmd+v",
         "when": "focusedView == 'opencode-cli-sidebar-view'"
+      },
+      {
+        "command": "opencode-cli-sidebar.focusActiveEditor",
+        "key": "ctrl+shift+a",
+        "mac": "cmd+shift+a",
+        "when": "focusedView == 'opencode-cli-sidebar-view'"
+      },
+      {
+        "command": "opencode-cli-sidebar.focus",
+        "key": "ctrl+shift+l",
+        "mac": "cmd+shift+l",
+        "when": "editorAreaFocus"
       },
       {
         "command": "-workbench.action.quickOpen",
