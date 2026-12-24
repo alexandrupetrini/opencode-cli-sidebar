@@ -1105,6 +1105,22 @@ describe("registerTerminalCommands", () => {
     expect(result).toHaveProperty("then");
   });
 
+  it("focuses the terminal provider after focusing the sidebar view", () => {
+    const deps = createDependencies();
+    const commands = registerAndGetCommands(deps);
+    const focusCommand = getCommand(commands, "opencode-cli-sidebar.focus");
+
+    vi.mocked(vscode.commands.executeCommand).mockResolvedValueOnce(true);
+
+    focusCommand();
+
+    expect(deps.provider.focus).not.toHaveBeenCalled();
+
+    vi.advanceTimersByTime(100);
+
+    expect(deps.provider.focus).toHaveBeenCalledTimes(1);
+  });
+
   describe("checkOpenCodeUpdates command", () => {
     function createUpdateServiceMock(
       checkResult: unknown,
