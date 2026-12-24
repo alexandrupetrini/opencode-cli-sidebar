@@ -53,6 +53,7 @@ The extension uses a hybrid communication approach:
 - **OpenCode CLI Sidebar: Paste** - Paste text into the terminal
 - **OpenCode CLI Sidebar: Focus Terminal** - Focus the sidebar terminal
 - **OpenCode CLI Sidebar: Focus Editor** - Focus the active editor from the sidebar (no default shortcut; assign one in Keybindings if desired)
+- **OpenCode CLI Sidebar: Toggle Focus** - Toggle focus between the sidebar terminal and the active editor (no default shortcut; assign one in Keybindings if desired)
 
 ### File Reference Commands
 

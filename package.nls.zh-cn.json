@@ -6,6 +6,7 @@
   "command.opencode-cli-sidebar.start.title": "启动 OpenCode",
   "command.opencode-cli-sidebar.focus.title": "OpenCode CLI Sidebar：聚焦终端",
   "command.opencode-cli-sidebar.focusEditor.title": "OpenCode CLI Sidebar：聚焦编辑器",
+  "command.opencode-cli-sidebar.toggleFocus.title": "OpenCode CLI Sidebar：切换焦点",
   "command.opencode-cli-sidebar.sendToTerminal.title": "发送到活动终端",
   "command.opencode-cli-sidebar.sendAtMention.title": "发送到 Opencode",
   "command.opencode-cli-sidebar.sendAllOpenFiles.title": "发送所有打开的文件引用",

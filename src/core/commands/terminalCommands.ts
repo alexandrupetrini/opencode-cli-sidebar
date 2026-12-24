@@ -555,6 +555,29 @@ export function registerTerminalCommands(
     },
   );
 
+  /** Tracks which side last received focus so the toggle can flip it. */
+  let toggleFocusTerminal = false;
+
+  const toggleFocusCommand = vscode.commands.registerCommand(
+    "opencode-cli-sidebar.toggleFocus",
+    () => {
+      if (toggleFocusTerminal) {
+        toggleFocusTerminal = false;
+        return vscode.commands.executeCommand(
+          "workbench.action.focusActiveEditorGroup",
+        );
+      }
+      toggleFocusTerminal = true;
+      const promise = vscode.commands.executeCommand(
+        "workbench.view.extension.opencode-cli-sidebarContainer",
+      );
+      setTimeout(() => {
+        deps.provider?.focus();
+      }, 100);
+      return promise;
+    },
+  );
+
   const checkOpenCodeUpdatesCommand = vscode.commands.registerCommand(
     "opencode-cli-sidebar.checkOpenCodeUpdates",
     async () => {
@@ -631,6 +654,7 @@ export function registerTerminalCommands(
     pasteCommand,
     focusCommand,
     focusEditorCommand,
+    toggleFocusCommand,
     checkOpenCodeUpdatesCommand,
     skipMagpieWaitCommand,
     ...legacyAliasCommands,

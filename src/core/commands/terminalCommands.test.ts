@@ -159,11 +159,12 @@ describe("registerTerminalCommands", () => {
         "opencode-cli-sidebar.paste",
         "opencode-cli-sidebar.focus",
         "opencode-cli-sidebar.focusEditor",
+        "opencode-cli-sidebar.toggleFocus",
         "opencode-cli-sidebar.checkOpenCodeUpdates",
         "opencode-cli-sidebar.skipMagpieWait",
       ]),
     );
-    expect(commands.size).toBe(19);
+    expect(commands.size).toBe(20);
   });
 
   it("forwards the magpie skip to the injected gate and returns its result", () => {
@@ -1139,6 +1140,34 @@ describe("registerTerminalCommands", () => {
     expect(vi.mocked(vscode.commands.executeCommand)).toHaveBeenCalledWith(
       "workbench.action.focusActiveEditorGroup",
     );
+  });
+
+  it("toggles focus between terminal and active editor", () => {
+    const deps = createDependencies();
+    const commands = registerAndGetCommands(deps);
+    const toggleFocusCommand = getCommand(
+      commands,
+      "opencode-cli-sidebar.toggleFocus",
+    );
+
+    vi.mocked(vscode.commands.executeCommand).mockResolvedValue(true);
+
+    // First call: focus the terminal
+    toggleFocusCommand();
+    expect(vi.mocked(vscode.commands.executeCommand)).toHaveBeenLastCalledWith(
+      "workbench.view.extension.opencode-cli-sidebarContainer",
+    );
+    expect(deps.provider.focus).not.toHaveBeenCalled();
+
+    vi.advanceTimersByTime(100);
+    expect(deps.provider.focus).toHaveBeenCalledTimes(1);
+
+    // Second call: focus the editor (toggle back)
+    toggleFocusCommand();
+    expect(vi.mocked(vscode.commands.executeCommand)).toHaveBeenLastCalledWith(
+      "workbench.action.focusActiveEditorGroup",
+    );
+    expect(deps.provider.focus).toHaveBeenCalledTimes(1);
   });
 
   describe("checkOpenCodeUpdates command", () => {

@@ -69,6 +69,10 @@
         "title": "%command.opencode-cli-sidebar.focusEditor.title%"
       },
       {
+        "command": "opencode-cli-sidebar.toggleFocus",
+        "title": "%command.opencode-cli-sidebar.toggleFocus.title%"
+      },
+      {
         "command": "opencode-cli-sidebar.sendToTerminal",
         "title": "%command.opencode-cli-sidebar.sendToTerminal.title%",
         "category": "%command.category.opencode-cli-sidebar%"
