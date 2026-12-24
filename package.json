@@ -109,6 +109,11 @@
         "category": "%command.category.opencode-cli-sidebar%"
       },
       {
+        "command": "opencode-cli-sidebar.openOpenCodeCliSettings",
+        "title": "%command.opencode-cli-sidebar.openOpenCodeCliSettings.title%",
+        "category": "%command.category.opencode-cli-sidebar%"
+      },
+      {
         "command": "opencode-cli-sidebar.webdavSyncNow",
         "title": "%command.opencode-cli-sidebar.webdavSyncNow.title%",
         "category": "%command.category.opencode-cli-sidebar%"

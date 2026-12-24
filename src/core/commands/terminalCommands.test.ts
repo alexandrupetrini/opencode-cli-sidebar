@@ -34,6 +34,7 @@ type ProviderMock = Pick<
   | "formatFileReference"
   | "requestPaste"
   | "pasteText"
+  | "openOpenCodeCliSettings"
 >;
 
 type OutputChannelMock = Pick<OutputChannelService, "info" | "warn" | "error">;
@@ -49,6 +50,7 @@ function createProviderMock(): ProviderMock {
     ),
     requestPaste: vi.fn(),
     pasteText: vi.fn(),
+    openOpenCodeCliSettings: vi.fn(),
   };
 }
 
@@ -162,9 +164,19 @@ describe("registerTerminalCommands", () => {
         "opencode-cli-sidebar.toggleFocus",
         "opencode-cli-sidebar.checkOpenCodeUpdates",
         "opencode-cli-sidebar.skipMagpieWait",
+        "opencode-cli-sidebar.openOpenCodeCliSettings",
       ]),
     );
-    expect(commands.size).toBe(20);
+    expect(commands.size).toBe(21);
+  });
+
+  it("opens the OpenCode CLI Settings modal through the provider", () => {
+    const deps = createDependencies();
+    const commands = registerAndGetCommands(deps);
+
+    getCommand(commands, "opencode-cli-sidebar.openOpenCodeCliSettings")();
+
+    expect(deps.provider?.openOpenCodeCliSettings).toHaveBeenCalledTimes(1);
   });
 
   it("forwards the magpie skip to the injected gate and returns its result", () => {

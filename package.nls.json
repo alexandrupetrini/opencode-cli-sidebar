@@ -14,6 +14,7 @@
   "command.opencode-cli-sidebar.sendAbsoluteToOpencode.title": "Send Absolute Path to Opencode",
   "command.opencode-cli-sidebar.paste.title": "Paste",
   "command.opencode-cli-sidebar.checkOpenCodeUpdates.title": "Check for OpenCode Updates",
+  "command.opencode-cli-sidebar.openOpenCodeCliSettings.title": "Open OpenCode CLI Settings",
   "command.opencode-cli-sidebar.webdavSyncNow.title": "Sync OpenCode Config Now",
   "command.opencode-cli-sidebar.webdavForcePull.title": "Restore OpenCode Config from Sync Server",
   "command.opencode-cli-sidebar.webdavForcePush.title": "Upload OpenCode Config to Sync Server",

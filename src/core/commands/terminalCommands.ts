@@ -637,6 +637,11 @@ export function registerTerminalCommands(
     () => deps.skipMagpieWait?.() ?? false,
   );
 
+  const openOpenCodeCliSettingsCommand = vscode.commands.registerCommand(
+    "opencode-cli-sidebar.openOpenCodeCliSettings",
+    () => deps.provider?.openOpenCodeCliSettings(),
+  );
+
   const legacyAliasCommands = Object.entries(LEGACY_COMMAND_ALIASES).map(
     ([legacyId, currentId]) =>
       vscode.commands.registerCommand(legacyId, (...args: unknown[]) =>
@@ -657,6 +662,7 @@ export function registerTerminalCommands(
     toggleFocusCommand,
     checkOpenCodeUpdatesCommand,
     skipMagpieWaitCommand,
+    openOpenCodeCliSettingsCommand,
     ...legacyAliasCommands,
   ];
 }
