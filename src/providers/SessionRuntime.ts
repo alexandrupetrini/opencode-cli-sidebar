@@ -99,12 +99,7 @@ export class SessionRuntime {
   private openCodeCliMajor: number | undefined;
   private openCodeMajorRetryTimer: ReturnType<typeof setTimeout> | null = null;
   private session?: SessionState;
-  /**
-   * Pre-launch config sync only makes sense once per window: restart and
-   * instance switching reuse startDefaultSession, and rewriting cli.json
-   * under a running TUI would race that process's own writes.
-   */
-  private hasLaunchedOnce = false;
+
 
   public constructor(
     private readonly terminalManager: TerminalManager,
@@ -415,16 +410,11 @@ export class SessionRuntime {
         }
       }
 
-      const firstLaunch = !this.hasLaunchedOnce;
-      this.hasLaunchedOnce = true;
       if (this.launchGate) {
         let outcome: StartupGateOutcome = "skipped";
         if (this.launchGate.beforeStart) {
           outcome = await this.launchGate.beforeStart();
           this.logger.info(`[TerminalProvider] OpenCode startup gate: ${outcome}`);
-        }
-        if (firstLaunch) {
-          await this.launchGate.beforeOpenCodeStart(outcome);
         }
         if (this.launchGate.beforeSpawn) {
           try {

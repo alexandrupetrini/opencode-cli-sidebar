@@ -2,7 +2,6 @@ import { useMemo } from "react";
 import { renderKeymapModals } from "../../keymap/markup";
 import { renderOpenCodeCliSettingsModal } from "../../opencode-cli-settings/markup";
 import { renderExtensionSettingsModal } from "../../extension-settings/markup";
-import { renderSyncUi } from "../../sync/markup";
 
 /**
  * Hosts the static dialog shells the imperative feature controllers own.
@@ -24,7 +23,6 @@ export function DialogHost(): React.ReactElement {
       [
         renderKeymapModals(),
         renderOpenCodeCliSettingsModal(),
-        renderSyncUi(),
         renderExtensionSettingsModal(),
       ].join(""),
     [],

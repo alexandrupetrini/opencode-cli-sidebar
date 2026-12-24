@@ -232,19 +232,6 @@ export class TerminalProvider
       requestOpenCodeClientState: () => this.postOpenCodeClientState(),
       resetExtensionSetting: (key, scope) =>
         this.resetExtensionSetting(key, scope),
-      // The gate is owned by ExtensionLifecycle, which also registers the
-      // skip command; routing the webview request through that command keeps
-      // a single implementation instead of widening this provider's
-      // constructor. The boolean reports that the request was dispatched: the
-      // command itself owns the authoritative skip result. Rejections are
-      // swallowed because the command may not be registered yet during
-      // activation.
-      skipPreStartSync: () => {
-        void vscode.commands
-          .executeCommand("opencode-cli-sidebar.skipPreStartSync")
-          .then(undefined, () => undefined);
-        return true;
-      },
       skipMagpieWait: () => {
         void vscode.commands
           .executeCommand("opencode-cli-sidebar.skipMagpieWait")
@@ -1940,7 +1927,7 @@ export class TerminalProvider
     }
   }
 
-  /** Public so lifecycle wiring (config sync pushes) can post host messages. */
+  /** Public so lifecycle services can post host messages. */
   postWebviewMessage(message: unknown): void {
     if (this.isTerminalOutputHostMessage(message)) {
       this.dataThrottleService.push(message.data);
@@ -2021,14 +2008,13 @@ export class TerminalProvider
     message: unknown,
   ): message is Extract<
     HostMessage,
-    | { type: "activeSession" | "showWebdavConfirm" | "openOpenCodeCliSettings" }
+    | { type: "activeSession" | "openOpenCodeCliSettings" }
   > {
     return (
       typeof message === "object" &&
       message !== null &&
       "type" in message &&
       (message.type === "activeSession" ||
-        message.type === "showWebdavConfirm" ||
         message.type === "openOpenCodeCliSettings")
     );
   }

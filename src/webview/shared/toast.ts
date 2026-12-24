@@ -2,8 +2,7 @@
  * Shared transient notification for the webview.
  *
  * Several features used to grow their own "a line of text that disappears
- * after a while": the sync panel footer, the update hint card, and the
- * pre-launch sync verdict badge. Each had its own element, timer and styling,
+ * after a while", such as the update hint card. Each had its own element, timer and styling,
  * so the same idea looked different depending on where it appeared. This
  * module owns that idea once.
  *

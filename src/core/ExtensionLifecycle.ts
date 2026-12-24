@@ -23,16 +23,6 @@ import {
 } from "../services/OpenCodeUpdateService";
 import { OpenCodeChangelogService } from "../services/OpenCodeChangelogService";
 import { ChangelogTranslationService } from "../services/ChangelogTranslationService";
-import { ConfigSyncService } from "../services/sync/ConfigSyncService";
-import {
-  getActiveConfigSyncService,
-  setActiveConfigSyncService,
-} from "../services/sync/syncServiceRegistry";
-import {
-  PreStartSyncGate,
-  asPreStartSyncRunner,
-  type PreStartSyncOutcome,
-} from "../services/sync/PreStartSyncGate";
 import type { LaunchGate } from "../services/LaunchGate";
 import { MagpieReadinessGate } from "../services/MagpieReadinessGate";
 import { OpenCodeReadiness } from "../services/OpenCodeReadiness";
@@ -51,7 +41,6 @@ import {
   registerCommands as registerAllCommands,
   type RegisterCommandDependencies,
 } from "./commands";
-import type { PreStartSyncResult } from "../types";
 
 /**
  * SecretStorage key used as a cross-window update signal bus:
@@ -61,14 +50,6 @@ import type { PreStartSyncResult } from "../types";
  */
 const UPDATE_SYNC_SECRET_KEY = "opencode-cli-sidebar.updateSync";
 
-/**
- * Grace period before the startup sync pass decides nothing is starting
- * OpenCode. A restored window reveals its sidebar a moment after activation,
- * so the pass must not run before that decision is meaningful.
- */
-const SYNC_STARTUP_SETTLE_MS = 5_000;
-/** Upper bound on the startup sync wait so a broken CLI cannot stall sync. */
-const SYNC_STARTUP_WAIT_MS = 60_000;
 /**
  * How long a window waits before showing the in-sidebar startup indicator.
  * The common case is a service that is already warm, so showing it
@@ -95,14 +76,10 @@ export class ExtensionLifecycle {
   private backendRegistry: TerminalBackendRegistry | undefined;
   private ideContextServer: IdeContextServer | undefined;
   private opencodeUpdateService: OpenCodeUpdateService | undefined;
-  private configSyncService: ConfigSyncService | undefined;
   private openCodeReadiness: OpenCodeReadiness | undefined;
   private startupCoordinator: StartupCoordinator | undefined;
-  private preStartSyncGate: PreStartSyncGate | undefined;
   /** Parks each launch until the local magpie service answers. */
   private magpieGate: MagpieReadinessGate | undefined;
-  /** Status-bar entry shown while the pre-launch sync holds the start. */
-  private preStartSyncStatusItem: vscode.StatusBarItem | undefined;
   /** Startup indicator state posted to the webview, plus its delayed timer. */
   private startupPhase: "starting" | "waitingForMagpie" | "idle" = "idle";
   private startupPhaseVisible = false;
@@ -348,33 +325,6 @@ export class ExtensionLifecycle {
         this.openCodeReadiness,
       );
 
-      this.preStartSyncGate = new PreStartSyncGate({
-        // TerminalProvider is constructed before ConfigSyncService, so the
-        // runner resolves lazily through the registry instead of a captured
-        // instance.
-        resolveRunner: () => {
-          const service = getActiveConfigSyncService();
-          return service ? asPreStartSyncRunner(service) : undefined;
-        },
-        logger,
-        globalStoragePath: context.globalStorageUri.fsPath,
-        onProgress: (progress) => {
-          this.tuiProvider?.postWebviewMessage({
-            type: "startupPhase",
-            phase: progress === undefined ? "idle" : "preStartSync",
-            progress,
-          });
-        },
-        onActiveChange: (active) => {
-          if (active) {
-            this.showPreStartSyncStatusBar();
-          } else {
-            this.hidePreStartSyncStatusBar();
-          }
-        },
-        onResult: (outcome) => this.showPreStartSyncResult(outcome),
-      });
-      context.subscriptions.push(this.preStartSyncGate);
       const magpieGate = new MagpieReadinessGate({
         logger,
         onActiveChange: (active) => {
@@ -388,14 +338,8 @@ export class ExtensionLifecycle {
       this.magpieGate = magpieGate;
       context.subscriptions.push(magpieGate);
       const startupCoordinator = this.startupCoordinator;
-      const preStartSyncGate = this.preStartSyncGate;
       const launchGate: LaunchGate = {
         beforeStart: () => startupCoordinator.beforeStart(),
-        beforeOpenCodeStart: async (outcome) => {
-          await preStartSyncGate.beforeOpenCodeStart({
-            v2ServiceReady: outcome === "ready",
-          });
-        },
         beforeSpawn: async () => {
           const startedAt = Date.now();
           const outcome = await magpieGate.waitForReady();
@@ -449,45 +393,6 @@ export class ExtensionLifecycle {
           throw err;
         }
       }
-
-      // WebDAV config sync: owns its own push channel mirroring the
-      // openCodeUpdateStatus pattern — status deltas flow through
-      // onDidChange, full replies go straight through postWebviewMessage.
-      // TerminalProvider is not modified this iteration, so visibility is
-      // probed through a narrow structural cast.
-      this.configSyncService = new ConfigSyncService(context, {
-        logger,
-        postWebviewMessage: (message) =>
-          this.tuiProvider?.postWebviewMessage(message),
-        isWebviewVisible: () => {
-          const provider = this.tuiProvider as unknown as {
-            isWebviewVisible?: () => boolean;
-          } | undefined;
-          return provider?.isWebviewVisible?.() ?? true;
-        },
-        // OpenCode rewrites its own config directory while it boots, so the
-        // startup sync pass waits for the background service to settle first.
-        waitForOpenCodeReady: async () => {
-          await this.openCodeReadiness?.waitUntilReady({
-            settleMs: SYNC_STARTUP_SETTLE_MS,
-            timeoutMs: SYNC_STARTUP_WAIT_MS,
-            stopWhenIdle: true,
-            isStartInFlight: () =>
-              this.startupCoordinator?.isWarmupInFlight() ?? false,
-          });
-        },
-      });
-      context.subscriptions.push(this.configSyncService);
-      setActiveConfigSyncService(this.configSyncService);
-      context.subscriptions.push(
-        this.configSyncService.onDidChange((delta) => {
-          this.tuiProvider?.postWebviewMessage({
-            type: "webdavSyncStatus",
-            delta,
-          });
-        }),
-      );
-      this.configSyncService.initialize();
 
       this.registerCommands(context);
 
@@ -562,10 +467,6 @@ export class ExtensionLifecycle {
       get opencodeUpdateService() {
         return self.opencodeUpdateService;
       },
-      get configSyncService() {
-        return self.configSyncService;
-      },
-      skipPreStartSync: () => this.preStartSyncGate?.skip() ?? false,
       skipMagpieWait: () => this.magpieGate?.cancel() ?? false,
       getActiveTerminalId: () => this.getActiveTerminalId(),
       sendTerminalCwd: () => this.sendTerminalCwd(),
@@ -960,53 +861,9 @@ export class ExtensionLifecycle {
     const wasVisible = this.startupPhaseVisible;
     this.startupPhase = "idle";
     this.startupPhaseVisible = false;
-    // The launch gate hands the indicator to the pre-start sync right after
-    // this phase settles; clearing it here would blank the overlay and drop
-    // the skip button mid-sync.
-    if (wasVisible && !this.preStartSyncGate?.isRunning()) {
+    if (wasVisible) {
       this.tuiProvider?.postWebviewMessage({ type: "startupPhase", phase: "idle" });
     }
-  }
-
-  /** Status-bar entry so the skip action is reachable while the sidebar is hidden. */
-  private showPreStartSyncStatusBar(): void {
-    if (!this.preStartSyncStatusItem) {
-      this.preStartSyncStatusItem = vscode.window.createStatusBarItem(
-        vscode.StatusBarAlignment.Left,
-        90,
-      );
-      this.preStartSyncStatusItem.command = "opencode-cli-sidebar.skipPreStartSync";
-      this.preStartSyncStatusItem.text = `$(sync~spin) ${l10n.t("Syncing OpenCode configuration")}`;
-      this.preStartSyncStatusItem.tooltip = l10n.t(
-        "Click to skip this sync and start OpenCode",
-      );
-    }
-    this.preStartSyncStatusItem.show();
-  }
-
-  private hidePreStartSyncStatusBar(): void {
-    this.preStartSyncStatusItem?.hide();
-  }
-
-  /**
-   * Hand the settled verdict to the webview, which renders it inside the
-   * sidebar itself.
-   *
-   * No native VS Code surface is involved: a notification toast would follow
-   * the user out of the sidebar and linger in the notification centre, and
-   * the status bar is reserved for the skip action while a pass runs. The
-   * launch is never delayed — the message is queued and the terminal spawns
-   * immediately after.
-   */
-  private showPreStartSyncResult(outcome: PreStartSyncOutcome): void {
-    const result = toPreStartSyncResult(outcome);
-    if (!result) {
-      return;
-    }
-    this.tuiProvider?.postWebviewMessage({
-      type: "preStartSyncResult",
-      result,
-    });
   }
 
   async deactivate(): Promise<void> {
@@ -1076,22 +933,11 @@ export class ExtensionLifecycle {
 
     this.opencodeUpdateService = undefined;
 
-    // Disposal itself is owned by context.subscriptions (same as
-    // opencodeUpdateService); deactivate only clears the registry entry
-    // and the reference so commands stop resolving the torn-down service.
-    if (this.configSyncService) {
-      setActiveConfigSyncService(undefined);
-      this.configSyncService = undefined;
-    }
-
     this.startupCoordinator = undefined;
     this.openCodeReadiness = undefined;
     this.hideStartupProgress();
 
-    this.preStartSyncGate = undefined;
     this.magpieGate = undefined;
-    this.preStartSyncStatusItem?.dispose();
-    this.preStartSyncStatusItem = undefined;
 
     this.codeActionProvider = undefined;
 
@@ -1160,26 +1006,3 @@ export class ExtensionLifecycle {
   }
 }
 
-/**
- * Narrow the gate's outcome to what the overlay can render. `disabled` never
- * showed the overlay, `busy-waited` already means a sibling's pass covered
- * this launch, and `skipped` is the user's own decision, so none of them
- * deserve a verdict.
- */
-function toPreStartSyncResult(
-  outcome: PreStartSyncOutcome,
-): PreStartSyncResult | undefined {
-  switch (outcome) {
-    case "synced":
-      return "synced";
-    case "cooldown":
-    case "busy-waited":
-      return "cooldown";
-    case "timeout":
-      return "timeout";
-    case "failed":
-      return "failed";
-    default:
-      return undefined;
-  }
-}

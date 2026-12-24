@@ -708,10 +708,7 @@ function applyKeymapVisibility(): void {
   }
   // The file group is always visible; the divider only earns its place once
   // another button that follows it is on screen.
-  const davEntry = document.getElementById("btn-dav-sync-panel");
-  const showFilesSep =
-    showAny &&
-    (showV2 || (davEntry !== null && !davEntry.classList.contains("hidden")));
+  const showFilesSep = showAny && showV2;
   const filesSep = document.getElementById(OC_FILES_SEPARATOR_ID);
   if (filesSep) {
     filesSep.classList.toggle("hidden", !showFilesSep);

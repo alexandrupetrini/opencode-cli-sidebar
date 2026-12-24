@@ -224,9 +224,6 @@ describe("ExtensionSettingsService", () => {
     await expect(
       service.update("fontSize", 20, "user"),
     ).rejects.toThrow("This setting cannot be changed here.");
-    await expect(
-      service.update("sync.enabled", true, "user"),
-    ).rejects.toThrow("This setting cannot be changed here.");
     await expect(service.reset("unknown.key", "user")).rejects.toThrow(
       "This setting cannot be changed here.",
     );

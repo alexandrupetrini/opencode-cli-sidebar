@@ -93,11 +93,11 @@ for (const f of hostFiles) {
  * The two shapes are scanned separately; scanning only the first argument of
  * shape 2 would report every identifier as missing and bury real mismatches.
  *
- * `tr` and `syncT` are the repo's thin wrappers around the same helpers, so
- * they resolve identical keys; omitting them reports whole feature areas as
- * unused and would make a cleanup delete live translations.
+ * `tr` is the repo's thin wrapper around the same helpers, so it resolves
+ * identical keys; omitting it reports whole feature areas as unused and would
+ * make a cleanup delete live translations.
  */
-const HELPER = "(?:t|translate|has|tr|syncT)";
+const HELPER = "(?:t|translate|has|tr)";
 const TWO_ARG = new RegExp(
   `\\b${HELPER}\\(\\s*"([^"\\\\]*(?:\\\\.[^"\\\\]*)*)"\\s*,\\s*(?:'([^'\\\\]*(?:\\\\.[^'\\\\]*)*)'|"([^"\\\\]*(?:\\\\.[^"\\\\]*)*)")`,
   "g",

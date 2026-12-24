@@ -267,78 +267,6 @@ describe("SessionRuntime (native-only)", () => {
     });
   });
 
-  it("runs the pre-launch sync on the first launch only", async () => {
-    instanceStore.upsert({
-      config: { id: "default" },
-      runtime: { terminalKey: "default" },
-      state: "disconnected",
-    });
-    const order: string[] = [];
-    const launchGate: LaunchGate = {
-      beforeOpenCodeStart: vi.fn(async () => {
-        order.push("sync");
-      }),
-    };
-    sessionRuntime = createSessionRuntime({ launchGate });
-
-    await sessionRuntime.startOpenCode();
-    expect(launchGate.beforeOpenCodeStart).toHaveBeenCalledTimes(1);
-    // v1 has no shared service, so the gate is told exactly that.
-    expect(launchGate.beforeOpenCodeStart).toHaveBeenCalledWith("skipped");
-
-    // A restart reuses the same path; rewriting cli.json under a running
-    // TUI would race that process's own write.
-    await sessionRuntime.switchToInstance("default", { forceRestart: true });
-    expect(launchGate.beforeOpenCodeStart).toHaveBeenCalledTimes(1);
-    expect(order).toEqual(["sync"]);
-  });
-
-  it("tells the gate when a ready v2 service makes the sync narrower", async () => {
-    instanceStore.upsert({
-      config: { id: "default" },
-      runtime: { terminalKey: "default" },
-      state: "disconnected",
-    });
-    const launchGate: LaunchGate = {
-      beforeStart: vi.fn(async () => "ready" as const),
-      beforeOpenCodeStart: vi.fn(async () => {}),
-    };
-    sessionRuntime = createSessionRuntime({ launchGate });
-
-    await sessionRuntime.startOpenCode();
-    expect(launchGate.beforeStart).toHaveBeenCalledTimes(1);
-    expect(launchGate.beforeOpenCodeStart).toHaveBeenCalledWith("ready");
-  });
-
-  it("waits for the pre-launch sync before spawning the terminal", async () => {
-    instanceStore.upsert({
-      config: { id: "default" },
-      runtime: { terminalKey: "default" },
-      state: "disconnected",
-    });
-    const order: string[] = [];
-    const launchGate: LaunchGate = {
-      beforeOpenCodeStart: async () => {
-        order.push("sync-start");
-        await new Promise((resolve) => setTimeout(resolve, 5));
-        order.push("sync-end");
-      },
-    };
-    sessionRuntime = createSessionRuntime({ launchGate });
-    const createTerminal = vi
-      .spyOn(terminalManager, "createTerminal")
-      .mockImplementation(() => {
-        order.push("spawn");
-        return {} as never;
-      });
-
-    await sessionRuntime.startOpenCode();
-
-    expect(createTerminal).toHaveBeenCalled();
-    // The sync must settle before the process reads the config directory.
-    expect(order).toEqual(["sync-start", "sync-end", "spawn"]);
-  });
-
   it("runs beforeSpawn on the first launch and on later launches", async () => {
     instanceStore.upsert({
       config: { id: "default" },
@@ -346,7 +274,6 @@ describe("SessionRuntime (native-only)", () => {
       state: "disconnected",
     });
     const launchGate: LaunchGate = {
-      beforeOpenCodeStart: vi.fn(async () => {}),
       beforeSpawn: vi.fn(async () => {}),
     };
     sessionRuntime = createSessionRuntime({ launchGate });
@@ -354,11 +281,9 @@ describe("SessionRuntime (native-only)", () => {
     await sessionRuntime.startOpenCode();
     expect(launchGate.beforeSpawn).toHaveBeenCalledTimes(1);
 
-    // A restart re-enters startDefaultSession; the backing service must be
-    // checked again even though the config sync is first-launch-only.
+    // A restart re-enters startDefaultSession; the backing service is checked again.
     await sessionRuntime.restartAndWait("never");
     expect(launchGate.beforeSpawn).toHaveBeenCalledTimes(2);
-    expect(launchGate.beforeOpenCodeStart).toHaveBeenCalledTimes(1);
   });
 
   it("keeps spawning when beforeSpawn throws", async () => {
@@ -368,7 +293,6 @@ describe("SessionRuntime (native-only)", () => {
       state: "disconnected",
     });
     const launchGate: LaunchGate = {
-      beforeOpenCodeStart: vi.fn(async () => {}),
       beforeSpawn: vi.fn(async () => {
         throw new Error("gate exploded");
       }),
@@ -382,7 +306,7 @@ describe("SessionRuntime (native-only)", () => {
     expect(sessionRuntime.isStartedFlag()).toBe(true);
   });
 
-  it("calls beforeOpenCodeStart, beforeSpawn, then createTerminal", async () => {
+  it("calls beforeSpawn, then createTerminal", async () => {
     instanceStore.upsert({
       config: { id: "default" },
       runtime: { terminalKey: "default" },
@@ -390,9 +314,6 @@ describe("SessionRuntime (native-only)", () => {
     });
     const order: string[] = [];
     const launchGate: LaunchGate = {
-      beforeOpenCodeStart: async () => {
-        order.push("beforeOpenCodeStart");
-      },
       beforeSpawn: async () => {
         order.push("beforeSpawn");
       },
@@ -405,7 +326,7 @@ describe("SessionRuntime (native-only)", () => {
 
     await sessionRuntime.startOpenCode();
 
-    expect(order).toEqual(["beforeOpenCodeStart", "beforeSpawn", "createTerminal"]);
+    expect(order).toEqual(["beforeSpawn", "createTerminal"]);
   });
 
   it("getActiveSession returns session after creation", () => {

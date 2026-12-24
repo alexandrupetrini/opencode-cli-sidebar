@@ -28,11 +28,6 @@ const commandCategories = {
     "opencode-cli-sidebar.sendAbsoluteToOpencode",
   ],
   update: ["opencode-cli-sidebar.checkOpenCodeUpdates"],
-  sync: [
-    "opencode-cli-sidebar.webdavSyncNow",
-    "opencode-cli-sidebar.webdavForcePull",
-    "opencode-cli-sidebar.webdavForcePush",
-  ],
 } as const satisfies Record<string, readonly string[]>;
 
 function allExpectedCommands(): string[] {
