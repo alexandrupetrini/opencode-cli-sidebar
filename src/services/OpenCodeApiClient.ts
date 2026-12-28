@@ -208,7 +208,7 @@ export class OpenCodeApiClient {
   }
 
   /**
-   * Appends a prompt to the OpenCode CLI Sidebar
+   * Appends a prompt to the OpenCode Terminal Sidebar
    * @param prompt - The prompt text to append
    * @returns Promise<void>
    * @throws ApiError if the request fails after all retries

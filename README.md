@@ -1,4 +1,4 @@
-# OpenCode CLI Sidebar
+# OpenCode Terminal Sidebar
 
 [![Visual Studio Marketplace](https://vsmarketplacebadges.dev/version-short/alexandrupetrini.opencode-cli-sidebar.svg)](https://marketplace.visualstudio.com/items?itemName=alexandrupetrini.opencode-cli-sidebar)
 
@@ -8,7 +8,7 @@ Embed the OpenCode AI coding agent in the VS Code sidebar with full terminal man
 
 This is a fork of [sagez.opencode-cli-sidebar](https://marketplace.visualstudio.com/items?itemName=sagez.opencode-cli-sidebar).
 
-![OpenCode CLI Sidebar screenshot](screenshot/screenshot.webp)
+![OpenCode Terminal Sidebar screenshot](screenshot/screenshot.webp)
 
 ## Features
 
@@ -43,7 +43,7 @@ The extension uses a hybrid communication approach:
 
 ## Usage
 
-1. Click the OpenCode CLI Sidebar icon in the Activity Bar (sidebar)
+1. Click the OpenCode Terminal Sidebar icon in the Activity Bar (sidebar)
 2. The terminal automatically starts when the view is activated
 3. Interact with OpenCode directly in the sidebar
 
@@ -51,12 +51,12 @@ The extension uses a hybrid communication approach:
 
 ### Basic Commands
 
-- **OpenCode CLI Sidebar: Start OpenCode** - Manually start OpenCode
-- **OpenCode CLI Sidebar: Paste** - Paste text into the terminal
-- **OpenCode CLI Sidebar: Focus Terminal** - Focus the sidebar terminal
-- **OpenCode CLI Sidebar: Focus Editor** - Focus the active editor from the sidebar (no default shortcut; assign one in Keybindings if desired)
-- **OpenCode CLI Sidebar: Toggle Focus** - Toggle focus between the sidebar terminal and the active editor (no default shortcut; assign one in Keybindings if desired)
-- **OpenCode CLI Sidebar: Open OpenCode CLI Settings** - Reveal the sidebar and open the TUI settings modal for `~/.config/opencode/cli.json`
+- **OpenCode Terminal Sidebar: Start OpenCode** - Manually start OpenCode
+- **OpenCode Terminal Sidebar: Paste** - Paste text into the terminal
+- **OpenCode Terminal Sidebar: Focus Terminal** - Focus the sidebar terminal
+- **OpenCode Terminal Sidebar: Focus Editor** - Focus the active editor from the sidebar (no default shortcut; assign one in Keybindings if desired)
+- **OpenCode Terminal Sidebar: Toggle Focus** - Toggle focus between the sidebar terminal and the active editor (no default shortcut; assign one in Keybindings if desired)
+- **OpenCode Terminal Sidebar: Open OpenCode CLI Settings** - Reveal the sidebar and open the TUI settings modal for `~/.config/opencode/cli.json`
 
 ### File Reference Commands
 
@@ -120,7 +120,7 @@ A keymap icon appears in the sidebar toolbar (between font size and settings).
 The extension can update the TypeScript OpenCode CLI from the sidebar. OpenCode Native is not updated here; the version badge shows its installed version instead.
 
 - **Auto check**: checks the official npm registry (falling back to the npmmirror and Tencent npm mirrors) in the background shortly after activation and then every `update.checkIntervalHours` hours; silent unless an update is found
-- **Manual check**: run the `OpenCode CLI Sidebar: Check for OpenCode Updates` command from the Command Palette, or use the check item in the settings menu
+- **Manual check**: run the `OpenCode Terminal Sidebar: Check for OpenCode Updates` command from the Command Palette, or use the check item in the settings menu
 - **Version badge**: when an update is available, the toolbar version pill becomes the update entry; clicking it opens the new version's release notes first, then the install-method list (curl/npm/pnpm/bun/yarn/vp/brew, detected and last-used methods are marked)
 - **Progress and restart**: updates run without stopping your session; the dialog shows step progress and live command output, can be minimized to the toolbar line, and offers restarting the terminal onto the new version afterwards
 - **nvm handling**: on nvm-windows the required `reshim` runs automatically, and nvm firewall blocks are trusted and retried automatically; if the automatic fix fails, the commands to run manually are shown
@@ -128,7 +128,7 @@ The extension can update the TypeScript OpenCode CLI from the sidebar. OpenCode 
 
 ## OpenCode CLI Settings
 
-An **OpenCode CLI Settings** button appears next to the keymap button (between keymap and extension settings) for editing TUI options in `cli.json`. You can also open the same modal from the Command Palette with `OpenCode CLI Sidebar: Open OpenCode CLI Settings`.
+An **OpenCode CLI Settings** button appears next to the keymap button (between keymap and extension settings) for editing TUI options in `cli.json`. You can also open the same modal from the Command Palette with `OpenCode Terminal Sidebar: Open OpenCode CLI Settings`.
 
 - Grouped views: appearance, input & scroll, session, tabs, diff, terminal, notifications & sound, Mini mode, debug & experimental, plugins
 - The side nav only jumps to a group; the content area stacks all settings

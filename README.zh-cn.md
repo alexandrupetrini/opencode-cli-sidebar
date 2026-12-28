@@ -1,4 +1,4 @@
-# OpenCode CLI Sidebar
+# OpenCode Terminal Sidebar
 
 [![Visual Studio Marketplace](https://vsmarketplacebadges.dev/version-short/alexandrupetrini.opencode-cli-sidebar.svg)](https://marketplace.visualstudio.com/items?itemName=alexandrupetrini.opencode-cli-sidebar)
 
@@ -8,7 +8,7 @@
 
 这是 [sagez.opencode-cli-sidebar](https://marketplace.visualstudio.com/items?itemName=sagez.opencode-cli-sidebar) 的分支。
 
-![OpenCode CLI Sidebar 截图](screenshot/screenshot.webp)
+![OpenCode Terminal Sidebar 截图](screenshot/screenshot.webp)
 
 ## 功能特性
 
@@ -42,7 +42,7 @@
 
 ## 使用方法
 
-1. 点击活动栏中的 OpenCode CLI Sidebar 图标
+1. 点击活动栏中的 OpenCode Terminal Sidebar 图标
 2. 终端视图激活时自动启动
 3. 直接在侧边栏中与 OpenCode 交互
 
@@ -50,12 +50,12 @@
 
 ### 基础命令
 
-- **OpenCode CLI Sidebar: Start OpenCode** - 手动启动 OpenCode
-- **OpenCode CLI Sidebar: Paste** - 粘贴文本到终端
-- **OpenCode CLI Sidebar: Focus Terminal** - 聚焦侧边栏终端
-- **OpenCode CLI Sidebar: Focus Editor** - 从侧边栏聚焦活动编辑器（无默认快捷键，如需要可在按键绑定中自行指定）
-- **OpenCode CLI Sidebar: Toggle Focus** - 在侧边栏终端与活动编辑器之间切换焦点（无默认快捷键，如需要可在按键绑定中自行指定）
-- **OpenCode CLI Sidebar: Open OpenCode CLI Settings** - 显示侧边栏并打开 `~/.config/opencode/cli.json` 的 TUI 设置弹窗
+- **OpenCode Terminal Sidebar: Start OpenCode** - 手动启动 OpenCode
+- **OpenCode Terminal Sidebar: Paste** - 粘贴文本到终端
+- **OpenCode Terminal Sidebar: Focus Terminal** - 聚焦侧边栏终端
+- **OpenCode Terminal Sidebar: Focus Editor** - 从侧边栏聚焦活动编辑器（无默认快捷键，如需要可在按键绑定中自行指定）
+- **OpenCode Terminal Sidebar: Toggle Focus** - 在侧边栏终端与活动编辑器之间切换焦点（无默认快捷键，如需要可在按键绑定中自行指定）
+- **OpenCode Terminal Sidebar: Open OpenCode CLI Settings** - 显示侧边栏并打开 `~/.config/opencode/cli.json` 的 TUI 设置弹窗
 
 ### 文件引用命令
 
@@ -121,7 +121,7 @@
 扩展可以在侧边栏内更新 TypeScript 版 OpenCode CLI。OpenCode Native 不在此更新；版本角标会显示它当前安装的版本。
 
 - **自动检查**：激活后不久在后台检查一次（npm 官方源优先，失败时回退 npmmirror 与腾讯云 npm 镜像），之后按 `update.checkIntervalHours` 小时的间隔定期检查；未发现更新时保持安静
-- **手动检查**：在命令面板运行 `OpenCode CLI Sidebar: Check for OpenCode Updates` 命令，或使用设置菜单中的检查入口
+- **手动检查**：在命令面板运行 `OpenCode Terminal Sidebar: Check for OpenCode Updates` 命令，或使用设置菜单中的检查入口
 - **版本角标**：发现新版本后，工具栏的版本号即更新入口；点击后先展示新版本的更新日志，再进入安装方式列表（curl/npm/pnpm/bun/yarn/vp/brew，自动标记检测到的与上次使用的安装方式）
 - **进度与重启**：更新过程不会中断当前会话；对话框内展示步骤进度与实时命令输出，可最小化到工具栏进度行，完成后可选择立即重启终端切到新版本
 - **nvm 自动处理**：在 nvm-windows 上自动执行所需的 `reshim`，遇到 nvm 防火墙拦截时自动信任并重试；自动处理失败时展示需要手动执行的命令
@@ -131,7 +131,7 @@
 
 ## OpenCode CLI 设置
 
-快捷键按钮旁会出现 **OpenCode CLI 设置** 按钮（在快捷键与扩展设置之间），用于编辑 `cli.json` 中的 TUI 配置。也可以在命令面板运行 `OpenCode CLI Sidebar: Open OpenCode CLI Settings` 打开同一个弹窗。
+快捷键按钮旁会出现 **OpenCode CLI 设置** 按钮（在快捷键与扩展设置之间），用于编辑 `cli.json` 中的 TUI 配置。也可以在命令面板运行 `OpenCode Terminal Sidebar: Open OpenCode CLI Settings` 打开同一个弹窗。
 
 - 按分组展示：外观、输入与滚动、会话展示、标签、差异视图、终端、通知与声音、Mini 模式、调试与实验、插件
 - 侧栏只用于定位到对应分组；内容区一次铺开全部设置

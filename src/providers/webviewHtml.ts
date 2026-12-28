@@ -71,7 +71,7 @@ export function renderWebviewHtml({
       content="default-src 'none'; style-src ${cspSource} 'unsafe-inline'; img-src ${cspSource} data:; font-src ${cspSource}; script-src 'nonce-${nonce}'; connect-src ${cspSource};"
     />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>OpenCode CLI Sidebar</title>
+    <title>OpenCode Terminal Sidebar</title>
     <link rel="stylesheet" href="${cssUri}" />
     <style>
       /* Boot placeholder: a non-white frame before the bundle evaluates.

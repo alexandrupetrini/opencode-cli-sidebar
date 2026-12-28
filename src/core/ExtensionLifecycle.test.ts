@@ -127,7 +127,7 @@ describe("ExtensionLifecycle", () => {
       await lifecycle.activate(mockContext);
 
       expect(vscode.window.createOutputChannel).toHaveBeenCalledWith(
-        "OpenCode CLI Sidebar",
+        "OpenCode Terminal Sidebar",
         { log: true },
       );
     });
@@ -386,7 +386,7 @@ describe("ExtensionLifecycle", () => {
       expect(Reflect.get(lifecycle, "instanceStore")).toBeUndefined();
       expect(Reflect.get(lifecycle, "tuiProviderRegistration")).toBeUndefined();
       expect(logger.info).toHaveBeenLastCalledWith(
-        "OpenCode CLI Sidebar deactivated",
+        "OpenCode Terminal Sidebar deactivated",
       );
     });
   });

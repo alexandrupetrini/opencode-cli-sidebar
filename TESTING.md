@@ -41,10 +41,10 @@ Option B: Via VS Code UI
 
 2. **Verify auto-start**
    - OpenCode should start automatically
-   - You should see the OpenCode CLI Sidebar interface
+   - You should see the OpenCode Terminal Sidebar interface
 
 3. **Test commands**
-   - Try: `OpenCode CLI Sidebar: Start OpenCode`
+   - Try: `OpenCode Terminal Sidebar: Start OpenCode`
 
 4. **Test terminal interaction**
    - Type commands in the terminal
@@ -70,7 +70,7 @@ For rapid testing during development:
 
 ### Expected Behavior
 
-✅ OpenCode CLI Sidebar appears in activity bar
+✅ OpenCode Terminal Sidebar appears in activity bar
 ✅ Terminal automatically starts with OpenCode
 ✅ Full TUI interaction works (keyboard, mouse)
 ✅ Terminal renders correctly (colors, formatting)

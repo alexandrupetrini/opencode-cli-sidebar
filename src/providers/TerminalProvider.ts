@@ -454,7 +454,7 @@ export class TerminalProvider
 
     const panel = vscode.window.createWebviewPanel(
       TerminalProvider.panelViewType,
-      l10n.t("OpenCode CLI Sidebar"),
+      l10n.t("OpenCode Terminal Sidebar"),
       vscode.ViewColumn.Beside,
       this.getEditorPanelOptions(),
     );

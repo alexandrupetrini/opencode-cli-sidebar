@@ -846,7 +846,7 @@ export class MessageRouter {
     const entries: Array<{ name: string; cwd: string }> = [];
 
     for (const terminal of vscode.window.terminals) {
-      if (terminal.name === "OpenCode CLI Sidebar") {
+      if (terminal.name === "OpenCode Terminal Sidebar") {
         continue;
       }
 

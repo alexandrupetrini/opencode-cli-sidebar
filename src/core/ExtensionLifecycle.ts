@@ -154,7 +154,7 @@ export class ExtensionLifecycle {
       return;
     }
     this.activated = true;
-    logger.info("Initializing OpenCode CLI Sidebar...");
+    logger.info("Initializing OpenCode Terminal Sidebar...");
 
     // One-time silent migration of legacy ai-sidebar-terminal settings to
     // the current prefix. Runs before anything reads configuration so
@@ -528,13 +528,13 @@ export class ExtensionLifecycle {
       // "command not found" errors.
       await vscode.commands.executeCommand("setContext", "opencode-cli-sidebar.active", true);
 
-      logger.info("OpenCode CLI Sidebar activated successfully");
+      logger.info("OpenCode Terminal Sidebar activated successfully");
     } catch (error) {
       logger.error(
-        `Failed to activate OpenCode CLI Sidebar: ${error instanceof Error ? error.message : String(error)}`,
+        `Failed to activate OpenCode Terminal Sidebar: ${error instanceof Error ? error.message : String(error)}`,
       );
       vscode.window.showErrorMessage(
-        l10n.t("Failed to activate OpenCode CLI Sidebar: {error}", {
+        l10n.t("Failed to activate OpenCode Terminal Sidebar: {error}", {
           error: error instanceof Error ? error.message : String(error),
         }),
       );
@@ -1010,7 +1010,7 @@ export class ExtensionLifecycle {
   }
 
   async deactivate(): Promise<void> {
-    this.outputChannelService?.info("Deactivating OpenCode CLI Sidebar...");
+    this.outputChannelService?.info("Deactivating OpenCode Terminal Sidebar...");
     this.activated = false;
 
     if (this.updateCheckTimer) {
@@ -1105,7 +1105,7 @@ export class ExtensionLifecycle {
       // intentionally empty: setContext during deactivation is best-effort
     }
 
-    logger?.info("OpenCode CLI Sidebar deactivated");
+    logger?.info("OpenCode Terminal Sidebar deactivated");
   }
 
   /**
