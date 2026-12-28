@@ -386,30 +386,34 @@ export class TerminalProvider
       }
 
       if (!this.isStarted()) {
-        if (this.getNativeRestoreRecord()) {
-          void this.promptNativeRestore().then((restored) => {
-            if (!restored) {
-              void this.startOpenCode();
-            }
-          });
-        } else {
-          void this.startOpenCode();
-        }
         visibilityListener.dispose();
+        void (async (): Promise<void> => {
+          if (this.getNativeRestoreRecord()) {
+            const restored = await this.promptNativeRestore();
+            if (!restored) {
+              await this.startOpenCode();
+            }
+          } else {
+            await this.startOpenCode();
+          }
+          await this.maybeAutoRestartOnLoad();
+        })();
       }
     });
     webviewView.onDidDispose(() => visibilityListener.dispose());
 
     if (webviewView.visible && !this.isStarted()) {
-      if (this.getNativeRestoreRecord()) {
-        void this.promptNativeRestore().then((restored) => {
+      void (async (): Promise<void> => {
+        if (this.getNativeRestoreRecord()) {
+          const restored = await this.promptNativeRestore();
           if (!restored) {
-            void this.startOpenCode();
+            await this.startOpenCode();
           }
-        });
-      } else {
-        void this.startOpenCode();
-      }
+        } else {
+          await this.startOpenCode();
+        }
+        await this.maybeAutoRestartOnLoad();
+      })();
     }
   }
 
@@ -527,6 +531,18 @@ export class TerminalProvider
 
   public restart(serviceRestart: ServiceRestartPolicy = "prompt"): void {
     this.sessionRuntime.restart(serviceRestart);
+  }
+
+  /** Restarts the terminal on load when autoRestartOnLoad is enabled. */
+  private async maybeAutoRestartOnLoad(): Promise<void> {
+    const config = vscode.workspace.getConfiguration("opencode-cli-sidebar");
+    if (!config.get<boolean>("autoRestartOnLoad", false)) {
+      return;
+    }
+    this.logger.info(
+      "[TerminalProvider] Auto-restarting OpenCode terminal on load",
+    );
+    this.restart("never");
   }
 
   /** Forwards the webview's service-restart prompt answer to the session runtime. */

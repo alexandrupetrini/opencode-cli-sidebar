@@ -266,6 +266,11 @@
           "default": true,
           "description": "%configuration.opencode-cli-sidebar.autoShareContext.description%"
         },
+        "opencode-cli-sidebar.autoRestartOnLoad": {
+          "type": "boolean",
+          "default": false,
+          "description": "%configuration.opencode-cli-sidebar.autoRestartOnLoad.description%"
+        },
         "opencode-cli-sidebar.httpTimeout": {
           "type": "number",
           "default": 5000,
