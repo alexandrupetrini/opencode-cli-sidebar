@@ -5,6 +5,10 @@ All notable changes to the "OpenCode CLI Sidebar" extension will be documented i
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+#### 7.0.0
+**Breaking Changes**
+- **Sync**: Remove the WebDAV config sync feature, including all `opencode-cli-sidebar.webdav*` commands, `opencode-cli-sidebar.sync.*` settings, the pre-start sync gate, and the in-webview sync panel.
+
 #### 6.2.1
 **Release**
 - Republish v6.2.0 under new extension ID `alexandrucpetrini.opencode-terminal-sidebar`.
