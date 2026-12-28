@@ -1,8 +1,8 @@
 # OpenCode CLI Sidebar
 
-[![Visual Studio Marketplace](https://vsmarketplacebadges.dev/version-short/sagez.opencode-cli-sidebar.svg)](https://marketplace.visualstudio.com/items?itemName=sagez.opencode-cli-sidebar)
+[![Visual Studio Marketplace](https://vsmarketplacebadges.dev/version-short/alexandrupetrini.opencode-cli-sidebar.svg)](https://marketplace.visualstudio.com/items?itemName=alexandrupetrini.opencode-cli-sidebar)
 
-[中文文档](https://github.com/sage-z-cn/opencode-cli-sidebar/blob/main/README.zh-cn.md)
+[中文文档](https://github.com/alexandrupetrini/opencode-cli-sidebar/blob/main/README.zh-cn.md)
 
 Embed the OpenCode AI coding agent in the VS Code sidebar with full terminal management.
 
@@ -263,7 +263,7 @@ These settings are grouped under **Magpie integration** in the in-sidebar settin
 1. Clone the repository:
 
 ```bash
-git clone https://github.com/sage-z-cn/opencode-cli-sidebar.git
+git clone https://github.com/alexandrupetrini/opencode-cli-sidebar.git
 cd opencode-cli-sidebar
 ```
 

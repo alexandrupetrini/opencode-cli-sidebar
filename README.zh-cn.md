@@ -1,8 +1,8 @@
 # OpenCode CLI Sidebar
 
-[![Visual Studio Marketplace](https://vsmarketplacebadges.dev/version-short/sagez.opencode-cli-sidebar.svg)](https://marketplace.visualstudio.com/items?itemName=sagez.opencode-cli-sidebar)
+[![Visual Studio Marketplace](https://vsmarketplacebadges.dev/version-short/alexandrupetrini.opencode-cli-sidebar.svg)](https://marketplace.visualstudio.com/items?itemName=alexandrupetrini.opencode-cli-sidebar)
 
-[English](https://github.com/sage-z-cn/opencode-cli-sidebar/blob/main/README.md)
+[English](https://github.com/alexandrupetrini/opencode-cli-sidebar/blob/main/README.md)
 
 在 VS Code 侧边栏中嵌入 OpenCode AI 编程助手，提供完整终端管理。
 
@@ -259,7 +259,7 @@
 1. 克隆仓库：
 
 ```bash
-git clone https://github.com/sage-z-cn/opencode-cli-sidebar.git
+git clone https://github.com/alexandrupetrini/opencode-cli-sidebar.git
 cd opencode-cli-sidebar
 ```
 

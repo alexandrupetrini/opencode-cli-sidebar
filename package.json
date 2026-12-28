@@ -3,7 +3,7 @@
   "displayName": "%extension.displayName%",
   "description": "%extension.description%",
   "version": "6.2.0",
-  "publisher": "sagez",
+  "publisher": "alexandrupetrini",
   "icon": "icon.png",
   "l10n": "./l10n",
   "engines": {
@@ -23,11 +23,11 @@
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/sage-z-cn/opencode-cli-sidebar.git"
+    "url": "https://github.com/alexandrupetrini/opencode-cli-sidebar.git"
   },
   "license": "MIT",
   "author": {
-    "name": "sagez"
+    "name": "alexandrupetrini"
   },
   "main": "./dist/extension.js",
   "activationEvents": [
