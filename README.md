@@ -6,6 +6,8 @@
 
 Embed the OpenCode AI coding agent in the VS Code sidebar with full terminal management.
 
+This is a fork of [sagez.opencode-cli-sidebar](https://marketplace.visualstudio.com/items?itemName=sagez.opencode-cli-sidebar).
+
 ![OpenCode CLI Sidebar screenshot](screenshot/screenshot.webp)
 
 ## Features

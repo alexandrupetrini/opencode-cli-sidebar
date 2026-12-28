@@ -6,6 +6,8 @@
 
 在 VS Code 侧边栏中嵌入 OpenCode AI 编程助手，提供完整终端管理。
 
+这是 [sagez.opencode-cli-sidebar](https://marketplace.visualstudio.com/items?itemName=sagez.opencode-cli-sidebar) 的分支。
+
 ![OpenCode CLI Sidebar 截图](screenshot/screenshot.webp)
 
 ## 功能特性
