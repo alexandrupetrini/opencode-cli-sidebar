@@ -3,7 +3,7 @@
   "displayName": "%extension.displayName%",
   "description": "%extension.description%",
   "version": "6.2.0",
-  "publisher": "alexandrupetrini",
+  "publisher": "alexandrucpetrini",
   "icon": "icon.png",
   "l10n": "./l10n",
   "engines": {
@@ -27,7 +27,7 @@
   },
   "license": "MIT",
   "author": {
-    "name": "alexandrupetrini"
+    "name": "Alexandru Catalin Petrini"
   },
   "main": "./dist/extension.js",
   "activationEvents": [
