@@ -15,7 +15,7 @@
 - `terminal/TerminalApp.tsx` renders two things: `<Toolbar>` and an empty `<div id="terminal-container">`. xterm is imperative and owns everything inside that div.
 - `terminal/useTerminal.ts` mounts xterm exactly once in a `useEffect` with an empty dependency array. Do not add dependencies: re-running disposes the terminal and loses scrollback.
 - Terminal config lives on `#root` (written by `src/providers/webviewHtml.ts`) and is mirrored onto `#terminal-container` by `copyConfigDataset`, because downstream modules re-read `dataset` from the container.
-- `shared/components/DialogHost.tsx` renders the static dialog shells (keymap, OpenCode CLI settings, sync, extension settings) in the React tree via `dangerouslySetInnerHTML`. Their imperative controllers look elements up by id and toggle classes, so React must not reconcile their internals. The wrapper carries `display: contents`.
+- `shared/components/DialogHost.tsx` renders the static dialog shells (keymap, OpenCode CLI settings, extension settings) in the React tree via `dangerouslySetInnerHTML`. Their imperative controllers look elements up by id and toggle classes, so React must not reconcile their internals. The wrapper carries `display: contents`.
 
 ## Bridge
 
@@ -28,8 +28,8 @@
 - `shared/i18n/core.ts` holds the dictionary; `initI18n()` fills it from a `getL10nBundle` request.
 - **The bundle is keyed by English source text.** `t(key, ...args)` looks up its argument; `has(key)` tests it.
 - Call sites come in two shapes. `t("English source")` passes the key directly. `t("shortId", "English source")` passes a short identifier first, and the helper looks up the **second** argument — the identifier only names the call site. Getting this backwards compiles fine and silently yields English.
-- Use `{0}`-style placeholders. `sync/strings.ts` uses `syncT(id, fallback)` for the same reason.
-- **Never evaluate translations at module top level.** Modules are imported before `initI18n()` resolves, so a top-level object literal freezes English. Use a function (`buildXLabels()`) or a `Proxy` (see `sync/strings.ts`).
+- Use `{0}`-style placeholders.
+- **Never evaluate translations at module top level.** Modules are imported before `initI18n()` resolves, so a top-level object literal freezes English. Use a function (`buildXLabels()`) or a `Proxy`.
 - Run `npm run check:l10n` after touching translation call sites; `npm run compile` runs it too.
 - The `window.__*_L10N__` globals are gone; do not reintroduce them.
 

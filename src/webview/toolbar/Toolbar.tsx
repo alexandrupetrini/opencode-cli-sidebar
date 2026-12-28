@@ -43,7 +43,6 @@ function buildTitleKeys(): Record<string, string> {
     openCodeSlimConfig: t("Open OMO-Slim Config File"),
     openCodeUpdate: t("Install OpenCode"),
     checkOpenCodeUpdates: t("Check for OpenCode Updates"),
-    davOpenPanel: t("OpenCode config sync"),
     openCodeClient: t("OpenCode client"),
     openCodeClientTypescript: t("OpenCode"),
     openCodeClientRust: t("OpenCode Native"),
