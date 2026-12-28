@@ -1,5 +1,5 @@
 {
-  "name": "opencode-cli-sidebar",
+  "name": "opencode-terminal-sidebar",
   "displayName": "%extension.displayName%",
   "description": "%extension.description%",
   "version": "6.2.0",
