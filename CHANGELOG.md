@@ -7,7 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 #### 7.1.0
 **New Features**
-- **Terminal**: Add `opencode-cli-sidebar.terminalThemeSource` setting (`sidebar` or `terminal`, default `sidebar`) to choose whether terminal colors follow the VS Code sidebar or integrated terminal theme, and sync terminal colors live when the VS Code theme changes.
+- **Terminal**: Set the terminal's base theme to either the VS Code terminal theme or the sidebar theme with `opencode-cli-sidebar.terminalThemeSource` (`sidebar` or `terminal`, default `sidebar`), with colors synced live when the VS Code theme changes.
 - **Keybindings**: Add `opencode-cli-sidebar.sendCtrlShiftKeybindingsToVSCode` setting (default ON), also available in the settings panel, to keep Ctrl/Cmd+Shift+letter/digit shortcuts such as Ctrl+Shift+P in VS Code or route them to the terminal; includes English and Simplified Chinese strings.
 
 **Bug Fixes**
