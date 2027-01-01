@@ -83,11 +83,24 @@ export function initTerminal(
   },
 ): TerminalInstance | null {
   const config = readTerminalConfig(container);
+  const themeStyles = getComputedStyle(document.documentElement);
+  const background =
+    themeStyles.getPropertyValue("--vscode-terminal-background").trim() ||
+    "#0a0a0a";
+  const foreground =
+    themeStyles.getPropertyValue("--vscode-terminal-foreground").trim() ||
+    "#cccccc";
 
   const requestPaste = () => postMessage({ type: "triggerPaste" });
 
-  document.documentElement.style.setProperty("--terminal-background", "#0a0a0a");
-  document.documentElement.style.setProperty("--terminal-foreground", "#cccccc");
+  document.documentElement.style.setProperty(
+    "--terminal-background",
+    background,
+  );
+  document.documentElement.style.setProperty(
+    "--terminal-foreground",
+    foreground,
+  );
 
   const terminal = new Terminal({
     cursorBlink: config.cursorBlink,
@@ -95,8 +108,8 @@ export function initTerminal(
     fontSize: config.fontSize,
     fontFamily: config.fontFamily,
     theme: {
-      background: "#0a0a0a",
-      foreground: "#cccccc",
+      background,
+      foreground,
     },
     scrollback: config.scrollback,
   });
