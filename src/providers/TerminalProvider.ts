@@ -172,7 +172,7 @@ export class TerminalProvider
 
     const routerBridge: MessageRouterProviderBridge = {
       startOpenCode: () => this.startOpenCode(),
-      restart: () => this.restart(),
+      restart: () => this.restart("never"),
       answerServiceRestartPrompt: (action) =>
         this.answerServiceRestartPrompt(action),
       openSettings: () => this.openSettings(),
