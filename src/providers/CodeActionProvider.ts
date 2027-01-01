@@ -45,7 +45,7 @@ export class OpenCodeCodeActionProvider implements vscode.CodeActionProvider {
           const prompt = this.buildPrompt(args.diagnostic, document);
           await this.sendPrompt(prompt);
           vscode.window.showInformationMessage(
-            l10n.t("Sent diagnostic to OpenCode terminal"),
+            l10n.t("Sent diagnostic to OpenCode"),
           );
         } catch (error) {
           vscode.window.showErrorMessage(
@@ -89,12 +89,12 @@ export class OpenCodeCodeActionProvider implements vscode.CodeActionProvider {
     document: vscode.TextDocument,
   ): vscode.CodeAction {
     const action = {
-      title: l10n.t("Explain and Fix (Terminal)"),
+      title: l10n.t("Fix in OpenCode"),
       kind: vscode.CodeActionKind.QuickFix,
       diagnostics: [diagnostic],
       isPreferred: true,
       command: {
-        title: l10n.t("Explain and Fix (Terminal)"),
+        title: l10n.t("Fix in OpenCode"),
         command: "opencode-cli-sidebar.explainAndFix",
         arguments: [
           {

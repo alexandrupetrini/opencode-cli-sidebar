@@ -207,7 +207,7 @@ describe("OpenCodeCodeActionProvider", () => {
     );
 
     const fixAction = actions.find(
-      (action) => action.title === "Explain and Fix (Terminal)",
+      (action) => action.title === "Fix in OpenCode",
     );
 
     expect(fixAction).toBeDefined();
