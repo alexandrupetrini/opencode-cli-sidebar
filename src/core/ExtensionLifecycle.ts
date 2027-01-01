@@ -438,8 +438,10 @@ export class ExtensionLifecycle {
       skipMagpieWait: () => this.magpieGate?.cancel() ?? false,
       getActiveTerminalId: () => this.getActiveTerminalId(),
       sendTerminalCwd: () => this.sendTerminalCwd(),
-      sendPrompt: (prompt: string) =>
-        this.tuiProvider?.sendPrompt(prompt) ?? Promise.resolve(),
+      sendPrompt: (prompt: string, options) =>
+        (options
+          ? this.tuiProvider?.sendPrompt(prompt, options)
+          : this.tuiProvider?.sendPrompt(prompt)) ?? Promise.resolve(),
       sendFileMentions: (payloads) => {
         const server = this.ideContextServer;
         if (

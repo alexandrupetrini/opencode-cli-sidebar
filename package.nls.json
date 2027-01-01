@@ -8,6 +8,7 @@
   "command.opencode-cli-sidebar.focusEditor.title": "OpenCode Terminal Sidebar: Focus Editor",
   "command.opencode-cli-sidebar.toggleFocus.title": "OpenCode Terminal Sidebar: Toggle Focus",
   "command.opencode-cli-sidebar.sendToTerminal.title": "Send to Active Terminal",
+  "command.opencode-cli-sidebar.sendTerminalSelectionToOpencode.title": "Send to OpenCode",
   "command.opencode-cli-sidebar.sendAtMention.title": "Send to Opencode",
   "command.opencode-cli-sidebar.sendAllOpenFiles.title": "Send All Open File References",
   "command.opencode-cli-sidebar.sendToOpencode.title": "Send to Opencode",

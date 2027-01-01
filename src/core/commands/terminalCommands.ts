@@ -111,6 +111,36 @@ function extractUrisFromSendArgs(args: unknown[]): vscode.Uri[] {
  * sentinel means "nothing focused" instead of "copied this literal text".
  */
 const SELECTION_PROBE_SENTINEL = "__opencode-cli-sidebar.selection-probe__";
+const TERMINAL_SELECTION_PROBE_SENTINEL =
+  "__opencode-cli-sidebar.terminal-selection-probe__";
+
+async function readSelectedTerminalText(): Promise<string> {
+  let previousText: string | undefined;
+  let restoreClipboard = false;
+  try {
+    previousText = await vscode.env.clipboard.readText();
+    restoreClipboard = typeof previousText === "string";
+  } catch {
+    // Do not clear the clipboard if its previous text could not be read.
+  }
+
+  try {
+    await vscode.env.clipboard.writeText(TERMINAL_SELECTION_PROBE_SENTINEL);
+    await vscode.commands.executeCommand(
+      "workbench.action.terminal.copySelection",
+    );
+    const copied = await vscode.env.clipboard.readText();
+    return copied === TERMINAL_SELECTION_PROBE_SENTINEL ? "" : copied;
+  } finally {
+    if (restoreClipboard) {
+      try {
+        await vscode.env.clipboard.writeText(previousText ?? "");
+      } catch {
+        // Best-effort restore only.
+      }
+    }
+  }
+}
 
 /**
  * Absolute filesystem paths only (POSIX root, Windows drive, UNC). VS Code
@@ -206,7 +236,10 @@ export interface TerminalCommandDependencies {
   opencodeUpdateService: OpenCodeUpdateService | undefined;
   getActiveTerminalId: () => string;
   sendTerminalCwd: () => void;
-  sendPrompt: (prompt: string) => Promise<void>;
+  sendPrompt: (
+    prompt: string,
+    options?: { asPaste?: boolean },
+  ) => Promise<void>;
   /**
    * Pushes `at_mentioned` payloads to connected OpenCode TUIs over the
    * editor-context WebSocket so the files land in the TUI composer as real
@@ -482,6 +515,38 @@ export function registerTerminalCommands(
       focusSidebarIfConfigured(deps.provider);
     },
   );
+
+  const sendTerminalSelectionToOpencodeCommand =
+    vscode.commands.registerCommand(
+      "opencode-cli-sidebar.sendTerminalSelectionToOpencode",
+      async () => {
+        try {
+          const selectedText = await readSelectedTerminalText();
+          if (!selectedText.trim()) {
+            vscode.window.showWarningMessage(
+              l10n.t("No terminal text was selected."),
+            );
+            return;
+          }
+
+          deps.outputChannel?.info(
+            `[DIAG:sendTerminalSelectionToOpencode] textLength=${selectedText.length}`,
+          );
+          await deps.sendPrompt(selectedText, { asPaste: true });
+          focusSidebarIfConfigured(deps.provider);
+        } catch (error) {
+          const message = error instanceof Error ? error.message : String(error);
+          deps.outputChannel?.error(
+            `[DIAG:sendTerminalSelectionToOpencode] failed: ${message}`,
+          );
+          vscode.window.showErrorMessage(
+            l10n.t("Failed to send terminal selection to OpenCode: {error}", {
+              error: message,
+            }),
+          );
+        }
+      },
+    );
 
   const sendAtMentionCommand = vscode.commands.registerCommand(
     "opencode-cli-sidebar.sendAtMention",
@@ -789,6 +854,7 @@ export function registerTerminalCommands(
   return [
     startCommand,
     sendToTerminalCommand,
+    sendTerminalSelectionToOpencodeCommand,
     sendAtMentionCommand,
     sendAllOpenFilesCommand,
     sendToOpencodeCommand,

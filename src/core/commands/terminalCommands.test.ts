@@ -147,13 +147,14 @@ describe("registerTerminalCommands", () => {
     vi.useRealTimers();
   });
 
-  it("registers all 9 terminal commands", () => {
+  it("registers all terminal commands", () => {
     const commands = registerAndGetCommands(createDependencies());
 
     expect(Array.from(commands.keys())).toEqual(
       expect.arrayContaining([
         "opencode-cli-sidebar.start",
         "opencode-cli-sidebar.sendToTerminal",
+        "opencode-cli-sidebar.sendTerminalSelectionToOpencode",
         "opencode-cli-sidebar.sendAtMention",
         "opencode-cli-sidebar.sendAllOpenFiles",
         "opencode-cli-sidebar.sendToOpencode",
@@ -167,7 +168,62 @@ describe("registerTerminalCommands", () => {
         "opencode-cli-sidebar.openOpenCodeCliSettings",
       ]),
     );
-    expect(commands.size).toBe(21);
+    expect(commands.size).toBe(22);
+  });
+
+  it("sends selected integrated-terminal text to OpenCode and restores the clipboard", async () => {
+    let clipboardText = "previous clipboard text";
+    vi.mocked(vscode.env.clipboard.readText).mockImplementation(async () =>
+      clipboardText,
+    );
+    vi.mocked(vscode.env.clipboard.writeText).mockImplementation(
+      async (text) => {
+        clipboardText = text;
+      },
+    );
+    vi.mocked(vscode.commands.executeCommand).mockImplementation(
+      async (command) => {
+        if (command === "workbench.action.terminal.copySelection") {
+          clipboardText = "  selected terminal output\nline two  ";
+        }
+      },
+    );
+
+    const deps = createDependencies();
+    const commands = registerAndGetCommands(deps);
+    await getCommand(commands, "opencode-cli-sidebar.sendTerminalSelectionToOpencode")();
+
+    expect(deps.sendPrompt).toHaveBeenCalledWith(
+      "  selected terminal output\nline two  ",
+      { asPaste: true },
+    );
+    expect(clipboardText).toBe("previous clipboard text");
+    expect(vscode.commands.executeCommand).toHaveBeenCalledWith(
+      "workbench.action.terminal.copySelection",
+    );
+  });
+
+  it("does not send an empty terminal selection", async () => {
+    let clipboardText = "previous clipboard text";
+    vi.mocked(vscode.env.clipboard.readText).mockImplementation(async () =>
+      clipboardText,
+    );
+    vi.mocked(vscode.env.clipboard.writeText).mockImplementation(
+      async (text) => {
+        clipboardText = text;
+      },
+    );
+    vi.mocked(vscode.commands.executeCommand).mockResolvedValue(undefined);
+
+    const deps = createDependencies();
+    const commands = registerAndGetCommands(deps);
+    await getCommand(commands, "opencode-cli-sidebar.sendTerminalSelectionToOpencode")();
+
+    expect(deps.sendPrompt).not.toHaveBeenCalled();
+    expect(vscode.window.showWarningMessage).toHaveBeenCalledWith(
+      "No terminal text was selected.",
+    );
+    expect(clipboardText).toBe("previous clipboard text");
   });
 
   it("opens the OpenCode CLI Settings modal through the provider", () => {

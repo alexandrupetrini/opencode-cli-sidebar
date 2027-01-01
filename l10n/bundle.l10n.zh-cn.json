@@ -190,6 +190,8 @@
   "Experimental features": "实验特性",
   "Explain and Fix (Terminal)": "解释并修复（终端）",
   "Explain and Fix could not read the selected diagnostic context.": "解释并修复无法读取所选诊断上下文。",
+  "No terminal text was selected.": "未选择终端文本。",
+  "Failed to send terminal selection to OpenCode: {error}": "无法将所选终端文本发送到 OpenCode：{error}",
   "Explain this diagnostic and provide a concrete fix with code changes.": "解释此诊断并提供包含代码更改的具体修复方案。",
   "Export session": "导出会话",
   "Export the session to an editor": "将会话导出到编辑器",

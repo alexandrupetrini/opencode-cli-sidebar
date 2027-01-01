@@ -78,6 +78,11 @@
         "category": "%command.category.opencode-cli-sidebar%"
       },
       {
+        "command": "opencode-cli-sidebar.sendTerminalSelectionToOpencode",
+        "title": "%command.opencode-cli-sidebar.sendTerminalSelectionToOpencode.title%",
+        "category": "%command.category.opencode-cli-sidebar%"
+      },
+      {
         "command": "opencode-cli-sidebar.sendAtMention",
         "title": "%command.opencode-cli-sidebar.sendAtMention.title%",
         "category": "%command.category.opencode-cli-sidebar%"
@@ -150,6 +155,12 @@
           "command": "opencode-cli-sidebar.sendToOpencode",
           "when": "resourceScheme == file",
           "group": "1_cm_opencode_cli_sidebar"
+        }
+      ],
+      "terminal/context": [
+        {
+          "command": "opencode-cli-sidebar.sendTerminalSelectionToOpencode",
+          "group": "3_edit@4"
         }
       ]
     },
