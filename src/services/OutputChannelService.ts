@@ -19,10 +19,10 @@ export class OutputChannelService implements ILogger {
 
   /**
    * Private constructor to enforce singleton pattern.
-   * Creates a LogOutputChannel named 'OpenCode CLI Sidebar'.
+   * Creates a LogOutputChannel named 'OpenCode Terminal Sidebar'.
    */
   private constructor() {
-    this.channel = vscode.window.createOutputChannel("OpenCode CLI Sidebar", {
+    this.channel = vscode.window.createOutputChannel("OpenCode Terminal Sidebar", {
       log: true,
     });
   }

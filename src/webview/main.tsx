@@ -12,7 +12,6 @@ import { installHostMessageHandlers } from "./messages/host-handlers";
 import { initKeymapUi } from "./keymap";
 import { initOpenCodeCliSettingsUi } from "./opencode-cli-settings";
 import { initOpenCodeUpdateUi } from "./update";
-import { initSyncUi } from "./sync";
 import { initExtensionSettingsUi } from "./extension-settings";
 
 /**
@@ -23,8 +22,6 @@ import { initExtensionSettingsUi } from "./extension-settings";
  */
 const REQUIRED_IDS = [
   "toolbar",
-  "btn-dav-sync-panel",
-  "dav-sync-tip",
   "btn-restart",
   "btn-settings",
   "oc-dialog-host",
@@ -117,7 +114,6 @@ function boot(): void {
         initKeymapUi();
         initOpenCodeCliSettingsUi();
         initOpenCodeUpdateUi();
-        initSyncUi();
         initExtensionSettingsUi();
       });
     });

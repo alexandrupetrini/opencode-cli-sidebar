@@ -2,9 +2,8 @@ import type { HostMessage } from "../../types";
 import type { TerminalHandle } from "../terminal/useTerminal";
 import { createMessageHandler, type MessageHandlerCallbacks } from "./index";
 import { showServiceRestartPrompt } from "../service-restart-prompt";
-import { showWebdavConfirm } from "../sync/confirm";
 import { setSendKeybindingsToShell } from "../terminal/keyboard";
-import { applyStartupPhase, showPreStartSyncResult } from "../startup-status";
+import { applyStartupPhase } from "../startup-status";
 import { renderClientState, updateEditorAttachmentIcon } from "../toolbar";
 import {
   applyKeymapData,
@@ -18,6 +17,7 @@ import {
   clearOpenCodeCliPluginRestartPending,
   handleOpenCodeCliPluginUpdateCheckResult,
   handleOpenCodeCliSettingsSaveResult,
+  openOpenCodeCliSettingsModal,
   showOpenCodeCliSettingsError,
 } from "../opencode-cli-settings";
 import {
@@ -26,13 +26,6 @@ import {
   applyOpenCodeChangelogTranslation,
   appendOpenCodeUpdateOutput,
 } from "../update";
-import {
-  applyWebdavLog,
-  applyWebdavSaveResult,
-  applyWebdavSyncData,
-  applyWebdavStatus,
-  applyWebdavTestResult,
-} from "../sync";
 import { createFocusIndicator } from "../terminal/focus-indicator";
 
 /**
@@ -69,10 +62,6 @@ export function installHostMessageHandlers(
       showServiceRestartPrompt();
     },
 
-    onShowWebdavConfirm(message) {
-      showWebdavConfirm(message);
-    },
-
     onPlatformInfo() {},
 
     onTerminalConfig(message) {
@@ -98,6 +87,10 @@ export function installHostMessageHandlers(
     onKeymapError(message) {
       console.warn("keymap load failed", message.error);
       showKeymapError();
+    },
+
+    onOpenOpenCodeCliSettings() {
+      openOpenCodeCliSettingsModal();
     },
 
     onOpenCodeCliSettingsData(message) {
@@ -140,36 +133,12 @@ export function installHostMessageHandlers(
       appendOpenCodeUpdateOutput(message.lines);
     },
 
-    onWebdavSyncData(message) {
-      applyWebdavSyncData(message.snapshot);
-    },
-
-    onWebdavSyncStatus(message) {
-      applyWebdavStatus(message.delta);
-    },
-
-    onWebdavTestResult(message) {
-      applyWebdavTestResult(message.ok, message.latencyMs, message.message);
-    },
-
-    onWebdavSaveResult(message) {
-      applyWebdavSaveResult(message.ok, message.error);
-    },
-
-    onWebdavLog(message) {
-      applyWebdavLog(message.lines);
-    },
-
     onFocusIndicatorConfig(mode, width) {
       focusIndicator.update(mode, width);
     },
 
     onStartupPhase(message) {
-      applyStartupPhase(message.phase, message.progress);
-    },
-
-    onPreStartSyncResult(message) {
-      showPreStartSyncResult(message.result);
+      applyStartupPhase(message.phase);
     },
   };
 

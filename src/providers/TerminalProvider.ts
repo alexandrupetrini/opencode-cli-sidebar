@@ -239,12 +239,6 @@ export class TerminalProvider
       // command itself owns the authoritative skip result. Rejections are
       // swallowed because the command may not be registered yet during
       // activation.
-      skipPreStartSync: () => {
-        void vscode.commands
-          .executeCommand("opencode-cli-sidebar.skipPreStartSync")
-          .then(undefined, () => undefined);
-        return true;
-      },
       skipMagpieWait: () => {
         void vscode.commands
           .executeCommand("opencode-cli-sidebar.skipMagpieWait")
@@ -386,30 +380,34 @@ export class TerminalProvider
       }
 
       if (!this.isStarted()) {
-        if (this.getNativeRestoreRecord()) {
-          void this.promptNativeRestore().then((restored) => {
-            if (!restored) {
-              void this.startOpenCode();
-            }
-          });
-        } else {
-          void this.startOpenCode();
-        }
         visibilityListener.dispose();
+        void (async (): Promise<void> => {
+          if (this.getNativeRestoreRecord()) {
+            const restored = await this.promptNativeRestore();
+            if (!restored) {
+              await this.startOpenCode();
+            }
+          } else {
+            await this.startOpenCode();
+          }
+          await this.maybeAutoRestartOnLoad();
+        })();
       }
     });
     webviewView.onDidDispose(() => visibilityListener.dispose());
 
     if (webviewView.visible && !this.isStarted()) {
-      if (this.getNativeRestoreRecord()) {
-        void this.promptNativeRestore().then((restored) => {
+      void (async (): Promise<void> => {
+        if (this.getNativeRestoreRecord()) {
+          const restored = await this.promptNativeRestore();
           if (!restored) {
-            void this.startOpenCode();
+            await this.startOpenCode();
           }
-        });
-      } else {
-        void this.startOpenCode();
-      }
+        } else {
+          await this.startOpenCode();
+        }
+        await this.maybeAutoRestartOnLoad();
+      })();
     }
   }
 
@@ -450,7 +448,7 @@ export class TerminalProvider
 
     const panel = vscode.window.createWebviewPanel(
       TerminalProvider.panelViewType,
-      l10n.t("OpenCode CLI Sidebar"),
+      l10n.t("OpenCode Terminal Sidebar"),
       vscode.ViewColumn.Beside,
       this.getEditorPanelOptions(),
     );
@@ -529,6 +527,18 @@ export class TerminalProvider
     this.sessionRuntime.restart(serviceRestart);
   }
 
+  /** Restarts the terminal on load when autoRestartOnLoad is enabled. */
+  private async maybeAutoRestartOnLoad(): Promise<void> {
+    const config = vscode.workspace.getConfiguration("opencode-cli-sidebar");
+    if (!config.get<boolean>("autoRestartOnLoad", false)) {
+      return;
+    }
+    this.logger.info(
+      "[TerminalProvider] Auto-restarting OpenCode terminal on load",
+    );
+    this.restart("never");
+  }
+
   /** Forwards the webview's service-restart prompt answer to the session runtime. */
   public answerServiceRestartPrompt(action: ServiceRestartPromptAction): void {
     this.sessionRuntime.answerServiceRestartPrompt(action);
@@ -543,6 +553,29 @@ export class TerminalProvider
       "workbench.action.openGlobalKeybindings",
       "@ext:sagez.opencode-cli-sidebar",
     );
+  }
+
+  /**
+   * Reveals the sidebar view (or the editor tab when detached) and asks the
+   * webview to open the OpenCode CLI Settings modal. If the webview is not yet
+   * resolved or cannot receive the message, postWebviewMessage queues it for
+   * delivery when the view appears.
+   */
+  public async openOpenCodeCliSettings(): Promise<void> {
+    if (this._panel) {
+      this._panel.reveal(vscode.ViewColumn.Active);
+    } else {
+      try {
+        await vscode.commands.executeCommand(
+          "workbench.view.extension.opencode-cli-sidebarContainer",
+        );
+      } catch {
+        // intentionally empty: sidebar reveal is best-effort
+      }
+      this._view?.show?.(true);
+    }
+
+    this.postWebviewMessage({ type: "openOpenCodeCliSettings" });
   }
 
   /** Load OpenCode keymap data and send it to the webview. */
@@ -1917,7 +1950,7 @@ export class TerminalProvider
     }
   }
 
-  /** Public so lifecycle wiring (config sync pushes) can post host messages. */
+  /** Public so lifecycle services can post host messages. */
   postWebviewMessage(message: unknown): void {
     if (this.isTerminalOutputHostMessage(message)) {
       this.dataThrottleService.push(message.data);
@@ -1998,14 +2031,14 @@ export class TerminalProvider
     message: unknown,
   ): message is Extract<
     HostMessage,
-    { type: "activeSession" | "showWebdavConfirm" }
+    | { type: "activeSession" | "openOpenCodeCliSettings" }
   > {
     return (
       typeof message === "object" &&
       message !== null &&
       "type" in message &&
       (message.type === "activeSession" ||
-        message.type === "showWebdavConfirm")
+        message.type === "openOpenCodeCliSettings")
     );
   }
 

@@ -75,7 +75,7 @@ describe("vscode mock", () => {
     const serializerDisposable = vscode.window.registerWebviewPanelSerializer();
     serializerDisposable.dispose();
 
-    const channel = vscode.window.createOutputChannel("OpenCode CLI Sidebar", {
+    const channel = vscode.window.createOutputChannel("OpenCode Terminal Sidebar", {
       log: true,
     });
     channel.append("a");
@@ -88,7 +88,7 @@ describe("vscode mock", () => {
     channel.info("info");
     channel.warn("warn");
     channel.error("error");
-    expect(channel.name).toBe("OpenCode CLI Sidebar");
+    expect(channel.name).toBe("OpenCode Terminal Sidebar");
     channel.dispose();
   });
 

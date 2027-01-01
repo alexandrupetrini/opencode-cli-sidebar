@@ -1,12 +1,14 @@
-# OpenCode CLI Sidebar
+# OpenCode Terminal Sidebar
 
-[![Visual Studio Marketplace](https://vsmarketplacebadges.dev/version-short/sagez.opencode-cli-sidebar.svg)](https://marketplace.visualstudio.com/items?itemName=sagez.opencode-cli-sidebar)
+[![Visual Studio Marketplace](https://vsmarketplacebadges.dev/version-short/alexandrupetrini.opencode-cli-sidebar.svg)](https://marketplace.visualstudio.com/items?itemName=alexandrupetrini.opencode-cli-sidebar)
 
-[English](https://github.com/sage-z-cn/opencode-cli-sidebar/blob/main/README.md)
+[English](https://github.com/alexandrupetrini/opencode-cli-sidebar/blob/main/README.md)
 
 在 VS Code 侧边栏中嵌入 OpenCode AI 编程助手，提供完整终端管理。
 
-![OpenCode CLI Sidebar 截图](screenshot/screenshot.webp)
+这是 [sagez.opencode-cli-sidebar](https://marketplace.visualstudio.com/items?itemName=sagez.opencode-cli-sidebar) 的分支。
+
+![OpenCode Terminal Sidebar 截图](screenshot/screenshot.webp)
 
 ## 功能特性
 
@@ -40,7 +42,7 @@
 
 ## 使用方法
 
-1. 点击活动栏中的 OpenCode CLI Sidebar 图标
+1. 点击活动栏中的 OpenCode Terminal Sidebar 图标
 2. 终端视图激活时自动启动
 3. 直接在侧边栏中与 OpenCode 交互
 
@@ -48,9 +50,12 @@
 
 ### 基础命令
 
-- **OpenCode CLI Sidebar: Start OpenCode** - 手动启动 OpenCode
-- **OpenCode CLI Sidebar: Paste** - 粘贴文本到终端
-- **OpenCode CLI Sidebar: Focus Terminal** - 聚焦侧边栏终端
+- **OpenCode Terminal Sidebar: Start OpenCode** - 手动启动 OpenCode
+- **OpenCode Terminal Sidebar: Paste** - 粘贴文本到终端
+- **OpenCode Terminal Sidebar: Focus Terminal** - 聚焦侧边栏终端
+- **OpenCode Terminal Sidebar: Focus Editor** - 从侧边栏聚焦活动编辑器（无默认快捷键，如需要可在按键绑定中自行指定）
+- **OpenCode Terminal Sidebar: Toggle Focus** - 在侧边栏终端与活动编辑器之间切换焦点（无默认快捷键，如需要可在按键绑定中自行指定）
+- **OpenCode Terminal Sidebar: Open OpenCode CLI Settings** - 显示侧边栏并打开 `~/.config/opencode/cli.json` 的 TUI 设置弹窗
 
 ### 文件引用命令
 
@@ -116,7 +121,7 @@
 扩展可以在侧边栏内更新 TypeScript 版 OpenCode CLI。OpenCode Native 不在此更新；版本角标会显示它当前安装的版本。
 
 - **自动检查**：激活后不久在后台检查一次（npm 官方源优先，失败时回退 npmmirror 与腾讯云 npm 镜像），之后按 `update.checkIntervalHours` 小时的间隔定期检查；未发现更新时保持安静
-- **手动检查**：在命令面板运行 `OpenCode CLI Sidebar: Check for OpenCode Updates` 命令，或使用设置菜单中的检查入口
+- **手动检查**：在命令面板运行 `OpenCode Terminal Sidebar: Check for OpenCode Updates` 命令，或使用设置菜单中的检查入口
 - **版本角标**：发现新版本后，工具栏的版本号即更新入口；点击后先展示新版本的更新日志，再进入安装方式列表（curl/npm/pnpm/bun/yarn/vp/brew，自动标记检测到的与上次使用的安装方式）
 - **进度与重启**：更新过程不会中断当前会话；对话框内展示步骤进度与实时命令输出，可最小化到工具栏进度行，完成后可选择立即重启终端切到新版本
 - **nvm 自动处理**：在 nvm-windows 上自动执行所需的 `reshim`，遇到 nvm 防火墙拦截时自动信任并重试；自动处理失败时展示需要手动执行的命令
@@ -126,7 +131,7 @@
 
 ## OpenCode CLI 设置
 
-快捷键按钮旁会出现 **OpenCode CLI 设置** 按钮（在快捷键与扩展设置之间），用于编辑 `cli.json` 中的 TUI 配置。
+快捷键按钮旁会出现 **OpenCode CLI 设置** 按钮（在快捷键与扩展设置之间），用于编辑 `cli.json` 中的 TUI 配置。也可以在命令面板运行 `OpenCode Terminal Sidebar: Open OpenCode CLI Settings` 打开同一个弹窗。
 
 - 按分组展示：外观、输入与滚动、会话展示、标签、差异视图、终端、通知与声音、Mini 模式、调试与实验、插件
 - 侧栏只用于定位到对应分组；内容区一次铺开全部设置
@@ -135,12 +140,6 @@
 - 「快捷键绑定」分组为跳转链接，打开上方的 Keymap 弹窗
 - OpenCode Native 额外提供两个独占选项：`session.footer_cost` 与 `session.context_ring`。
 - 写回 `cli.json` 时保留其它字段；改回默认值会删除对应键
-
-
-
-## WebDAV 配置同步
-
-配置同步面板通过 WebDAV 服务器在多台设备之间同步 OpenCode 配置文件。`sync.preStartSync` 与扩展启动后的同步相互独立，默认关闭：它会让启动等待，必须能单独关闭。开启后，关键文件会在 OpenCode 启动前完成同步，包括 `opencode.json`、`cli.json` 与 oh-my-opencode-slim 配置；其余同步项 `AGENTS.md` 与 `skills/` 在启动后由后台补齐。若在 `sync.preStartSyncCooldownMinutes` 分钟内的冷却窗口里已经同步过，启动前同步会被跳过，默认 5 分钟；设为 0 表示每次启动都同步。点击侧边栏覆盖层或状态栏上的「跳过」，会中止本次同步，已完成的文件保留，下次启动时重新同步。开启启动前同步后，`sync.autoSyncOnStartup` 不再单独触发一次全量，避免同一份目录被扫描两遍。
 
 ## HTTP API 集成
 
@@ -256,7 +255,7 @@
 1. 克隆仓库：
 
 ```bash
-git clone https://github.com/sage-z-cn/opencode-cli-sidebar.git
+git clone https://github.com/alexandrupetrini/opencode-cli-sidebar.git
 cd opencode-cli-sidebar
 ```
 

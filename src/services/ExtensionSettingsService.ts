@@ -33,8 +33,7 @@ export type ExtensionSettingSpec = ExtensionSettingSpecBase &
  * Settings the in-webview extension settings dialog may read and write,
  * keyed by the suffix without the `opencode-cli-sidebar.` prefix.
  *
- * `fontSize` stays on the toolbar control and every `sync.*` setting lives
- * in the config-sync dialog, so neither is part of this catalog.
+ * `fontSize` stays on the toolbar control, so it is not part of this catalog.
  */
 export const EXTENSION_SETTINGS_CATALOG: Readonly<
   Record<string, ExtensionSettingSpec>

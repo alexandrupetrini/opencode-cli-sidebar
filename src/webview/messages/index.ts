@@ -22,9 +22,6 @@ export interface MessageHandlerCallbacks {
   onShowServiceRestartPrompt?: (
     message: Extract<HostMessage, { type: "showServiceRestartPrompt" }>,
   ) => void;
-  onShowWebdavConfirm?: (
-    message: Extract<HostMessage, { type: "showWebdavConfirm" }>,
-  ) => void;
   onPlatformInfo?: (
     message: Extract<HostMessage, { type: "platformInfo" }>,
   ) => void;
@@ -35,9 +32,6 @@ export interface MessageHandlerCallbacks {
   onStartupPhase?: (
     message: Extract<HostMessage, { type: "startupPhase" }>,
   ) => void;
-  onPreStartSyncResult?: (
-    message: Extract<HostMessage, { type: "preStartSyncResult" }>,
-  ) => void;
   onKeymapData?: (
     message: Extract<HostMessage, { type: "keymapData" }>,
   ) => void;
@@ -47,6 +41,7 @@ export interface MessageHandlerCallbacks {
   onKeymapError?: (
     message: Extract<HostMessage, { type: "keymapError" }>,
   ) => void;
+  onOpenOpenCodeCliSettings?: () => void;
   onOpenCodeCliSettingsData?: (
     message: Extract<HostMessage, { type: "openCodeCliSettingsData" }>,
   ) => void;
@@ -76,21 +71,6 @@ export interface MessageHandlerCallbacks {
   ) => void;
   onOpenCodeUpdateOutput?: (
     message: Extract<HostMessage, { type: "openCodeUpdateOutput" }>,
-  ) => void;
-  onWebdavSyncData?: (
-    message: Extract<HostMessage, { type: "webdavSyncData" }>,
-  ) => void;
-  onWebdavSyncStatus?: (
-    message: Extract<HostMessage, { type: "webdavSyncStatus" }>,
-  ) => void;
-  onWebdavTestResult?: (
-    message: Extract<HostMessage, { type: "webdavTestResult" }>,
-  ) => void;
-  onWebdavSaveResult?: (
-    message: Extract<HostMessage, { type: "webdavSaveResult" }>,
-  ) => void;
-  onWebdavLog?: (
-    message: Extract<HostMessage, { type: "webdavLog" }>,
   ) => void;
 }
 
@@ -164,10 +144,6 @@ export function createMessageHandler(
           callbacks.onStartupPhase?.(message);
           break;
 
-        case "preStartSyncResult":
-          callbacks.onPreStartSyncResult?.(message);
-          break;
-
         case "magpieWaitTimeout":
           showMagpieWaitTimeout(message.elapsedMs);
           break;
@@ -229,10 +205,6 @@ export function createMessageHandler(
           callbacks.onShowServiceRestartPrompt?.(message);
           break;
 
-        case "showWebdavConfirm":
-          callbacks.onShowWebdavConfirm?.(message);
-          break;
-
         case "keymapData":
           callbacks.onKeymapData?.(message);
           break;
@@ -243,6 +215,10 @@ export function createMessageHandler(
 
         case "keymapError":
           callbacks.onKeymapError?.(message);
+          break;
+
+        case "openOpenCodeCliSettings":
+          callbacks.onOpenOpenCodeCliSettings?.();
           break;
 
         case "openCodeCliSettingsData":
@@ -279,26 +255,6 @@ export function createMessageHandler(
 
         case "openCodeUpdateOutput":
           callbacks.onOpenCodeUpdateOutput?.(message);
-          break;
-
-        case "webdavSyncData":
-          callbacks.onWebdavSyncData?.(message);
-          break;
-
-        case "webdavSyncStatus":
-          callbacks.onWebdavSyncStatus?.(message);
-          break;
-
-        case "webdavTestResult":
-          callbacks.onWebdavTestResult?.(message);
-          break;
-
-        case "webdavSaveResult":
-          callbacks.onWebdavSaveResult?.(message);
-          break;
-
-        case "webdavLog":
-          callbacks.onWebdavLog?.(message);
           break;
 
         case "extensionSettingsData":
