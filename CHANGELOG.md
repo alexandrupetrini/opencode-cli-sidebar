@@ -5,6 +5,17 @@ All notable changes to the "OpenCode CLI Sidebar" extension will be documented i
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+#### 7.1.0
+**New Features**
+- **Terminal**: Add `opencode-cli-sidebar.terminalThemeSource` setting (`sidebar` or `terminal`, default `sidebar`) to choose whether terminal colors follow the VS Code sidebar or integrated terminal theme, and sync terminal colors live when the VS Code theme changes.
+- **Keybindings**: Add `opencode-cli-sidebar.sendCtrlShiftKeybindingsToVSCode` setting (default ON), also available in the settings panel, to keep Ctrl/Cmd+Shift+letter/digit shortcuts such as Ctrl+Shift+P in VS Code or route them to the terminal; includes English and Simplified Chinese strings.
+
+**Bug Fixes**
+- **Terminal**: Restart the terminal session immediately from the webview restart action without prompting to restart the shared background service.
+
+**Improvements**
+- **Terminal**: Enhance terminal theming so background and foreground colors come from the active VS Code theme and update dynamically instead of using hardcoded dark defaults.
+
 #### 7.0.0
 **Breaking Changes**
 - **Sync**: Remove the WebDAV config sync feature, including all `opencode-cli-sidebar.webdav*` commands, `opencode-cli-sidebar.sync.*` settings, the pre-start sync gate, and the in-webview sync panel.
