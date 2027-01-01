@@ -284,6 +284,7 @@ export type HostMessage =
       cursorStyle: "block" | "underline" | "bar";
       scrollback: number;
       sendKeybindingsToShell?: boolean;
+      terminalThemeSource?: "sidebar" | "terminal";
       isEditorTab?: boolean;
       focusIndicatorMode?: FocusIndicatorMode;
       focusIndicatorBorderWidth?: number;

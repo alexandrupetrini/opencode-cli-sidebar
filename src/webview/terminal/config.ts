@@ -7,6 +7,7 @@ export interface TerminalConfig {
   cursorStyle: "block" | "underline" | "bar";
   scrollback: number;
   sendKeybindingsToShell: boolean;
+  terminalThemeSource: "sidebar" | "terminal";
   focusIndicatorMode: FocusIndicatorMode;
   focusIndicatorBorderWidth: number;
 }
@@ -47,6 +48,8 @@ export function readTerminalConfig(element: HTMLElement): TerminalConfig {
     scrollback: parseInt(element.dataset.scrollback || "10000", 10),
     sendKeybindingsToShell:
       element.dataset.sendKeybindingsToShell === "true",
+    terminalThemeSource:
+      element.dataset.terminalThemeSource === "terminal" ? "terminal" : "sidebar",
     focusIndicatorMode: parseFocusIndicatorMode(
       element.dataset.focusIndicatorMode,
     ),

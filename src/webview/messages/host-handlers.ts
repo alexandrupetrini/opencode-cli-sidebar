@@ -3,6 +3,7 @@ import type { TerminalHandle } from "../terminal/useTerminal";
 import { createMessageHandler, type MessageHandlerCallbacks } from "./index";
 import { showServiceRestartPrompt } from "../service-restart-prompt";
 import { setSendKeybindingsToShell } from "../terminal/keyboard";
+import { getActiveTerminalHandle } from "../terminal/useTerminal";
 import { applyStartupPhase } from "../startup-status";
 import { renderClientState, updateEditorAttachmentIcon } from "../toolbar";
 import {
@@ -70,6 +71,11 @@ export function installHostMessageHandlers(
       }
       if (message.sendKeybindingsToShell !== undefined) {
         setSendKeybindingsToShell(message.sendKeybindingsToShell);
+      }
+      if (message.terminalThemeSource !== undefined) {
+        getActiveTerminalHandle()?.setThemeSource?.(
+          message.terminalThemeSource,
+        );
       }
     },
 

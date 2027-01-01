@@ -32,6 +32,8 @@ This extension provides a **sidebar-only** terminal experience. OpenCode runs em
 
 The extension uses a hybrid communication approach:
 
+- **context7** - For up-to-date library/framework documentation
+
 1. **HTTP API**: Primary communication channel with OpenCode CLI
 
    - OpenCode v2 only; v1 is no longer supported

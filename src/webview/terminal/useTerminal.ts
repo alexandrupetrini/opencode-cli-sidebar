@@ -7,6 +7,7 @@ import { postMessage } from "../shared/vscode-api";
 export interface TerminalHandle {
   terminal: Terminal;
   fitAddon: FitAddon;
+  setThemeSource?: (source: "sidebar" | "terminal") => void;
 }
 
 interface UseTerminalOptions {
@@ -94,6 +95,7 @@ export function useTerminal(
       const handle = {
         terminal: instance.terminal,
         fitAddon: instance.fitAddon,
+        setThemeSource: instance.setThemeSource,
       };
       setActiveTerminalHandle(handle);
       onReadyRef.current?.(handle);

@@ -296,6 +296,9 @@ export class TerminalProvider
           event.affectsConfiguration("opencode-cli-sidebar.fontFamily") ||
           event.affectsConfiguration(
             "opencode-cli-sidebar.sendKeybindingsToShell",
+          ) ||
+          event.affectsConfiguration(
+            "opencode-cli-sidebar.terminalThemeSource",
           )
         ) {
           this.postTerminalConfig();
@@ -2115,6 +2118,10 @@ export class TerminalProvider
       sendKeybindingsToShell: config.get<boolean>(
         "sendKeybindingsToShell",
         true,
+      ),
+      terminalThemeSource: config.get<"sidebar" | "terminal">(
+        "terminalThemeSource",
+        "sidebar",
       ),
       focusIndicatorMode: config.get<FocusIndicatorMode>(
         "focusIndicatorMode",

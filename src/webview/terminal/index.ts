@@ -17,6 +17,7 @@ import { createBackgroundSync } from "./background-sync";
 export interface TerminalInstance {
   terminal: Terminal;
   fitAddon: FitAddon;
+  setThemeSource: (source: "sidebar" | "terminal") => void;
   dispose: () => void;
 }
 
@@ -56,6 +57,34 @@ export interface WheelHandlerOptions {
   scrollLines: (count: number) => void;
 }
 
+function readVscodeTerminalTheme(
+  source: "sidebar" | "terminal",
+): { background: string; foreground: string } {
+  const styles = getComputedStyle(document.body ?? document.documentElement);
+  const rootStyles = getComputedStyle(document.documentElement);
+  const prefix = source === "terminal" ? "terminal" : "sideBar";
+  const fallbackBackground = source === "terminal" ? "#0a0a0a" : "#1f1f1f";
+  const fallbackForeground = "#cccccc";
+
+  const foregroundVariable =
+    source === "sidebar"
+      ? "--vscode-sideBar-foreground"
+      : "--vscode-terminal-foreground";
+
+  return {
+    background:
+      styles.getPropertyValue(`--vscode-${prefix}-background`).trim() ||
+      rootStyles.getPropertyValue(`--vscode-${prefix}-background`).trim() ||
+      fallbackBackground,
+    foreground:
+      styles.getPropertyValue(foregroundVariable).trim() ||
+      rootStyles.getPropertyValue(foregroundVariable).trim() ||
+      styles.getPropertyValue("--vscode-foreground").trim() ||
+      rootStyles.getPropertyValue("--vscode-foreground").trim() ||
+      fallbackForeground,
+  };
+}
+
 export function createWheelHandler(options: WheelHandlerOptions) {
   return (event: WheelEvent): void => {
     if (!options.isWindows() || event.ctrlKey || event.deltaY === 0) {
@@ -83,13 +112,8 @@ export function initTerminal(
   },
 ): TerminalInstance | null {
   const config = readTerminalConfig(container);
-  const themeStyles = getComputedStyle(document.documentElement);
-  const background =
-    themeStyles.getPropertyValue("--vscode-terminal-background").trim() ||
-    "#0a0a0a";
-  const foreground =
-    themeStyles.getPropertyValue("--vscode-terminal-foreground").trim() ||
-    "#cccccc";
+  let themeSource = config.terminalThemeSource;
+  const { background, foreground } = readVscodeTerminalTheme(themeSource);
 
   const requestPaste = () => postMessage({ type: "triggerPaste" });
 
@@ -192,6 +216,49 @@ export function initTerminal(
   const cleanupResize = setupResizeHandling(terminal, fitAddon, container);
   const backgroundSync = createBackgroundSync(terminal, container);
 
+  let appliedTheme = { background, foreground };
+  const syncVscodeTheme = (): void => {
+    const nextTheme = readVscodeTerminalTheme(themeSource);
+    if (
+      nextTheme.background === appliedTheme.background &&
+      nextTheme.foreground === appliedTheme.foreground
+    ) {
+      return;
+    }
+
+    appliedTheme = nextTheme;
+    terminal.options.theme = {
+      ...terminal.options.theme,
+      ...nextTheme,
+    };
+    document.documentElement.style.setProperty(
+      "--terminal-background",
+      nextTheme.background,
+    );
+    document.documentElement.style.setProperty(
+      "--terminal-foreground",
+      nextTheme.foreground,
+    );
+    terminal.refresh(0, terminal.rows - 1);
+    backgroundSync.syncNow();
+  };
+  const themeObserver = new MutationObserver(syncVscodeTheme);
+  const themeAttributes = [
+    "class",
+    "data-vscode-theme-id",
+    "data-vscode-theme-kind",
+  ];
+  themeObserver.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: themeAttributes,
+  });
+  if (document.body) {
+    themeObserver.observe(document.body, {
+      attributes: true,
+      attributeFilter: themeAttributes,
+    });
+  }
+
   terminal.onData((data) => {
     if (data) {
       options.onData(data);
@@ -241,7 +308,13 @@ export function initTerminal(
   window.addEventListener("dragleave", dragLeaveHandler);
   window.addEventListener("drop", dropHandler);
 
+  const setThemeSource = (source: "sidebar" | "terminal"): void => {
+    themeSource = source;
+    syncVscodeTheme();
+  };
+
   const dispose = () => {
+    themeObserver.disconnect();
     backgroundSync.dispose();
     cleanupResize();
     cleanupVisibility();
@@ -258,7 +331,7 @@ export function initTerminal(
   return {
     terminal,
     fitAddon,
+    setThemeSource,
     dispose,
   };
 }
-

@@ -193,6 +193,19 @@
           "default": "'JetBrainsMono Nerd Font', 'FiraCode Nerd Font', 'CascadiaCode NF', Menlo, monospace",
           "description": "%configuration.opencode-cli-sidebar.fontFamily.description%"
         },
+        "opencode-cli-sidebar.terminalThemeSource": {
+          "type": "string",
+          "enum": [
+            "sidebar",
+            "terminal"
+          ],
+          "enumDescriptions": [
+            "%configuration.opencode-cli-sidebar.terminalThemeSource.sidebar.description%",
+            "%configuration.opencode-cli-sidebar.terminalThemeSource.terminal.description%"
+          ],
+          "default": "sidebar",
+          "description": "%configuration.opencode-cli-sidebar.terminalThemeSource.description%"
+        },
         "opencode-cli-sidebar.focusIndicatorMode": {
           "type": "string",
           "default": "bottomBorder",
