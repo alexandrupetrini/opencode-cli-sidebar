@@ -1,4 +1,6 @@
 {
+  "Send Ctrl+Shift keybindings to VS Code": "将 Ctrl+Shift 快捷键发送到 VS Code",
+  "Keep Ctrl or Cmd plus Shift plus letter/digit shortcuts for VS Code, such as Ctrl+Shift+P.": "保留 Ctrl/Cmd + Shift + 字母或数字快捷键给 VS Code，例如 Ctrl+Shift+P。",
   "+ Add binding": "+ 添加绑定",
   "Abandon install": "放弃安装",
   "Abort update": "中止更新",

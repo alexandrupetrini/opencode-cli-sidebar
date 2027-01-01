@@ -298,6 +298,9 @@ export class TerminalProvider
             "opencode-cli-sidebar.sendKeybindingsToShell",
           ) ||
           event.affectsConfiguration(
+            "opencode-cli-sidebar.sendCtrlShiftKeybindingsToVSCode",
+          ) ||
+          event.affectsConfiguration(
             "opencode-cli-sidebar.terminalThemeSource",
           )
         ) {
@@ -2117,6 +2120,10 @@ export class TerminalProvider
       scrollback: 10000,
       sendKeybindingsToShell: config.get<boolean>(
         "sendKeybindingsToShell",
+        true,
+      ),
+      sendCtrlShiftKeybindingsToVSCode: config.get<boolean>(
+        "sendCtrlShiftKeybindingsToVSCode",
         true,
       ),
       terminalThemeSource: config.get<"sidebar" | "terminal">(

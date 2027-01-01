@@ -25,6 +25,7 @@ const CONFIG_KEY_SUFFIXES: readonly string[] = [
   "shellPath",
   "shellArgs",
   "sendKeybindingsToShell",
+  "sendCtrlShiftKeybindingsToVSCode",
   "autoShareContext",
   "httpTimeout",
   "logLevel",

@@ -109,6 +109,12 @@ const GROUPS: GroupDef[] = [
         desc: "Give Ctrl or Cmd plus letter shortcuts to the terminal instead of VS Code. Control keys such as Ctrl+C always reach the terminal.",
       },
       {
+        key: "sendCtrlShiftKeybindingsToVSCode",
+        kind: "boolean",
+        label: tr("Send Ctrl+Shift keybindings to VS Code"),
+        desc: tr("Keep Ctrl or Cmd plus Shift plus letter/digit shortcuts for VS Code, such as Ctrl+Shift+P."),
+      },
+      {
         key: "autoFocusOnSend",
         kind: "boolean",
         label: "Focus the sidebar after sending",

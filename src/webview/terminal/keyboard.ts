@@ -25,6 +25,7 @@ export interface KeyboardHandlerOptions {
    * Shell control keys (Ctrl+C, Ctrl+D, etc.) are always routed to the terminal.
    */
   sendKeybindingsToShell?: boolean;
+  sendCtrlShiftKeybindingsToVSCode?: boolean;
 }
 
 /**
@@ -33,6 +34,7 @@ export interface KeyboardHandlerOptions {
  * the handler or reattaching it to xterm.
  */
 let sendKeybindingsToShell = false;
+let sendCtrlShiftKeybindingsToVSCode = true;
 
 /**
  * Enable or disable passing workbench primary modifier chords to the
@@ -42,11 +44,17 @@ export function setSendKeybindingsToShell(enabled: boolean): void {
   sendKeybindingsToShell = enabled;
 }
 
+export function setSendCtrlShiftKeybindingsToVSCode(enabled: boolean): void {
+  sendCtrlShiftKeybindingsToVSCode = enabled;
+}
+
 export function createKeyboardHandler(options: KeyboardHandlerOptions = {}) {
   const isMac = options.isMac ?? detectMacPlatform();
   // The webview owns a single xterm instance, so the handler created here
   // adopts the configured state as the shared baseline.
   sendKeybindingsToShell = options.sendKeybindingsToShell === true;
+  sendCtrlShiftKeybindingsToVSCode =
+    options.sendCtrlShiftKeybindingsToVSCode !== false;
 
   const isWorkbenchPrimaryModifier = (event: KeyboardEvent): boolean =>
     isMac
@@ -99,10 +107,9 @@ export function createKeyboardHandler(options: KeyboardHandlerOptions = {}) {
       return true;
     }
 
-    // Ctrl+Shift+letter/digit chords always pass through to VS Code so users
-    // can trigger IDE commands (e.g. Ctrl+Shift+P command palette) regardless
-    // of the sendKeybindingsToShell setting.
-    if (event.shiftKey) {
+    // Ctrl+Shift+letter/digit chords can be reserved for VS Code while the
+    // setting is enabled, preserving commands such as Ctrl+Shift+P.
+    if (event.shiftKey && sendCtrlShiftKeybindingsToVSCode) {
       return false;
     }
 

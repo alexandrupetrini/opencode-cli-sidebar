@@ -12,6 +12,7 @@ export interface WebviewTerminalConfig {
   cursorStyle: "block" | "underline" | "bar";
   scrollback: number;
   sendKeybindingsToShell?: boolean;
+  sendCtrlShiftKeybindingsToVSCode?: boolean;
   terminalThemeSource?: "sidebar" | "terminal";
   focusIndicatorMode?: string;
   focusIndicatorBorderWidth?: number;
@@ -59,6 +60,7 @@ export function renderWebviewHtml({
     `data-cursor-style="${escapeHtml(terminalConfig.cursorStyle)}"`,
     `data-scrollback="${terminalConfig.scrollback}"`,
     `data-send-keybindings-to-shell="${terminalConfig.sendKeybindingsToShell}"`,
+    `data-send-ctrl-shift-keybindings-to-vscode="${terminalConfig.sendCtrlShiftKeybindingsToVSCode}"`,
     `data-terminal-theme-source="${terminalConfig.terminalThemeSource ?? "sidebar"}"`,
     `data-focus-indicator-mode="${escapeHtml(terminalConfig.focusIndicatorMode ?? "bottomBorder")}"`,
     `data-focus-indicator-border-width="${terminalConfig.focusIndicatorBorderWidth ?? 2}"`,

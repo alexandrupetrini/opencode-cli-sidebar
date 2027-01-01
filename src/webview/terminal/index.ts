@@ -150,6 +150,8 @@ export function initTerminal(
       }
     },
     sendKeybindingsToShell: config.sendKeybindingsToShell,
+    sendCtrlShiftKeybindingsToVSCode:
+      config.sendCtrlShiftKeybindingsToVSCode,
   });
   terminal.attachCustomKeyEventHandler(keyboardHandler.handler);
 

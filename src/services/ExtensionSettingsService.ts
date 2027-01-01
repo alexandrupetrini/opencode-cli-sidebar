@@ -55,6 +55,7 @@ export const EXTENSION_SETTINGS_CATALOG: Readonly<
     max: 8,
   },
   sendKeybindingsToShell: { type: "boolean", default: true },
+  sendCtrlShiftKeybindingsToVSCode: { type: "boolean", default: true },
   autoFocusOnSend: { type: "boolean", default: true },
   fileSendMode: {
     type: "enum",
