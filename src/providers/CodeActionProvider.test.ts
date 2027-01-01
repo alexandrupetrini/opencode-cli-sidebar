@@ -132,10 +132,14 @@ describe("OpenCodeCodeActionProvider", () => {
       { isCancellationRequested: false } as vscode.CancellationToken,
     );
 
-    expect(actions).toHaveLength(1);
+    expect(actions).toHaveLength(2);
     expect(
       actions.every((action) => action.diagnostics?.[0] === errorDiagnostic),
     ).toBe(true);
+    expect(actions.map((action) => action.title)).toEqual([
+      "Fix this violation in OpenCode",
+      "Fix all violations in OpenCode",
+    ]);
   });
 
   it("returns empty when diagnostics do not match configured severities", () => {
@@ -183,8 +187,14 @@ describe("OpenCodeCodeActionProvider", () => {
     expect(actions).toEqual([]);
   });
 
-  it("action has correct title and command", () => {
-    const contextManager = { getDiagnostics: vi.fn(() => []) };
+  it("offers single-violation and all-violations actions", () => {
+    const otherDiagnostic = makeDiagnostic(
+      vscode.DiagnosticSeverity.Warning,
+      "other error",
+    );
+    const contextManager = {
+      getDiagnostics: vi.fn(() => [otherDiagnostic]),
+    };
     const sendPrompt = vi.fn(async () => {});
     const provider = new OpenCodeCodeActionProvider(
       contextManager as any,
@@ -207,11 +217,21 @@ describe("OpenCodeCodeActionProvider", () => {
     );
 
     const fixAction = actions.find(
-      (action) => action.title === "Fix in OpenCode",
+      (action) => action.title === "Fix this violation in OpenCode",
     );
 
     expect(fixAction).toBeDefined();
     expect(fixAction?.command?.command).toBe("opencode-cli-sidebar.explainAndFix");
+    expect(fixAction?.command?.arguments?.[0]).toMatchObject({
+      diagnostics: [diagnostic],
+    });
+
+    const fixAllAction = actions.find(
+      (action) => action.title === "Fix all violations in OpenCode",
+    );
+    expect(fixAllAction?.command?.arguments?.[0]).toMatchObject({
+      diagnostics: [otherDiagnostic, diagnostic],
+    });
   });
 
   it("command handler formats and sends prompt", async () => {
@@ -242,7 +262,7 @@ describe("OpenCodeCodeActionProvider", () => {
     ) => Promise<void>;
 
     await handler({
-      diagnostic,
+      diagnostics: [diagnostic],
       documentUri: document.uri.path,
     });
 
@@ -300,7 +320,7 @@ describe("OpenCodeCodeActionProvider", () => {
     ) => Promise<void>;
 
     await handler({
-      diagnostic,
+      diagnostics: [diagnostic],
       documentUri: document.uri.path,
     });
 
@@ -334,7 +354,7 @@ describe("OpenCodeCodeActionProvider", () => {
     ) => Promise<void>;
 
     await handler({
-      diagnostic,
+      diagnostics: [diagnostic],
       documentUri: document.uri.path,
     });
 
@@ -375,22 +395,18 @@ describe("OpenCodeCodeActionProvider", () => {
     ) => Promise<void>;
 
     await handler({
-      diagnostic: targetDiagnostic,
+      diagnostics: [targetDiagnostic, relatedDiagnostic],
       documentUri: document.uri.path,
     });
 
-    expect(promptFormatterMocks.formatDiagnostic).toHaveBeenCalledWith(
-      targetDiagnostic,
-      expect.objectContaining({ path: document.uri.path }),
-      500,
-    );
+    expect(promptFormatterMocks.formatDiagnostic).not.toHaveBeenCalled();
     expect(promptFormatterMocks.formatDiagnostics).toHaveBeenCalledWith(
-      [relatedDiagnostic],
+      [targetDiagnostic, relatedDiagnostic],
       expect.objectContaining({ path: document.uri.path }),
       500,
     );
-    expect(contextManager.getDiagnostics).toHaveBeenCalledWith(
-      expect.objectContaining({ path: document.uri.path }),
+    expect(sendPrompt).toHaveBeenCalledWith(
+      expect.stringContaining("FORMATTED_CONTEXT"),
     );
   });
 });

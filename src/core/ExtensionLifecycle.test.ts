@@ -161,16 +161,18 @@ describe("ExtensionLifecycle", () => {
       await lifecycle.activate(mockContext);
 
       const explainAndFix = getRegisteredCommandHandler<
-        (args: { diagnostic: unknown; documentUri: string }) => Promise<void>
+        (args: { diagnostics: unknown[]; documentUri: string }) => Promise<void>
       >("opencode-cli-sidebar.explainAndFix");
 
       await explainAndFix({
-        diagnostic: {
-          message: "Broken",
-          severity: vscode.DiagnosticSeverity.Error,
-          range: vscode.Range(0, 0, 0, 6),
-          source: "ts",
-        },
+        diagnostics: [
+          {
+            message: "Broken",
+            severity: vscode.DiagnosticSeverity.Error,
+            range: vscode.Range(0, 0, 0, 6),
+            source: "ts",
+          },
+        ],
         documentUri: "file:///workspace/file.ts",
       });
 

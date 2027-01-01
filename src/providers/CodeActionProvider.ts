@@ -6,7 +6,7 @@ import { formatDiagnostic, formatDiagnostics } from "../utils/PromptFormatter";
 type SeverityName = "error" | "warning" | "information" | "hint";
 
 interface ExplainAndFixCommandArgs {
-  diagnostic: vscode.Diagnostic;
+  diagnostics: vscode.Diagnostic[];
   documentUri: string;
 }
 
@@ -31,9 +31,9 @@ export class OpenCodeCodeActionProvider implements vscode.CodeActionProvider {
     return vscode.commands.registerCommand(
       "opencode-cli-sidebar.explainAndFix",
       async (args?: ExplainAndFixCommandArgs) => {
-        if (!args?.diagnostic || !args.documentUri) {
+        if (!args?.diagnostics?.length || !args.documentUri) {
           vscode.window.showWarningMessage(
-            l10n.t("Explain and Fix could not read the selected diagnostic context."),
+            l10n.t("Could not read the selected violation context."),
           );
           return;
         }
@@ -42,10 +42,10 @@ export class OpenCodeCodeActionProvider implements vscode.CodeActionProvider {
           const document = await vscode.workspace.openTextDocument(
             vscode.Uri.parse(args.documentUri),
           );
-          const prompt = this.buildPrompt(args.diagnostic, document);
+          const prompt = this.buildPrompt(args.diagnostics, document);
           await this.sendPrompt(prompt);
           vscode.window.showInformationMessage(
-            l10n.t("Sent diagnostic to OpenCode"),
+            l10n.t("Sent fix request to OpenCode"),
           );
         } catch (error) {
           vscode.window.showErrorMessage(
@@ -75,12 +75,18 @@ export class OpenCodeCodeActionProvider implements vscode.CodeActionProvider {
       return [];
     }
 
-    const actions: vscode.CodeAction[] = [];
+    const actions = diagnostics.map((diagnostic) =>
+      this.createFixAction(diagnostic, document),
+    );
+    const allDiagnostics = [
+      ...new Set([
+        ...vscode.languages.getDiagnostics(document.uri),
+        ...this.contextManager.getDiagnostics(document.uri),
+        ...diagnostics,
+      ]),
+    ].filter((diagnostic) => allowedSeverities.has(diagnostic.severity));
 
-    for (const diagnostic of diagnostics) {
-      actions.push(this.createFixAction(diagnostic, document));
-    }
-
+    actions.push(this.createFixAllAction(allDiagnostics, document));
     return actions;
   }
 
@@ -88,24 +94,42 @@ export class OpenCodeCodeActionProvider implements vscode.CodeActionProvider {
     diagnostic: vscode.Diagnostic,
     document: vscode.TextDocument,
   ): vscode.CodeAction {
-    const action = {
-      title: l10n.t("Fix in OpenCode"),
-      kind: vscode.CodeActionKind.QuickFix,
-      diagnostics: [diagnostic],
-      isPreferred: true,
-      command: {
-        title: l10n.t("Fix in OpenCode"),
-        command: "opencode-cli-sidebar.explainAndFix",
-        arguments: [
-          {
-            diagnostic,
-            documentUri: document.uri.toString(),
-          },
-        ],
-      },
-    };
+    return this.createAction(
+      l10n.t("Fix this violation in OpenCode"),
+      [diagnostic],
+      document,
+      true,
+    );
+  }
 
-    return action as vscode.CodeAction;
+  private createFixAllAction(
+    diagnostics: vscode.Diagnostic[],
+    document: vscode.TextDocument,
+  ): vscode.CodeAction {
+    return this.createAction(
+      l10n.t("Fix all violations in OpenCode"),
+      diagnostics,
+      document,
+    );
+  }
+
+  private createAction(
+    title: string,
+    diagnostics: vscode.Diagnostic[],
+    document: vscode.TextDocument,
+    isPreferred = false,
+  ): vscode.CodeAction {
+    return {
+      title,
+      kind: vscode.CodeActionKind.QuickFix,
+      diagnostics,
+      isPreferred,
+      command: {
+        title,
+        command: "opencode-cli-sidebar.explainAndFix",
+        arguments: [{ diagnostics, documentUri: document.uri.toString() }],
+      },
+    } as vscode.CodeAction;
   }
 
   private getConfiguredSeverities(): Set<vscode.DiagnosticSeverity> {
@@ -126,33 +150,23 @@ export class OpenCodeCodeActionProvider implements vscode.CodeActionProvider {
   }
 
   private buildPrompt(
-    diagnostic: vscode.Diagnostic,
+    diagnostics: vscode.Diagnostic[],
     document: vscode.TextDocument,
   ): string {
     const config = vscode.workspace.getConfiguration("opencode-cli-sidebar");
     const maxDiagnosticLength = config.get<number>("maxDiagnosticLength", 500);
-
-    const primaryDiagnostic = formatDiagnostic(
-      diagnostic,
-      document.uri,
-      maxDiagnosticLength,
-    );
-
-    const relatedDiagnostics = this.contextManager
-      .getDiagnostics(document.uri)
-      .filter((candidate) => candidate !== diagnostic);
-
-    const relatedSection =
-      relatedDiagnostics.length > 0
-        ? `Additional diagnostics in this file:\n${formatDiagnostics(relatedDiagnostics, document.uri, maxDiagnosticLength)}`
-        : "";
-
+    const formattedDiagnostics =
+      diagnostics.length === 1
+        ? formatDiagnostic(diagnostics[0], document.uri, maxDiagnosticLength)
+        : formatDiagnostics(diagnostics, document.uri, maxDiagnosticLength);
     const instruction =
-      l10n.t("Explain this diagnostic and provide a concrete fix with code changes.");
+      diagnostics.length === 1
+        ? l10n.t(
+            "Explain this violation and provide a concrete fix with code changes.",
+          )
+        : l10n.t("Fix all listed violations with code changes.");
 
-    return [instruction, primaryDiagnostic, relatedSection]
-      .filter((value) => value.length > 0)
-      .join("\n\n");
+    return `${instruction}\n\n${formattedDiagnostics}`;
   }
 }
 
