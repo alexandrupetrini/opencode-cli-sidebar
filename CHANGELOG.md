@@ -5,6 +5,13 @@ All notable changes to the "OpenCode CLI Sidebar" extension will be documented i
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+#### Unreleased
+**New Features**
+- **Code Actions**: Add “Fix this violation in OpenCode” for one diagnostic and “Fix all violations in OpenCode” for all configured-severity diagnostics in the current file.
+
+**Improvements**
+- **README**: Normalize keyboard shortcut table formatting in the English and Simplified Chinese guides.
+
 #### 7.1.0
 **New Features**
 - **Terminal**: Set the terminal's base theme to either the VS Code terminal theme or the sidebar theme with `opencode-cli-sidebar.terminalThemeSource` (`sidebar` or `terminal`, default `sidebar`), with colors synced live when the VS Code theme changes.
