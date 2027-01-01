@@ -72,12 +72,12 @@ The extension uses a hybrid communication approach:
 
 ### Keyboard Shortcuts
 
-| Shortcut                       | Command             | Context                        |
-| ------------------------------ | ------------------- | ------------------------------ |
-| `Alt+A`                      | Send File Reference | Editor or Terminal             |
-| `Cmd+Alt+A` / `Ctrl+Alt+A` | Send All Open Files | Editor or Terminal             |
-| `Cmd+V` / `Ctrl+V`         | Paste               | Terminal focused               |
-| `Ctrl+P`                     | Pass through        | Terminal focused (passthrough) |
+| Shortcut | Command | Context |
+| --- | --- | --- |
+| `Alt+A` | Send File Reference | Editor or Terminal |
+| `Cmd+Alt+A` / `Ctrl+Alt+A` | Send All Open Files | Editor or Terminal |
+| `Cmd+V` / `Ctrl+V` | Paste | Terminal focused |
+| `Ctrl+P` | Pass through | Terminal focused (passthrough) |
 
 ### Context Menu Options
 
