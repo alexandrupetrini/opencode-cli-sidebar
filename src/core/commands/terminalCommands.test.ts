@@ -1185,11 +1185,11 @@ describe("registerTerminalCommands", () => {
 
     focusCommand();
 
-    expect(deps.provider.focus).not.toHaveBeenCalled();
+    expect(deps.provider?.focus).not.toHaveBeenCalled();
 
     vi.advanceTimersByTime(100);
 
-    expect(deps.provider.focus).toHaveBeenCalledTimes(1);
+    expect(deps.provider?.focus).toHaveBeenCalledTimes(1);
   });
 
   it("focuses the active editor group from opencode-cli-sidebar.focusEditor", () => {
@@ -1226,17 +1226,17 @@ describe("registerTerminalCommands", () => {
     expect(vi.mocked(vscode.commands.executeCommand)).toHaveBeenLastCalledWith(
       "workbench.view.extension.opencode-cli-sidebarContainer",
     );
-    expect(deps.provider.focus).not.toHaveBeenCalled();
+    expect(deps.provider?.focus).not.toHaveBeenCalled();
 
     vi.advanceTimersByTime(100);
-    expect(deps.provider.focus).toHaveBeenCalledTimes(1);
+    expect(deps.provider?.focus).toHaveBeenCalledTimes(1);
 
     // Second call: focus the editor (toggle back)
     toggleFocusCommand();
     expect(vi.mocked(vscode.commands.executeCommand)).toHaveBeenLastCalledWith(
       "workbench.action.focusActiveEditorGroup",
     );
-    expect(deps.provider.focus).toHaveBeenCalledTimes(1);
+    expect(deps.provider?.focus).toHaveBeenCalledTimes(1);
   });
 
   describe("checkOpenCodeUpdates command", () => {
