@@ -223,11 +223,13 @@
           "type": "string",
           "enum": [
             "sidebar",
-            "terminal"
+            "terminal",
+            "editor"
           ],
           "enumDescriptions": [
             "%configuration.opencode-cli-sidebar.terminalThemeSource.sidebar.description%",
-            "%configuration.opencode-cli-sidebar.terminalThemeSource.terminal.description%"
+            "%configuration.opencode-cli-sidebar.terminalThemeSource.terminal.description%",
+            "%configuration.opencode-cli-sidebar.terminalThemeSource.editor.description%"
           ],
           "default": "sidebar",
           "description": "%configuration.opencode-cli-sidebar.terminalThemeSource.description%"

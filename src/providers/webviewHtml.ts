@@ -13,7 +13,7 @@ export interface WebviewTerminalConfig {
   scrollback: number;
   sendKeybindingsToShell?: boolean;
   sendCtrlShiftKeybindingsToVSCode?: boolean;
-  terminalThemeSource?: "sidebar" | "terminal";
+  terminalThemeSource?: "sidebar" | "terminal" | "editor";
   focusIndicatorMode?: string;
   focusIndicatorBorderWidth?: number;
 }

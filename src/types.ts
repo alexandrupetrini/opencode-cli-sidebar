@@ -285,7 +285,7 @@ export type HostMessage =
       scrollback: number;
       sendKeybindingsToShell?: boolean;
       sendCtrlShiftKeybindingsToVSCode?: boolean;
-      terminalThemeSource?: "sidebar" | "terminal";
+      terminalThemeSource?: "sidebar" | "terminal" | "editor";
       isEditorTab?: boolean;
       focusIndicatorMode?: FocusIndicatorMode;
       focusIndicatorBorderWidth?: number;

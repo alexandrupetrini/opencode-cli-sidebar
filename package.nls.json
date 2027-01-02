@@ -26,6 +26,7 @@
   "configuration.opencode-cli-sidebar.terminalThemeSource.description": "Color source used as the terminal's base theme.",
   "configuration.opencode-cli-sidebar.terminalThemeSource.sidebar.description": "Use the VS Code sidebar background and foreground colors.",
   "configuration.opencode-cli-sidebar.terminalThemeSource.terminal.description": "Use the VS Code terminal background and foreground colors.",
+  "configuration.opencode-cli-sidebar.terminalThemeSource.editor.description": "Use the VS Code editor background and foreground colors.",
   "configuration.opencode-cli-sidebar.focusIndicatorMode.description": "Controls when the terminal view highlights its borders to indicate keyboard focus. 'off' disables the indicator, 'bottomBorder' highlights only the bottom edge, and 'fullBorder' highlights all edges.",
   "configuration.opencode-cli-sidebar.focusIndicatorBorderWidth.description": "Width of the focus indicator border in pixels. Only applies when focusIndicatorMode is not 'off'.",
   "configuration.opencode-cli-sidebar.autoFocusOnSend.description": "Automatically focus the OpenCode Terminal Sidebar after sending file references or text",

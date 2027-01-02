@@ -17,7 +17,7 @@ import { createBackgroundSync } from "./background-sync";
 export interface TerminalInstance {
   terminal: Terminal;
   fitAddon: FitAddon;
-  setThemeSource: (source: "sidebar" | "terminal") => void;
+  setThemeSource: (source: "sidebar" | "terminal" | "editor") => void;
   dispose: () => void;
 }
 
@@ -58,18 +58,20 @@ export interface WheelHandlerOptions {
 }
 
 function readVscodeTerminalTheme(
-  source: "sidebar" | "terminal",
+  source: "sidebar" | "terminal" | "editor",
 ): { background: string; foreground: string } {
   const styles = getComputedStyle(document.body ?? document.documentElement);
   const rootStyles = getComputedStyle(document.documentElement);
-  const prefix = source === "terminal" ? "terminal" : "sideBar";
-  const fallbackBackground = source === "terminal" ? "#0a0a0a" : "#1f1f1f";
+  const prefix = source === "terminal" ? "terminal" : source === "editor" ? "editor" : "sideBar";
+  const fallbackBackground = source === "terminal" ? "#0a0a0a" : source === "editor" ? "#1e1e1e" : "#1f1f1f";
   const fallbackForeground = "#cccccc";
 
   const foregroundVariable =
     source === "sidebar"
       ? "--vscode-sideBar-foreground"
-      : "--vscode-terminal-foreground";
+      : source === "editor"
+        ? "--vscode-editor-foreground"
+        : "--vscode-terminal-foreground";
 
   // `--vscode-terminal-*` variables are not reliably injected into webviews,
   // so fall back to panel/editor theme colors that VS Code does expose.
@@ -320,7 +322,7 @@ export function initTerminal(
   window.addEventListener("dragleave", dragLeaveHandler);
   window.addEventListener("drop", dropHandler);
 
-  const setThemeSource = (source: "sidebar" | "terminal"): void => {
+  const setThemeSource = (source: "sidebar" | "terminal" | "editor"): void => {
     themeSource = source;
     syncVscodeTheme();
   };

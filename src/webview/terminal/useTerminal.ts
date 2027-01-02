@@ -7,7 +7,7 @@ import { postMessage } from "../shared/vscode-api";
 export interface TerminalHandle {
   terminal: Terminal;
   fitAddon: FitAddon;
-  setThemeSource?: (source: "sidebar" | "terminal") => void;
+  setThemeSource?: (source: "sidebar" | "terminal" | "editor") => void;
 }
 
 interface UseTerminalOptions {

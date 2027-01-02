@@ -8,7 +8,7 @@ export interface TerminalConfig {
   scrollback: number;
   sendKeybindingsToShell: boolean;
   sendCtrlShiftKeybindingsToVSCode: boolean;
-  terminalThemeSource: "sidebar" | "terminal";
+  terminalThemeSource: "sidebar" | "terminal" | "editor";
   focusIndicatorMode: FocusIndicatorMode;
   focusIndicatorBorderWidth: number;
 }
@@ -52,7 +52,11 @@ export function readTerminalConfig(element: HTMLElement): TerminalConfig {
     sendCtrlShiftKeybindingsToVSCode:
       element.dataset.sendCtrlShiftKeybindingsToVSCode !== "false",
     terminalThemeSource:
-      element.dataset.terminalThemeSource === "terminal" ? "terminal" : "sidebar",
+      element.dataset.terminalThemeSource === "terminal"
+        ? "terminal"
+        : element.dataset.terminalThemeSource === "editor"
+          ? "editor"
+          : "sidebar",
     focusIndicatorMode: parseFocusIndicatorMode(
       element.dataset.focusIndicatorMode,
     ),

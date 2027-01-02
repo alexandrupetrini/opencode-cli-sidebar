@@ -2158,7 +2158,7 @@ export class TerminalProvider
         "sendCtrlShiftKeybindingsToVSCode",
         true,
       ),
-      terminalThemeSource: config.get<"sidebar" | "terminal">(
+      terminalThemeSource: config.get<"sidebar" | "terminal" | "editor">(
         "terminalThemeSource",
         "sidebar",
       ),
