@@ -1184,7 +1184,7 @@ describe("ExtensionLifecycle", () => {
     it("should respect explicit user config (globalValue) and skip auto-enable", async () => {
       const inspectMock = vi.fn(() => ({ globalValue: false }));
       const updateMock = vi.fn();
-      vi.mocked(vscode.workspace.getConfiguration).mockImplementation((section) => {
+      vi.mocked(vscode.workspace.getConfiguration).mockImplementation((section: string) => {
         if (section === "opencode-cli-sidebar") {
           return {
             inspect: inspectMock,
@@ -1208,7 +1208,7 @@ describe("ExtensionLifecycle", () => {
     it("should respect explicit user config (workspaceValue) and skip auto-enable", async () => {
       const inspectMock = vi.fn(() => ({ workspaceValue: true }));
       const updateMock = vi.fn();
-      vi.mocked(vscode.workspace.getConfiguration).mockImplementation((section) => {
+      vi.mocked(vscode.workspace.getConfiguration).mockImplementation((section: string) => {
         if (section === "opencode-cli-sidebar") {
           return {
             inspect: inspectMock,
@@ -1232,7 +1232,7 @@ describe("ExtensionLifecycle", () => {
     it("should respect explicit user config (workspaceFolderValue) and skip auto-enable", async () => {
       const inspectMock = vi.fn(() => ({ workspaceFolderValue: false }));
       const updateMock = vi.fn();
-      vi.mocked(vscode.workspace.getConfiguration).mockImplementation((section) => {
+      vi.mocked(vscode.workspace.getConfiguration).mockImplementation((section: string) => {
         if (section === "opencode-cli-sidebar") {
           return {
             inspect: inspectMock,
@@ -1276,7 +1276,7 @@ describe("ExtensionLifecycle", () => {
       const warnSpy = vi.fn();
       Reflect.set(lifecycle, "outputChannelService", { warn: warnSpy });
 
-      vi.mocked(vscode.workspace.getConfiguration).mockImplementation((section) => {
+      vi.mocked(vscode.workspace.getConfiguration).mockImplementation((section: string) => {
         if (section === "opencode-cli-sidebar") {
           return {
             inspect: vi.fn(() => undefined),
@@ -1310,7 +1310,7 @@ describe("ExtensionLifecycle", () => {
       const warnSpy = vi.fn();
       Reflect.set(lifecycle, "outputChannelService", { warn: warnSpy });
 
-      vi.mocked(vscode.workspace.getConfiguration).mockImplementation((section) => {
+      vi.mocked(vscode.workspace.getConfiguration).mockImplementation((section: string) => {
         if (section === "opencode-cli-sidebar") {
           return {
             inspect: vi.fn(() => undefined),
@@ -1338,7 +1338,7 @@ describe("ExtensionLifecycle", () => {
         return def;
       });
       vi.mocked(mockContext.globalState.update).mockImplementation(globalStateUpdateMock);
-      vi.mocked(vscode.workspace.getConfiguration).mockImplementation((section) => {
+      vi.mocked(vscode.workspace.getConfiguration).mockImplementation((section: string) => {
         if (section === "opencode-cli-sidebar") {
           return {
             inspect: vi.fn(() => ({})),
