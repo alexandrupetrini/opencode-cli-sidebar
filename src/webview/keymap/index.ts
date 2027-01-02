@@ -669,7 +669,11 @@ let openCodeSlimAvailable = false;
 /** OpenCode-only toolbar buttons that require a resolved v2 CLI. */
 const OC_V2_BUTTON_IDS = ["btn-keymap", "btn-oc-cli-settings"] as const;
 /** OpenCode-only toolbar buttons shown for both v1 and v2. */
-const OC_ANY_BUTTON_IDS = ["btn-oc-agents-md", "btn-oc-config-json"] as const;
+const OC_ANY_BUTTON_IDS = [
+  "btn-oc-agents-md",
+  "btn-oc-config-json",
+  "btn-oc-keymap-json",
+] as const;
 /** oh-my-opencode-slim config entry; host decides whether the plugin exists. */
 const OC_SLIM_BUTTON_IDS = ["btn-oc-slim-config"] as const;
 /** Divider between the open-file buttons and the remaining OpenCode buttons. */
