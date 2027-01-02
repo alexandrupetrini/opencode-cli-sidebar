@@ -24,6 +24,7 @@ import {
   openOpenCodeCliSettingsModal,
   showOpenCodeCliSettingsError,
 } from "../opencode-cli-settings";
+import { openKeymapModal } from "../keymap";
 import {
   applyOpenCodeUpdateStatus,
   applyOpenCodeChangelog,
@@ -101,6 +102,10 @@ export function installHostMessageHandlers(
     onKeymapError(message) {
       console.warn("keymap load failed", message.error);
       showKeymapError();
+    },
+
+    onOpenKeymap() {
+      openKeymapModal();
     },
 
     onOpenOpenCodeCliSettings() {

@@ -844,6 +844,11 @@ export function registerTerminalCommands(
     () => deps.provider?.openOpenCodeCliSettings(),
   );
 
+  const openKeymapCommand = vscode.commands.registerCommand(
+    "opencode-cli-sidebar.openKeymap",
+    () => deps.provider?.openKeymap(),
+  );
+
   const legacyAliasCommands = Object.entries(LEGACY_COMMAND_ALIASES).map(
     ([legacyId, currentId]) =>
       vscode.commands.registerCommand(legacyId, (...args: unknown[]) =>
@@ -866,6 +871,7 @@ export function registerTerminalCommands(
     checkOpenCodeUpdatesCommand,
     skipMagpieWaitCommand,
     openOpenCodeCliSettingsCommand,
+    openKeymapCommand,
     ...legacyAliasCommands,
   ];
 }

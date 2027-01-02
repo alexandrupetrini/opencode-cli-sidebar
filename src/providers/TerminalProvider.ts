@@ -562,6 +562,28 @@ export class TerminalProvider
   }
 
   /**
+   * Reveals the sidebar and asks the webview to open the OpenCode Keymap
+   * modal. If the webview is not yet resolved or cannot receive the message,
+   * postWebviewMessage queues it for delivery when the view appears.
+   */
+  public openKeymap(): void {
+    if (this._panel) {
+      this._panel.reveal(vscode.ViewColumn.Active);
+    } else {
+      try {
+        void vscode.commands.executeCommand(
+          "workbench.view.extension.opencode-cli-sidebarContainer",
+        );
+      } catch {
+        // intentionally empty: sidebar reveal is best-effort
+      }
+      this._view?.show?.(true);
+    }
+
+    this.postWebviewMessage({ type: "openKeymap" });
+  }
+
+  /**
    * Reveals the sidebar view (or the editor tab when detached) and asks the
    * webview to open the OpenCode CLI Settings modal. If the webview is not yet
    * resolved or cannot receive the message, postWebviewMessage queues it for

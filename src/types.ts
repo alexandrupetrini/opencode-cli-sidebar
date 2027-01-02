@@ -313,6 +313,8 @@ export type HostMessage =
     }
   | { type: "keymapSaveResult"; ok: boolean; id?: string; error?: string }
   | { type: "keymapError"; error: string }
+  /** Ask the webview to open the OpenCode Keymap modal. */
+  | { type: "openKeymap" }
   /** Ask the webview to open the OpenCode CLI Settings modal. */
   | { type: "openOpenCodeCliSettings" }
   | {

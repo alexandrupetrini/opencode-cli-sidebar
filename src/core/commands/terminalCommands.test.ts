@@ -166,9 +166,10 @@ describe("registerTerminalCommands", () => {
         "opencode-cli-sidebar.checkOpenCodeUpdates",
         "opencode-cli-sidebar.skipMagpieWait",
         "opencode-cli-sidebar.openOpenCodeCliSettings",
+        "opencode-cli-sidebar.openKeymap",
       ]),
     );
-    expect(commands.size).toBe(22);
+    expect(commands.size).toBe(23);
   });
 
   it("sends selected integrated-terminal text to OpenCode and restores the clipboard", async () => {
