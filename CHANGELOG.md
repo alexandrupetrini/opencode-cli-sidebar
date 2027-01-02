@@ -7,7 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 #### Unreleased
 **New Features**
-- **Code Actions**: Add “Fix this violation in OpenCode” for one diagnostic and “Fix all violations in OpenCode” for all configured-severity diagnostics in the current file.
+- **Code Actions**: Add “Explain with OpenCode” for selected editor text and diagnostic violations (using their diagnostic context without requiring a selection), alongside “Fix this violation in OpenCode” and “Fix all violations in OpenCode” for configured-severity diagnostics.
 - **Keymap**: Add `opencode-cli-sidebar.openKeymap` command to open the OpenCode Keymap modal from the Command Palette (no default keybinding).
 - **Toolbar**: Add “Open OpenCode Keymap File” button to open `~/.config/.opencode/cli.json` (or `$OPENCODE_CONFIG_DIR/cli.json`) in the editor.
 
