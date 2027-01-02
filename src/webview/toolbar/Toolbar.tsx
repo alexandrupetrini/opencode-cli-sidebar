@@ -41,6 +41,7 @@ function buildTitleKeys(): Record<string, string> {
     openCodeGlobalAgentsMd: t("Open Global AGENTS.md File"),
     openCodeGlobalConfig: t("Open OpenCode Config File"),
     openCodeSlimConfig: t("Open OMO-Slim Config File"),
+    openOpenCodeKeymapFile: t("Open OpenCode Keymap File"),
     openCodeUpdate: t("Install OpenCode"),
     checkOpenCodeUpdates: t("Check for OpenCode Updates"),
     openCodeClient: t("OpenCode client"),
@@ -131,6 +132,12 @@ export function Toolbar({ getHandle }: ToolbarProps): React.ReactElement {
       postMessage({
         type: "openOpenCodeGlobalFile",
         target: "ohMyOpenCodeSlim",
+      });
+    });
+    onClick("btn-oc-keymap-json", () => {
+      postMessage({
+        type: "openOpenCodeGlobalFile",
+        target: "cliJson",
       });
     });
 
