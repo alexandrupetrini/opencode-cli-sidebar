@@ -8,8 +8,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 #### Unreleased
 **New Features**
 - **Code Actions**: Add “Fix this violation in OpenCode” for one diagnostic and “Fix all violations in OpenCode” for all configured-severity diagnostics in the current file.
+- **Keymap**: Add `opencode-cli-sidebar.openKeymap` command to open the OpenCode Keymap modal from the Command Palette (no default keybinding).
+- **Toolbar**: Add “Open OpenCode Keymap File” button to open `~/.config/.opencode/cli.json` (or `$OPENCODE_CONFIG_DIR/cli.json`) in the editor.
 
 **Improvements**
+- **Commands**: Add `package.json` contributions and titles for `skipMagpieWait` and `explainAndFix` so all extension commands appear with titles in the UI.
 - **README**: Normalize keyboard shortcut table formatting in the English and Simplified Chinese guides.
 
 #### 7.1.0
