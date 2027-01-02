@@ -145,8 +145,8 @@ export class OpenCodeCodeActionProvider implements vscode.CodeActionProvider {
     }
 
     for (const diagnostic of diagnostics) {
-      actions.push(this.createFixAction(diagnostic, document));
       actions.push(this.createDiagnosticExplainAction(diagnostic, document));
+      actions.push(this.createFixAction(diagnostic, document));
     }
 
     const allDiagnostics = [

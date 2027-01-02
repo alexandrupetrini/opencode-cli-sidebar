@@ -195,8 +195,8 @@ describe("OpenCodeCodeActionProvider", () => {
       actions.every((action) => action.diagnostics?.[0] === errorDiagnostic),
     ).toBe(true);
     expect(actions.map((action) => action.title)).toEqual([
-      "Fix this violation in OpenCode",
       "Explain with OpenCode",
+      "Fix this violation in OpenCode",
       "Fix all violations in OpenCode",
     ]);
   });
