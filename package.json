@@ -122,6 +122,16 @@
         "command": "opencode-cli-sidebar.openKeymap",
         "title": "%command.opencode-cli-sidebar.openKeymap.title%",
         "category": "%command.category.opencode-cli-sidebar%"
+      },
+      {
+        "command": "opencode-cli-sidebar.skipMagpieWait",
+        "title": "%command.opencode-cli-sidebar.skipMagpieWait.title%",
+        "category": "%command.category.opencode-cli-sidebar%"
+      },
+      {
+        "command": "opencode-cli-sidebar.explainAndFix",
+        "title": "%command.opencode-cli-sidebar.explainAndFix.title%",
+        "category": "%command.category.opencode-cli-sidebar%"
       }
     ],
     "menus": {
