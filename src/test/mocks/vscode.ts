@@ -87,6 +87,10 @@ export const window = {
     void listener;
     return { dispose: vi.fn() };
   }),
+  onDidChangeActiveColorTheme: vi.fn((listener: Function) => {
+    void listener;
+    return { dispose: vi.fn() };
+  }),
   createWebviewPanel: vi.fn(() => ({
     webview: {
       options: {},

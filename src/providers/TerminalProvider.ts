@@ -308,6 +308,16 @@ export class TerminalProvider
         }
       }),
     );
+
+    // When VS Code's active color theme changes, the --vscode-terminal-*
+    // CSS variables the webview reads for terminalThemeSource="terminal" are
+    // updated. Re-post the terminal config so the webview re-syncs the xterm
+    // theme to match the integrated terminal's new background/foreground.
+    this.disposables.push(
+      vscode.window.onDidChangeActiveColorTheme(() => {
+        this.postTerminalConfig();
+      }),
+    );
   }
 
   private get activeInstanceId(): InstanceId {

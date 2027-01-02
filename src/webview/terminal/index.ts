@@ -71,18 +71,28 @@ function readVscodeTerminalTheme(
       ? "--vscode-sideBar-foreground"
       : "--vscode-terminal-foreground";
 
-  return {
-    background:
-      styles.getPropertyValue(`--vscode-${prefix}-background`).trim() ||
-      rootStyles.getPropertyValue(`--vscode-${prefix}-background`).trim() ||
-      fallbackBackground,
-    foreground:
-      styles.getPropertyValue(foregroundVariable).trim() ||
-      rootStyles.getPropertyValue(foregroundVariable).trim() ||
-      styles.getPropertyValue("--vscode-foreground").trim() ||
-      rootStyles.getPropertyValue("--vscode-foreground").trim() ||
-      fallbackForeground,
-  };
+  // `--vscode-terminal-*` variables are not reliably injected into webviews,
+  // so fall back to panel/editor theme colors that VS Code does expose.
+  const background =
+    styles.getPropertyValue(`--vscode-${prefix}-background`).trim() ||
+    rootStyles.getPropertyValue(`--vscode-${prefix}-background`).trim() ||
+    styles.getPropertyValue("--vscode-panel-background").trim() ||
+    rootStyles.getPropertyValue("--vscode-panel-background").trim() ||
+    styles.getPropertyValue("--vscode-editor-background").trim() ||
+    rootStyles.getPropertyValue("--vscode-editor-background").trim() ||
+    fallbackBackground;
+  const foreground =
+    styles.getPropertyValue(foregroundVariable).trim() ||
+    rootStyles.getPropertyValue(foregroundVariable).trim() ||
+    styles.getPropertyValue("--vscode-panel-foreground").trim() ||
+    rootStyles.getPropertyValue("--vscode-panel-foreground").trim() ||
+    styles.getPropertyValue("--vscode-editor-foreground").trim() ||
+    rootStyles.getPropertyValue("--vscode-editor-foreground").trim() ||
+    styles.getPropertyValue("--vscode-foreground").trim() ||
+    rootStyles.getPropertyValue("--vscode-foreground").trim() ||
+    fallbackForeground;
+
+  return { background, foreground };
 }
 
 export function createWheelHandler(options: WheelHandlerOptions) {
