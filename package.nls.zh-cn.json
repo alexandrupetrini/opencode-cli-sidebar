@@ -19,6 +19,7 @@
   "command.opencode-cli-sidebar.openKeymap.title": "打开 OpenCode 快捷键",
   "command.opencode-cli-sidebar.skipMagpieWait.title": "跳过 Magpie 等待",
   "command.opencode-cli-sidebar.explainAndFix.title": "在 OpenCode 中修复违规",
+  "command.opencode-cli-sidebar.explainWithOpenCode.title": "使用 OpenCode 解释",
   "command.category.opencode-cli-sidebar": "OpenCode Terminal Sidebar",
   "configuration.title": "OpenCode Terminal Sidebar",
   "configuration.opencode-cli-sidebar.fontSize.description": "终端字体大小（像素）",

@@ -19,6 +19,7 @@
   "command.opencode-cli-sidebar.openKeymap.title": "Open OpenCode Keymap",
   "command.opencode-cli-sidebar.skipMagpieWait.title": "Skip Magpie Wait",
   "command.opencode-cli-sidebar.explainAndFix.title": "Fix Violation in OpenCode",
+  "command.opencode-cli-sidebar.explainWithOpenCode.title": "Explain with OpenCode",
   "command.category.opencode-cli-sidebar": "OpenCode Terminal Sidebar",
   "configuration.title": "OpenCode Terminal Sidebar",
   "configuration.opencode-cli-sidebar.fontSize.description": "Terminal font size in pixels",

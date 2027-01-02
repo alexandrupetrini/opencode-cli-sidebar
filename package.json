@@ -132,6 +132,11 @@
         "command": "opencode-cli-sidebar.explainAndFix",
         "title": "%command.opencode-cli-sidebar.explainAndFix.title%",
         "category": "%command.category.opencode-cli-sidebar%"
+      },
+      {
+        "command": "opencode-cli-sidebar.explainWithOpenCode",
+        "title": "%command.opencode-cli-sidebar.explainWithOpenCode.title%",
+        "category": "%command.category.opencode-cli-sidebar%"
       }
     ],
     "menus": {

@@ -348,6 +348,14 @@ export class Disposable {
   dispose() {
     this.callOnDispose();
   }
+
+  static from(...disposables: Disposable[]): Disposable {
+    return new Disposable(() => {
+      for (const d of disposables) {
+        d.dispose?.();
+      }
+    });
+  }
 }
 
 export class ExtensionContext {

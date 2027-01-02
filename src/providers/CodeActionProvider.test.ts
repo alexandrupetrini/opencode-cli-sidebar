@@ -39,7 +39,15 @@ describe("OpenCodeCodeActionProvider", () => {
 
   const makeDocument = (): vscode.TextDocument => {
     const uri = vscode.Uri.file("/workspace/src/example.ts");
-    return new vscodeMock.TextDocument(uri, "const value = 1;") as any;
+    const document = new vscodeMock.TextDocument(
+      uri,
+      "const value = 1;",
+    ) as any;
+    document.getText = vi.fn((range?: vscode.Range) =>
+      range ? "" : document.content,
+    );
+    document.getWordRangeAtPosition = vi.fn(() => undefined);
+    return document;
   };
 
   beforeEach(() => {
@@ -61,7 +69,7 @@ describe("OpenCodeCodeActionProvider", () => {
     } as any);
   });
 
-  it("provideCodeActions returns empty array for no diagnostics", () => {
+  it("provideCodeActions returns empty array for no diagnostics", async () => {
     const contextManager = { getDiagnostics: vi.fn(() => []) };
     const sendPrompt = vi.fn(async () => {});
     const provider = new OpenCodeCodeActionProvider(
@@ -69,7 +77,7 @@ describe("OpenCodeCodeActionProvider", () => {
       sendPrompt,
     );
 
-    const actions = provider.provideCodeActions(
+    const actions = await provider.provideCodeActions(
       makeDocument(),
       {
         start: { line: 0, character: 0 },
@@ -86,7 +94,57 @@ describe("OpenCodeCodeActionProvider", () => {
     expect(actions).toEqual([]);
   });
 
-  it("returns actions only for configured severity levels", () => {
+  it("offers Explain with OpenCode for the selected text", async () => {
+    const document = makeDocument();
+    const selection = {
+      start: { line: 0, character: 7 },
+      end: { line: 0, character: 12 },
+      isEmpty: false,
+    } as vscode.Selection;
+    document.getText = vi.fn(() => "value");
+    const provider = new OpenCodeCodeActionProvider(
+      { getDiagnostics: vi.fn(() => []) } as any,
+      vi.fn(async () => {}),
+    );
+
+    const actions = await provider.provideCodeActions(
+      document,
+      selection,
+      { diagnostics: [], triggerKind: 1, only: undefined } as any,
+      { isCancellationRequested: false } as vscode.CancellationToken,
+    );
+
+    expect(actions).toHaveLength(1);
+    expect(actions[0].title).toBe("Explain with OpenCode");
+    expect(actions[0].command).toMatchObject({
+      command: "opencode-cli-sidebar.explainWithOpenCode",
+      arguments: [{ text: "value" }],
+    });
+  });
+
+  it("does not offer Explain with OpenCode when no text is selected", async () => {
+    const document = makeDocument();
+    const provider = new OpenCodeCodeActionProvider(
+      { getDiagnostics: vi.fn(() => []) } as any,
+      vi.fn(async () => {}),
+    );
+
+    const actions = await provider.provideCodeActions(
+      document,
+      {
+        start: { line: 0, character: 8 },
+        end: { line: 0, character: 8 },
+        isEmpty: true,
+      } as vscode.Selection,
+      { diagnostics: [], triggerKind: 1, only: undefined } as any,
+      { isCancellationRequested: false } as vscode.CancellationToken,
+    );
+
+    expect(actions).toEqual([]);
+    expect(vscode.commands.executeCommand).not.toHaveBeenCalled();
+  });
+
+  it("returns actions only for configured severity levels", async () => {
     vi.mocked(vscode.workspace.getConfiguration).mockReturnValue({
       get: vi.fn((key: string, defaultValue?: unknown) => {
         if (key === "codeActionSeverities") {
@@ -118,7 +176,7 @@ describe("OpenCodeCodeActionProvider", () => {
       "warning message",
     );
 
-    const actions = provider.provideCodeActions(
+    const actions = await provider.provideCodeActions(
       makeDocument(),
       {
         start: { line: 0, character: 0 },
@@ -132,17 +190,18 @@ describe("OpenCodeCodeActionProvider", () => {
       { isCancellationRequested: false } as vscode.CancellationToken,
     );
 
-    expect(actions).toHaveLength(2);
+    expect(actions).toHaveLength(3);
     expect(
       actions.every((action) => action.diagnostics?.[0] === errorDiagnostic),
     ).toBe(true);
     expect(actions.map((action) => action.title)).toEqual([
       "Fix this violation in OpenCode",
+      "Explain with OpenCode",
       "Fix all violations in OpenCode",
     ]);
   });
 
-  it("returns empty when diagnostics do not match configured severities", () => {
+  it("returns empty when diagnostics do not match configured severities", async () => {
     vi.mocked(vscode.workspace.getConfiguration).mockReturnValue({
       get: vi.fn((key: string, defaultValue?: unknown) => {
         if (key === "codeActionSeverities") {
@@ -170,7 +229,7 @@ describe("OpenCodeCodeActionProvider", () => {
       "warning message",
     );
 
-    const actions = provider.provideCodeActions(
+    const actions = await provider.provideCodeActions(
       makeDocument(),
       {
         start: { line: 0, character: 0 },
@@ -187,7 +246,7 @@ describe("OpenCodeCodeActionProvider", () => {
     expect(actions).toEqual([]);
   });
 
-  it("offers single-violation and all-violations actions", () => {
+  it("offers single-violation and all-violations actions", async () => {
     const otherDiagnostic = makeDiagnostic(
       vscode.DiagnosticSeverity.Warning,
       "other error",
@@ -202,7 +261,7 @@ describe("OpenCodeCodeActionProvider", () => {
     );
 
     const diagnostic = makeDiagnostic(vscode.DiagnosticSeverity.Error, "error");
-    const actions = provider.provideCodeActions(
+    const actions = await provider.provideCodeActions(
       makeDocument(),
       {
         start: { line: 0, character: 0 },
@@ -223,6 +282,16 @@ describe("OpenCodeCodeActionProvider", () => {
     expect(fixAction).toBeDefined();
     expect(fixAction?.command?.command).toBe("opencode-cli-sidebar.explainAndFix");
     expect(fixAction?.command?.arguments?.[0]).toMatchObject({
+      diagnostics: [diagnostic],
+    });
+
+    const explainAction = actions.find(
+      (action) => action.title === "Explain with OpenCode",
+    );
+    expect(explainAction?.command?.command).toBe(
+      "opencode-cli-sidebar.explainWithOpenCode",
+    );
+    expect(explainAction?.command?.arguments?.[0]).toMatchObject({
       diagnostics: [diagnostic],
     });
 
@@ -269,6 +338,77 @@ describe("OpenCodeCodeActionProvider", () => {
     expect(sendPrompt).toHaveBeenCalledTimes(1);
     expect(sendPrompt).toHaveBeenCalledWith(
       expect.stringContaining("FORMATTED_PRIMARY"),
+    );
+  });
+
+  it("explain command sends the selected text with the simple prompt", async () => {
+    const sendPrompt = vi.fn(async () => {});
+    const provider = new OpenCodeCodeActionProvider(
+      { getDiagnostics: vi.fn(() => []) } as any,
+      sendPrompt,
+    );
+
+    provider.registerCommand();
+    const registration = vi.mocked(vscode.commands.registerCommand).mock.calls.find(
+      (call) => call[0] === "opencode-cli-sidebar.explainWithOpenCode",
+    );
+    const handler = registration?.[1] as (
+      args: { text: string },
+    ) => Promise<void>;
+
+    await handler({ text: "export const value = 1;" });
+
+    expect(sendPrompt).toHaveBeenCalledWith(
+      "Explain:\nexport const value = 1;",
+    );
+    expect(vscode.window.showInformationMessage).toHaveBeenCalledWith(
+      expect.stringContaining("Sent explanation request"),
+    );
+  });
+
+  it("explains violation context without requiring a text selection", async () => {
+    const diagnostic = makeDiagnostic(vscode.DiagnosticSeverity.Error, "error");
+    const document = makeDocument();
+    const sendPrompt = vi.fn(async () => {});
+    const provider = new OpenCodeCodeActionProvider(
+      { getDiagnostics: vi.fn(() => []) } as any,
+      sendPrompt,
+    );
+
+    provider.registerCommand();
+    const registration = vi.mocked(vscode.commands.registerCommand).mock.calls.find(
+      (call) => call[0] === "opencode-cli-sidebar.explainWithOpenCode",
+    );
+    const handler = registration?.[1] as (
+      args: { diagnostics: vscode.Diagnostic[]; documentUri: string },
+    ) => Promise<void>;
+
+    await handler({
+      diagnostics: [diagnostic],
+      documentUri: document.uri.path,
+    });
+
+    expect(sendPrompt).toHaveBeenCalledWith("Explain:\nFORMATTED_PRIMARY");
+  });
+
+  it("does not send an explain prompt when nothing is selected", async () => {
+    const sendPrompt = vi.fn(async () => {});
+    const provider = new OpenCodeCodeActionProvider(
+      { getDiagnostics: vi.fn(() => []) } as any,
+      sendPrompt,
+    );
+
+    provider.registerCommand();
+    const registration = vi.mocked(vscode.commands.registerCommand).mock.calls.find(
+      (call) => call[0] === "opencode-cli-sidebar.explainWithOpenCode",
+    );
+    const handler = registration?.[1] as () => Promise<void>;
+
+    await handler();
+
+    expect(sendPrompt).not.toHaveBeenCalled();
+    expect(vscode.window.showWarningMessage).toHaveBeenCalledWith(
+      expect.stringContaining("Could not read the selected text"),
     );
   });
 
